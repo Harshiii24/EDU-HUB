@@ -1,0 +1,10 @@
+angularapp/.editorconfig
+angularapp/angular.json
+angularapp/karma.conf.json
+angularapp/tsconfig.app.json
+angularapp/tsconfig.spec.json
+angularapp/node_modules
+angularapp/package-lock.json
+
+#backend
+dotnetapp/migrations
