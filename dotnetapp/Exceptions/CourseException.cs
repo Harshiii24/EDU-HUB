@@ -5,8 +5,9 @@ using System.Threading.Tasks;
 
 namespace dotnetapp.Exceptions
 {
-    public class CourseException
+    public class CourseException :Exception
     {
+        
         
     }
 }
