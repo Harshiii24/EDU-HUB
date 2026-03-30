@@ -3,6 +3,12 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+<<<<<<< HEAD
+
+@NgModule({
+  declarations: [
+    AppComponent
+=======
 import { AdminnavComponent } from './adminnav/adminnav.component';
 import { AdminviewfeedbackComponent } from './adminviewfeedback/adminviewfeedback.component';
 import { AuthguardComponent } from './authguard/authguard.component';
@@ -43,6 +49,7 @@ import { UserviewfeedbackComponent } from './userviewfeedback/userviewfeedback.c
     UseraddfeedbackComponent,
     UsernavComponent,
     UserviewfeedbackComponent
+>>>>>>> 769604afddac673bccfe10a207c6746c70e4c479
   ],
   imports: [
     BrowserModule,
