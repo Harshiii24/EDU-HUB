@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using dotnetapp.Data;
 using dotnetapp.Models;
+using Microsoft.EntityFrameworkCore;
 namespace dotnetapp.Services
 {
     public class MaterialService
@@ -47,7 +48,7 @@ namespace dotnetapp.Services
             await _context.SaveChangesAsync();
             return true;
         }
-        public async Task<IEnumerable<Material>> GetMaterialByCourseId(int CourseId)
+        public async Task<IEnumerable<Material>> GetMaterialByCourseId(int courseId)
         {
             return await _context.Materials.Where(m=>m.CourseId==courseId).ToListAsync();
         }
