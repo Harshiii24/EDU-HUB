@@ -24,6 +24,10 @@ import { UserviewfeedbackComponent } from './userviewfeedback/userviewfeedback.c
 
 @NgModule({
   declarations: [
+
+@NgModule({
+  declarations: [
+    AppComponent
     AppComponent,
     AdminnavComponent,
     AdminviewfeedbackComponent,
