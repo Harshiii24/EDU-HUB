@@ -7,6 +7,7 @@ namespace dotnetapp.Models
 {
     public class UserRoles
     {
-        
+        public string Educator { get; set; }
+        public string Student { get; set; }
     }
 }
