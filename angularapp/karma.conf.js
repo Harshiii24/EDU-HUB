@@ -1,6 +1,10 @@
 const puppeteer = require('puppeteer');
 // Uncomment the below line if you need to set the CHROME_BIN environment variable to Puppeteer's executable path
+<<<<<<< HEAD
 process.env.CHROME_BIN = puppeteer.executablePath();
+=======
+// process.env.CHROME_BIN = puppeteer.executablePath();
+>>>>>>> d61a933 (Initail)
 module.exports = function (config) {
   config.set({
     basePath: '',
