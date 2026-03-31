@@ -1,38 +1,65 @@
-using dotnetapp.Data;
-using dotnetapp.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using DotNetEnv;
-using System;
-
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using dotnetapp.Data;
+using dotnetapp.Models;
+using dotnetapp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-Env.Load();
-// Add services to the container.
-builder.Configuration.AddEnvironmentVariables();
-builder.Services.AddControllers();
-var connectionString = Environment.GetEnvironmentVariable("connStr");
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
+
 builder.Services.AddScoped<CourseService>();
 builder.Services.AddScoped<EnrollmentService>();
-builder.Services.AddScoped<MaterialService>();
 builder.Services.AddScoped<FeedbackService>();
-builder.Services.AddDbContext<ApplicationDbContext>(e=>e.UseSqlServer(connectionString));
+builder.Services.AddScoped<MaterialService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+
+var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]);
+
+builder.Services.AddAuthentication(opt =>
+{
+    opt.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    opt.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(opt =>
+{
+    opt.RequireHttpsMetadata = false;
+    opt.SaveToken = true;
+
+    opt.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = false,
+        ValidateAudience = false,
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(key)
+    };
+
+    opt.Events = new JwtBearerEvents
+    {
+        OnChallenge = ctx =>
+        {
+            ctx.HandleResponse();
+            ctx.Response.StatusCode = 401;
+            return Task.CompletedTask;
+        }
+    };
+});
+
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
-
-app.UseHttpsRedirection();
-
+app.UseRouting();
+app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
