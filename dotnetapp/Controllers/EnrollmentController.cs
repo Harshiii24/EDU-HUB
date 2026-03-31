@@ -42,7 +42,7 @@ namespace dotnetapp.Controllers
             {
                 var enrollment = await _enrollmentService.GetEnrollmentById(enrollmentId);
                 if (enrollment == null)
-                    return NotFound("Cannot find any enrollment.");
+                    return NotFound("Cannot find any enrollment");
 
                 return Ok(enrollment);
             }
@@ -59,14 +59,14 @@ namespace dotnetapp.Controllers
             try
             {
                 if (enrollment == null)
-                    return BadRequest("Invalid enrollment data.");
+                    return BadRequest("Invalid enrollment data");
 
                 var success = await _enrollmentService.AddEnrollment(enrollment);
 
                 if (success)
-                    return Ok("Enrollment added successfully.");
+                    return Ok("Enrollment added successfully");
                 else
-                    return StatusCode(500, "Failed to add enrollment.");
+                    return StatusCode(500, "Failed to add enrollment");
             }
             catch (CourseException ex)
             {
@@ -81,14 +81,14 @@ namespace dotnetapp.Controllers
             try
             {
                 if (enrollment == null)
-                    return BadRequest("Invalid enrollment data.");
+                    return BadRequest("Invalid enrollment data");
 
                 var success = await _enrollmentService.UpdateEnrollment(enrollmentId, enrollment);
 
                 if (success)
-                    return Ok("Enrollment updated successfully.");
+                    return Ok("Enrollment updated successfully");
                 else
-                    return NotFound("Cannot find any enrollment.");
+                    return NotFound("Cannot find any enrollment");
             }
             catch (CourseException ex)
             {
@@ -104,9 +104,9 @@ namespace dotnetapp.Controllers
                 var success = await _enrollmentService.DeleteEnrollment(enrollmentId);
 
                 if (success)
-                    return Ok("Enrollment deleted successfully.");
+                    return Ok("Enrollment deleted successfully");
                 else
-                    return NotFound("Cannot find any enrollment.");
+                    return NotFound("Cannot find any enrollment");
             }
             catch (CourseException ex)
             {
@@ -123,7 +123,7 @@ namespace dotnetapp.Controllers
                 var enrollments = await _enrollmentService.GetEnrollmentsByCourseId(courseId);
 
                 if (enrollments == null || !enrollments.Any())
-                    return NotFound("No enrollments found.");
+                    return NotFound("No enrollments found");
 
                 return Ok(enrollments);
             }
@@ -141,7 +141,7 @@ namespace dotnetapp.Controllers
             {
                 var enrollments = await _enrollmentService.GetEnrollmentsByUserId(userId);
                 if (enrollments == null || !enrollments.Any())
-                    return NotFound("No enrollments found for this user.");
+                    return NotFound("No enrollments found for this user");
 
                 return Ok(enrollments);
             }
