@@ -11,6 +11,10 @@ angularapp/package-lock.json
 
 #backend
 dotnetapp/.env
-dotnetapp/migrations
+dotnetapp/Migrations
+
+#demo
+
+
 
 
