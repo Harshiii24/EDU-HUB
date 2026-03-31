@@ -1,4 +1,5 @@
 using dotnetapp.Data;
+using dotnetapp.Services;
 using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,8 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<EnrollmentService>();
+builder.Services.AddScoped<MaterialService>();
+builder.Services.AddScoped<FeedbackService>();
 builder.Services.AddDbContext<ApplicationDbContext>(e=>e.UseSqlServer("user ID=sa;password=examlyMssql@123;server=localhost;Database=appdb;trusted_connection=false;Persist Security Info=False;Encrypt=False"));
 
 var app = builder.Build();
