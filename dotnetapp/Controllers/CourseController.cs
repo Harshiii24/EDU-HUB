@@ -20,7 +20,7 @@ namespace dotnetapp.Controllers
 
     public CourseController(CourseService courseService)
     {
-        _courseService = courseService;
+        _courseServi    ce = courseService;
     }
 
     // 1. GET ALL COURSES
