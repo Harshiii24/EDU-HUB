@@ -8,16 +8,16 @@ using dotnetapp.Services;
 namespace dotnetapp.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api")]
     public class AuthenticationController : ControllerBase
     {
         private readonly IAuthService _authService;
-
+ 
         public AuthenticationController(IAuthService authService)
         {
             _authService = authService;
         }
-
+ 
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] User model)
         {
@@ -25,7 +25,7 @@ namespace dotnetapp.Controllers
             {
                 if (model == null)
                     return BadRequest("Invalid data");
-
+ 
                 var result = await _authService.Registration(model, model.UserRole);
                 return Ok(new { message = result.Item2 });
             }
@@ -34,7 +34,7 @@ namespace dotnetapp.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
-
+ 
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginModel model)
         {
@@ -42,7 +42,7 @@ namespace dotnetapp.Controllers
             {
                 if (model == null)
                     return BadRequest("Invalid data");
-
+ 
                 var result = await _authService.Login(model);
                 return Ok(new { token = result.Item2 });
             }
@@ -53,3 +53,4 @@ namespace dotnetapp.Controllers
         }
     }
 }
+ 
