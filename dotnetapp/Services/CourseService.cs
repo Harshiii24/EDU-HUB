@@ -1,84 +1,71 @@
-using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
 using dotnetapp.Data;
 using dotnetapp.Exceptions;
 using dotnetapp.Models;
-using System.Threading.Tasks;
 
-public class CourseService
+namespace dotnetapp.Services
 {
-    private readonly ApplicationDbContext _context;
-
-    public CourseService(ApplicationDbContext context)
+    public class CourseService
     {
-        _context = context;
-    }
+        private readonly ApplicationDbContext _context;
 
-    // 1. Get all courses
-    public async Task<IEnumerable<Course>> GetAllCourses()
-    {
-        return await _context.Courses.ToListAsync();
-    }
-
-    // 2. Get course by ID
-    public async Task<Course?> GetCourseById(int courseId)
-    {
-        return await _context.Courses
-            .FirstOrDefaultAsync(c => c.CourseId == courseId);
-    }
-
-    // 3. Add new course
-    public async Task<bool> AddCourse(Course course)
-    {
-        // Check duplicate name
-        bool exists = await _context.Courses
-            .AnyAsync(c => c.Title.ToLower() == course.Title.ToLower());
-
-        if (exists)
+        public CourseService(ApplicationDbContext context)
         {
-            throw new CourseException("A course with the same name already exists");
+            _context = context;
         }
 
-        await _context.Courses.AddAsync(course);
-        await _context.SaveChangesAsync();
-        return true;
-    }
+        public async Task<IEnumerable<Course>> GetAllCourses()
+        {
+            return await _context.Courses.ToListAsync();
+        }
 
-    // 4. Update existing course
-    public async Task<bool> UpdateCourse(int courseId, Course course)
-    {
-        var existingCourse = await _context.Courses
-            .FirstOrDefaultAsync(c => c.CourseId == courseId);
+        public async Task<Course?> GetCourseById(int courseId)
+        {
+            return await _context.Courses
+                .FirstOrDefaultAsync(c => c.CourseId == courseId);
+        }
 
-        if (existingCourse == null)
-            return false;
+        public async Task<bool> AddCourse(Course course)
+        {
+            bool exists = await _context.Courses
+                .AnyAsync(c => c.Title.ToLower() == course.Title.ToLower());
 
-       
-        existingCourse.Title = course.Title;
-        existingCourse.Description = course.Description;
-        existingCourse.CourseStartDate = course.CourseStartDate;
-        existingCourse.CourseEndDate = course.CourseEndDate;
-        existingCourse.Category = course.Category;
-        existingCourse.Level = course.Level;
+            if (exists)
+                throw new CourseException("A course with the same name already exists");
 
+            await _context.Courses.AddAsync(course);
+            await _context.SaveChangesAsync();
+            return true;
+        }
 
-        await _context.SaveChangesAsync();
-        return true;
-    }
+        public async Task<bool> UpdateCourse(int courseId, Course course)
+        {
+            var existing = await _context.Courses.FirstOrDefaultAsync(c => c.CourseId == courseId);
+            if (existing == null)
+                return false;
 
-    // 5. Delete a course
-    public async Task<bool> DeleteCourse(int courseId)
-    {
-        var course = await _context.Courses
-            .FirstOrDefaultAsync(c => c.CourseId == courseId);
+            existing.Title = course.Title;
+            existing.Description = course.Description;
+            existing.CourseStartDate = course.CourseStartDate;
+            existing.CourseEndDate = course.CourseEndDate;
+            existing.Category = course.Category;
+            existing.Level = course.Level;
 
-        if (course == null)
-            return false;
+            await _context.SaveChangesAsync();
+            return true;
+        }
 
-        _context.Courses.Remove(course);
-        await _context.SaveChangesAsync();
-        return true;
+        public async Task<bool> DeleteCourse(int courseId)
+        {
+            var course = await _context.Courses.FirstOrDefaultAsync(c => c.CourseId == courseId);
+            if (course == null)
+                return false;
+
+            _context.Courses.Remove(course);
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
 }
