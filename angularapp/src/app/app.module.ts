@@ -3,27 +3,24 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { AdminnavComponent } from './adminnav/adminnav.component';
-import { AdminviewfeedbackComponent } from './adminviewfeedback/adminviewfeedback.component';
-import { AuthguardComponent } from './authguard/authguard.component';
-import { EducatoraddcourseComponent } from './educatoraddcourse/educatoraddcourse.component';
-import { EducatoraddmeterialComponent } from './educatoraddmeterial/educatoraddmeterial.component';
-import { EducatoreditcourseComponent } from './educatoreditcourse/educatoreditcourse.component';
-import { EducatorviewcourseComponent } from './educatorviewcourse/educatorviewcourse.component';
-import { EnrollmentlistComponent } from './enrollmentlist/enrollmentlist.component';
-import { ErrorComponent } from './error/error.component';
-import { HomeComponent } from './home/home.component';
-import { LoginComponent } from './login/login.component';
-import { MycourseComponent } from './mycourse/mycourse.component';
-import { NavbarComponent } from './navbar/navbar.component';
-import { RegistrationComponent } from './registration/registration.component';
-import { StudentviewcourseComponent } from './studentviewcourse/studentviewcourse.component';
-import { UseraddfeedbackComponent } from './useraddfeedback/useraddfeedback.component';
-import { UsernavComponent } from './usernav/usernav.component';
-import { UserviewfeedbackComponent } from './userviewfeedback/userviewfeedback.component';
-
-@NgModule({
-  declarations: [
+import { AdminnavComponent } from './components/adminnav/adminnav.component';
+import { AdminviewfeedbackComponent } from './components/adminviewfeedback/adminviewfeedback.component';
+import { AuthguardComponent } from './components/authguard/authguard.component';
+import { EducatoraddcourseComponent } from './components/educatoraddcourse/educatoraddcourse.component';
+import { EducatoraddmaterialComponent } from './components/educatoraddmaterial/educatoraddmaterial.component';
+import { EducatorviewcourseComponent } from './components/educatorviewcourse/educatorviewcourse.component';
+import { EnrollmentlistComponent } from './components/enrollmentlist/enrollmentlist.component';
+import { ErrorComponent } from './components/error/error.component';
+import { HomeComponent } from './components/home/home.component';
+import { LoginComponent } from './components/login/login.component';
+import { MycourseComponent } from './components/mycourse/mycourse.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { RegistrationComponent } from './components/registration/registration.component';
+import { StudentviewcourseComponent } from './components/studentviewcourse/studentviewcourse.component';
+import { UseraddfeedbackComponent } from './components/useraddfeedback/useraddfeedback.component';
+import { UsernavComponent } from './components/usernav/usernav.component';
+import { UserviewfeedbackComponent } from './components/userviewfeedback/userviewfeedback.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -32,8 +29,7 @@ import { UserviewfeedbackComponent } from './userviewfeedback/userviewfeedback.c
     AdminviewfeedbackComponent,
     AuthguardComponent,
     EducatoraddcourseComponent,
-    EducatoraddmeterialComponent,
-    EducatoreditcourseComponent,
+    EducatoraddmaterialComponent,
     EducatorviewcourseComponent,
     EnrollmentlistComponent,
     ErrorComponent,
@@ -49,7 +45,8 @@ import { UserviewfeedbackComponent } from './userviewfeedback/userviewfeedback.c
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

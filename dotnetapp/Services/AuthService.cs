@@ -16,7 +16,7 @@ namespace dotnetapp.Services
             _userManager=userManager;
             _configuration=configuration;
         }
-        public async Task<string> Register(RegisterModel model)
+        public async Task<string> Register(U model)
         {
             var user=new ApplicationUser
             {
