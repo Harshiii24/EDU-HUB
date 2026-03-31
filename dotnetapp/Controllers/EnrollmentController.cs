@@ -1,154 +1,71 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using dotnetapp.Exceptions;
 using dotnetapp.Models;
 using dotnetapp.Services;
 
 namespace dotnetapp.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/enrollment")]
     public class EnrollmentController : ControllerBase
     {
-        private readonly EnrollmentService _enrollmentService;
+        private readonly EnrollmentService _service;
 
-        public EnrollmentController(EnrollmentService enrollmentService)
+        public EnrollmentController(EnrollmentService service)
         {
-            _enrollmentService = enrollmentService;
+            _service = service;
         }
-
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Enrollment>>> GetAllEnrollments()
+        public async Task<ActionResult<IEnumerable<Enrollment>>> GetAll()
         {
-            try
-            {
-                var enrollments = await _enrollmentService.GetAllEnrollments();
-                return Ok(enrollments);
-            }
-            catch (CourseException ex)
-            {
-                return StatusCode(500, $"Server error: {ex.Message}");
-            }
+            var list = await _service.GetAllEnrollments();
+            return Ok(list);
         }
 
-        [HttpGet("{enrollmentId}")]
-        public async Task<ActionResult<Enrollment>> GetEnrollmentById(int enrollmentId)
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Enrollment>> GetById(int id)
         {
-            try
-            {
-                var enrollment = await _enrollmentService.GetEnrollmentById(enrollmentId);
-                if (enrollment == null)
-                    return NotFound("Cannot find any enrollment");
-
-                return Ok(enrollment);
-            }
-            catch (CourseException ex)
-            {
-                return StatusCode(500, $"Server error: {ex.Message}");
-            }
+            var result = await _service.GetEnrollmentById(id);
+            if (result == null) return NotFound("Cannot find any enrollment");
+            return Ok(result);
         }
-
 
         [HttpPost]
-        public async Task<ActionResult> AddEnrollment([FromBody] Enrollment enrollment)
+        public async Task<ActionResult> Add([FromBody] Enrollment enrollment)
         {
-            try
-            {
-                if (enrollment == null)
-                    return BadRequest("Invalid enrollment data");
-
-                var success = await _enrollmentService.AddEnrollment(enrollment);
-
-                if (success)
-                    return Ok("Enrollment added successfully");
-                else
-                    return StatusCode(500, "Failed to add enrollment");
-            }
-            catch (CourseException ex)
-            {
-                return StatusCode(500, $"Server error: {ex.Message}");
-            }
+            var ok = await _service.AddEnrollment(enrollment);
+            if (ok) return Ok("Enrollment added successfully");
+            return StatusCode(500, "Failed to add enrollment");
         }
 
-
-        [HttpPut("{enrollmentId}")]
-        public async Task<ActionResult> UpdateEnrollment(int enrollmentId, [FromBody] Enrollment enrollment)
+        [HttpPut("{id}")]
+        public async Task<ActionResult> Update(int id, [FromBody] Enrollment en)
         {
-            try
-            {
-                if (enrollment == null)
-                    return BadRequest("Invalid enrollment data");
-
-                var success = await _enrollmentService.UpdateEnrollment(enrollmentId, enrollment);
-
-                if (success)
-                    return Ok("Enrollment updated successfully");
-                else
-                    return NotFound("Cannot find any enrollment");
-            }
-            catch (CourseException ex)
-            {
-                return StatusCode(500, $"Server error: {ex.Message}");
-            }
+            var ok = await _service.UpdateEnrollment(id, en);
+            if (!ok) return NotFound("Cannot find any enrollment");
+            return Ok("Enrollment updated successfully");
         }
 
-        [HttpDelete("{enrollmentId}")]
-        public async Task<ActionResult> DeleteEnrollment(int enrollmentId)
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> Delete(int id)
         {
-            try
-            {
-                var success = await _enrollmentService.DeleteEnrollment(enrollmentId);
-
-                if (success)
-                    return Ok("Enrollment deleted successfully");
-                else
-                    return NotFound("Cannot find any enrollment");
-            }
-            catch (CourseException ex)
-            {
-                return StatusCode(500, $"Server error: {ex.Message}");
-            }
+            var ok = await _service.DeleteEnrollment(id);
+            if (!ok) return NotFound("Cannot find any enrollment");
+            return Ok("Enrollment deleted successfully");
         }
-
-
-        [HttpGet("course/{courseId}")]
-        public async Task<ActionResult<IEnumerable<Enrollment>>> GetEnrollmentsByCourseId(int courseId)
-        {
-            try
-            {
-                var enrollments = await _enrollmentService.GetEnrollmentsByCourseId(courseId);
-
-                if (enrollments == null || !enrollments.Any())
-                    return NotFound("No enrollments found");
-
-                return Ok(enrollments);
-            }
-            catch (CourseException ex)
-            {
-                return StatusCode(500, $"Server error: {ex.Message}");
-            }
-        }
-
 
         [HttpGet("user/{userId}")]
-        public async Task<ActionResult<IEnumerable<Enrollment>>> GetEnrollmentsByUserId(int userId)
+        public async Task<ActionResult<IEnumerable<Enrollment>>> ByUser(int userId)
         {
-            try
-            {
-                var enrollments = await _enrollmentService.GetEnrollmentsByUserId(userId);
-                if (enrollments == null || !enrollments.Any())
-                    return NotFound("No enrollments found for this user");
+            var list = await _service.GetEnrollmentsByUserId(userId);
+            return Ok(list);
+        }
 
-                return Ok(enrollments);
-            }
-            catch (CourseException ex)
-            {
-                return StatusCode(500, $"Internal Server Error: {ex.Message}");
-            }
+        [HttpGet("course/{courseId}")]
+        public async Task<ActionResult<IEnumerable<Enrollment>>> ByCourse(int courseId)
+        {
+            var list = await _service.GetEnrollmentsByCourseId(courseId);
+            return Ok(list);
         }
     }
 }

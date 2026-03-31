@@ -1,73 +1,45 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using dotnetapp.Models;
 using dotnetapp.Services;
+
 namespace dotnetapp.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/feedback")]
     public class FeedbackController : ControllerBase
     {
-   
-    private readonly FeedbackService _feedbackService;
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<Feedback>>> GetAllFeedbacks()
-    {
-        try
+        private readonly FeedbackService _service;
+
+        public FeedbackController(FeedbackService service)
         {
-            var feedbacks = await _feedbackService.GetAllFeedbacks();
-            return Ok(feedbacks);
+            _service = service;
         }
-        catch(Exception ex)
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Feedback>>> GetAll()
         {
-            return StatusCode(500,ex.Message);
+            return Ok(await _service.GetAllFeedbacks());
         }
-    }
-    [HttpGet("{userId}")]
-    public async Task<ActionResult<IEnumerable<Feedback>>> GetFeedbacksByUserId(int userId)
-    {  
-        try
+
+        [HttpGet("{userId}")]
+        public async Task<ActionResult<IEnumerable<Feedback>>> ByUser(int userId)
         {
-            var feedbacks = await _feedbackService.GetFeedbackByUserId(userId);
-            return Ok(feedbacks);
+            return Ok(await _service.GetFeedbacksByUserId(userId));
         }
-        catch(Exception ex)
+
+        [HttpPost]
+        public async Task<ActionResult> Add([FromBody] Feedback feedback)
         {
-            return StatusCode(500,ex.Message);
+            await _service.AddFeedback(feedback);
+            return Ok("Feedback added successfully");
         }
-    }
-    [HttpPost]
-    public async Task<ActionResult> AddFeedback([FromBody] Feedback feedback)
-    {
-        try
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> Delete(int id)
         {
-            await _feedbackService.AddFeedback(feedback);
-            return Ok("Feedback added successfully.");
-        }
-        catch(Exception ex)
-        {
-            return StatusCode(500,ex.Message);
-        }
-    }
-    [HttpDelete("{feedbackId}")]
-    public async Task<ActionResult> DeleteFeedback(int feedbackId)
-    {
-        try
-        {
-            var result = await _feedbackService.DeleteFeedback(feedbackId);
-            if(!result)
-            {
-                return NotFound("Feedback not found");
-            }
+            var ok = await _service.DeleteFeedback(id);
+            if (!ok) return NotFound("Cannot find any feedback");
             return Ok("Feedback deleted successfully");
         }
-        catch (Exception ex)
-        {
-            return StatusCode(500,ex.Message);
-        }
-    } 
     }
 }
