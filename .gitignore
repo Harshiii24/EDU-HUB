@@ -9,6 +9,6 @@ angularapp/node_modules
 
 #backend
 dotnetapp/.env
-dotnetapp/migrations
+dotnetapp/Migrations
 
 
