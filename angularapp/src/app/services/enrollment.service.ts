@@ -8,7 +8,7 @@ import { Enrollment } from '../models/enrollment.model';
 })
 export class EnrollmentService {
 
-  // ✅ Replace <workspace-url> with your 8080 URL
+  
   public apiUrl = 'https://<workspace-url>-8080.csb.app';
 
   constructor(private http: HttpClient) {}
@@ -21,14 +21,13 @@ export class EnrollmentService {
     });
   }
 
-  // ✅ 1. Get all enrollments (Educator + Student)
+  
   getAllEnrollments(): Observable<Enrollment[]> {
     return this.http.get<Enrollment[]>(`${this.apiUrl}/api/enrollment`, {
       headers: this.getAuthHeaders()
     });
   }
 
-  // ✅ 2. Enroll a student in a course
   enrollCourse(courseId: string, userId: string): Observable<Enrollment[]> {
     const payload = {
       CourseId: Number(courseId),
@@ -42,28 +41,24 @@ export class EnrollmentService {
     });
   }
 
-  // ✅ 3. Update enrollment status
   updateEnrollmentStatus(id: string, enrollment: Enrollment): Observable<Enrollment> {
     return this.http.put<Enrollment>(`${this.apiUrl}/api/enrollment/${id}`, enrollment, {
       headers: this.getAuthHeaders()
     });
   }
 
-  // ✅ 4. Unenroll a student from course
   unenrollCourse(enrollmentId: string): Observable<Enrollment> {
     return this.http.delete<Enrollment>(`${this.apiUrl}/api/enrollment/${enrollmentId}`, {
       headers: this.getAuthHeaders()
     });
   }
 
-  // ✅ 5. Get enrollments by user ID
   getEnrollmentsByUserId(userId: string): Observable<Enrollment[]> {
     return this.http.get<Enrollment[]>(`${this.apiUrl}/api/enrollment/user/${userId}`, {
       headers: this.getAuthHeaders()
     });
   }
 
-  // ✅ 6. Get enrollments by course ID
   getEnrollmentsByCourseId(courseId: string): Observable<Enrollment[]> {
     return this.http.get<Enrollment[]>(`${this.apiUrl}/api/enrollment/course/${courseId}`, {
       headers: this.getAuthHeaders()

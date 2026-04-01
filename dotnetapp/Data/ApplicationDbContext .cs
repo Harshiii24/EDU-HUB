@@ -10,16 +10,15 @@ namespace dotnetapp.Data
         {
         }
 
-        // ✅ Your custom tables
         public DbSet<Course> Courses { get; set; }
         public DbSet<Enrollment> Enrollments { get; set; }
         public DbSet<Material> Materials { get; set; }
         public DbSet<Feedback> Feedbacks { get; set; }
 
-        // ✅ IMPORTANT: ApplicationUser must be added as a normal entity
+      
         public DbSet<ApplicationUser> ApplicationUsers { get; set; }
 
-        // ✅ Your custom user table (separate from Identity)
+       
         public DbSet<User> Users { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
