@@ -18,7 +18,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet]
-        [Authorize]
+        [Authorize(Roles="Educator")]
         public async Task<ActionResult<IEnumerable<Course>>> GetAllCourses()
         {
             var courses = await _courseService.GetAllCourses();
