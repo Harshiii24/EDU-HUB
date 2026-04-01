@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using dotnetapp.Models;
 using dotnetapp.Services;
+using dotnetapp.Exceptions;
 
 namespace dotnetapp.Controllers
 {
@@ -41,7 +42,7 @@ namespace dotnetapp.Controllers
                 if (added) return Ok("Course added successfully");
                 return StatusCode(500, "Failed to add course");
             }
-            catch (Exception ex) { return StatusCode(500, ex.Message); }
+            catch (CourseException ex) { return StatusCode(500, ex.Message); }
         }
 
         [HttpPut("{courseId}")]
@@ -53,7 +54,7 @@ namespace dotnetapp.Controllers
                 if (!updated) return NotFound("Cannot find any course");
                 return Ok("Course updated successfully");
             }
-            catch (Exception ex) { return StatusCode(500, ex.Message); }
+            catch (CourseException ex) { return StatusCode(500, ex.Message); }
         }
 
         [HttpDelete("{courseId}")]
@@ -65,7 +66,7 @@ namespace dotnetapp.Controllers
                 if (!deleted) return NotFound("Cannot find any course");
                 return Ok("Course deleted successfully");
             }
-            catch (Exception ex) { return StatusCode(500, ex.Message); }
+            catch (CourseException ex) { return StatusCode(500, ex.Message); }
         }
     }
 }
