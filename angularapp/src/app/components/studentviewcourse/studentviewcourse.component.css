@@ -1,0 +1,297 @@
+.page {
+  padding: 18px 0 40px;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  width: 92%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.header h2 {
+  margin: 10px 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2b2b2b;
+}
+
+.rule {
+  height: 2px;
+  background: #bcd0dd;
+  width: 100%;
+  margin: 10px auto 0;
+}
+
+.toolbar {
+  width: 92%;
+  margin: 18px auto 10px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.search {
+  width: 240px;
+  padding: 7px 10px;
+  border: 1px solid #d6d6d6;
+  outline: none;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.status {
+  width: 92%;
+  margin: 12px auto;
+  color: #555;
+}
+
+.table-wrap {
+  width: 92%;
+  margin: 0 auto;
+}
+
+.course-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.course-table thead th {
+  background: #2c5364;
+  color: #fff;
+  padding: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  border: 1px solid #dbe5ea;
+}
+
+.course-table tbody td {
+  padding: 10px;
+  border: 1px solid #e7eef2;
+  font-size: 13px;
+  color: #2c2c2c;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.enroll {
+  background: #2ea44f;
+  color: #fff;
+}
+
+.material {
+  background: #2f74ff;
+  color: #fff;
+}
+
+.yes {
+  background: #2ea44f;
+  color: #fff;
+}
+
+.no {
+  background: #d93025;
+  color: #fff;
+}
+
+.empty {
+  padding: 16px;
+  color: #666;
+  background: #fafafa;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  z-index: 999;
+}
+
+.modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  z-index: 1000;
+}
+
+.form-modal {
+  width: 460px;
+}
+
+.material-modal {
+  width: 420px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #333;
+}
+
+.x {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #ffebee;
+  color: #d93025;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 28px;
+}
+
+.form {
+  padding: 14px 16px 16px;
+}
+
+.field {
+  margin-bottom: 10px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #444;
+  margin-bottom: 5px;
+}
+
+.field input[type="text"],
+.field input[type="email"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d6d6d6;
+  border-radius: 4px;
+  outline: none;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.req {
+  color: #d93025;
+  font-weight: 900;
+}
+
+.err {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #d93025;
+  font-weight: 700;
+}
+
+.modal-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mat-line {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.label {
+  width: 90px;
+  font-weight: 700;
+  color: #555;
+}
+
+.value {
+  flex: 1;
+  color: #333;
+}
+
+.toast {
+  position: fixed;
+  top: 0px;
+  right: 0px;
+  min-width: 280px;
+  max-width: 380px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  z-index: 1200;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.toast .icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.toast.success {
+  background: #e7f6ec;
+  color: #1b5e20;
+  border: 1px solid #b7e1c0;
+}
+
+.toast.success .icon {
+  background: #2ea44f;
+  color: #fff;
+}
+
+.toast.error {
+  background: #fdecea;
+  color: #8a1f11;
+  border: 1px solid #f5b5ae;
+}
+
+.toast.error .icon {
+  background: #d93025;
+  color: #fff;
+}
