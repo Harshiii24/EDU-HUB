@@ -1,6 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
-using dotnetapp.Models;
 using dotnetapp.Services;
+using dotnetapp.Models;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 
 namespace dotnetapp.Controllers
 {
@@ -8,54 +12,109 @@ namespace dotnetapp.Controllers
     [Route("api/material")]
     public class MaterialController : ControllerBase
     {
-        private readonly MaterialService _service;
+        private readonly MaterialService _materialService;
 
-        public MaterialController(MaterialService service)
+        public MaterialController(MaterialService materialService)
         {
-            _service = service;
+            _materialService = materialService;
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Material>>> GetAll()
+        [Authorize(Roles="Student")]
+        public async Task<ActionResult<IEnumerable<Material>>> GetAllMaterials()
         {
-            return Ok(await _service.GetAllMaterials());
+            try
+            {
+                return Ok(await _materialService.GetAllMaterials());
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Material>> GetById(int id)
+        [HttpGet("{materialId}")]
+        public async Task<ActionResult<Material>> GetMaterialById(int materialId)
         {
-            var mat = await _service.GetMaterialById(id);
-            if (mat == null) return NotFound("Cannot find any material");
-            return Ok(mat);
+            try
+            {
+                var material = await _materialService.GetMaterialById(materialId);
+                if (material == null)
+                    return NotFound("Cannot find any material");
+
+                return Ok(material);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpPost]
-        public async Task<ActionResult> Add([FromBody] Material material)
+        [Authorize(Roles="Educator")]
+        public async Task<ActionResult> AddMaterial([FromBody] Material material)
         {
-            await _service.AddMaterial(material);
-            return Ok("Material added successfully");
+            try
+            {
+                var result = await _materialService.AddMaterial(material);
+                if (result)
+                    return Ok("Material added successfully");
+
+                return StatusCode(500, "Failed to add material");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
-        [HttpPut("{id}")]
-        public async Task<ActionResult> Update(int id, [FromBody] Material material)
+        [HttpPut("{materialId}")]
+        [Authorize(Roles="Educator")]
+        public async Task<ActionResult> UpdateMaterial(int materialId, [FromBody] Material material)
         {
-            var ok = await _service.UpdateMaterial(id, material);
-            if (!ok) return NotFound("Cannot find any material");
-            return Ok("Material updated successfully");
+            try
+            {
+                var result = await _materialService.UpdateMaterial(materialId, material);
+                if (!result)
+                    return NotFound("Cannot find any material");
+
+                return Ok("Material updated successfully");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
-        [HttpDelete("{id}")]
-        public async Task<ActionResult> Delete(int id)
+        [HttpDelete("{materialId}")]
+        [Authorize(Roles="Educator")]
+        public async Task<ActionResult> DeleteMaterial(int materialId)
         {
-            var ok = await _service.DeleteMaterial(id);
-            if (!ok) return NotFound("Cannot find any material");
-            return Ok("Material deleted successfully");
+            try
+            {
+                var result = await _materialService.DeleteMaterial(materialId);
+                if (!result)
+                    return NotFound("Cannot find any material");
+
+                return Ok("Material deleted successfully");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("course/{courseId}")]
-        public async Task<ActionResult<IEnumerable<Material>>> ByCourse(int courseId)
+        public async Task<ActionResult<IEnumerable<Material>>> GetMaterialByCourseId(int courseId)
         {
-            return Ok(await _service.GetMaterialByCourseId(courseId));
+            try
+            {
+                return Ok(await _materialService.GetMaterialByCourseId(courseId));
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
     }
 }

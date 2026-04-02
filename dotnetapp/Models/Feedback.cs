@@ -11,6 +11,6 @@ namespace dotnetapp.Models
        public int UserId { get; set; }
        public User? User { get; set; }
        public string FeedbackText { get; set; }
-       public DateTime DateTime { get; set; }
+       public DateTime Date { get; set; }
     }
 }

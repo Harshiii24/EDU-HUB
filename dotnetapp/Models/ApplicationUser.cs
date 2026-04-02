@@ -7,5 +7,7 @@ namespace dotnetapp.Models
     {
         [MaxLength(30)]
         public string Name { get; set; }
+         public string MobileNumber { get; set; }
+
     }
 }

@@ -8,7 +8,7 @@ import { Feedback } from '../models/feedback.model';
 })
 export class FeedbackService {
 
-  private apiUrl = 'http://localhost:8080/api/feedback';
+  private apiUrl = 'https://8080-dedacfebbeeafbfabbfffdeacfefabfc.premiumproject.examly.io/api/feedback';
 
   constructor(private http: HttpClient) { }
 

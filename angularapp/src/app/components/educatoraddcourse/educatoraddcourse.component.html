@@ -1,1 +1,10 @@
-<p>educatoraddcourse works!</p>
+<h2>Create New Course</h2>
+<label>Course Title</label>
+<input type="text" />
+<input [(ngModel)]="course.Title" placeholder="Title">
+<input [(ngModel)]="course.Description" placeholder="Description">
+<input type="date" [(ngModel)]="course.CourseStartDate">
+<input type="date" [(ngModel)]="course.CourseEndDate">
+<input [(ngModel)]="course.Category">
+<input [(ngModel)]="course.Level">
+<button (click)="submit()">Add</button>
