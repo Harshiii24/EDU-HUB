@@ -18,6 +18,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet]
+       [Authorize(Roles="Educator")]
         public async Task<ActionResult<IEnumerable<Course>>> GetAllCourses()
         {
             var courses = await _courseService.GetAllCourses();
@@ -33,7 +34,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles="Educator")]
+        [Authorize(Roles = "Educator,Student")]
         public async Task<ActionResult> AddCourse([FromBody] Course course)
         {
             try
