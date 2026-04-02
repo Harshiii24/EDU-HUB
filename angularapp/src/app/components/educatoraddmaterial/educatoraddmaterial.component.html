@@ -1,1 +1,14 @@
-<p>educatoraddmaterial works!</p>
+<h2>Add Material</h2>
+
+<div class="material-form">
+  <label>Title</label>
+  <input type="text" [(ngModel)]="material.Title">
+
+  <label>Description</label>
+  <input type="text" [(ngModel)]="material.Description">
+
+  <label>URL</label>
+  <input type="text" [(ngModel)]="material.URL">
+
+  <button (click)="addMaterial()">Add</button>
+</div>

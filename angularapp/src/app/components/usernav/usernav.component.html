@@ -1,1 +1,29 @@
-<p>usernav works!</p>
+<nav class="navbar">
+
+    <div class="logo">
+      <h2>EDU-HUB</h2>
+    </div>
+  
+    <ul class="nav-links">
+  
+      <li><a routerLink="/home">Home</a></li>
+  
+      <ng-container *ngIf="role === 'Student'">
+        <li><a routerLink="/student/courses">Courses</a></li>
+        <li><a routerLink="/student/mycourses">My Courses</a></li>
+        <li><a routerLink="/student/addfeedback">Add Feedback</a></li>
+        <li><a routerLink="/student/viewfeedback">My Feedback</a></li>
+      </ng-container>
+  
+      <ng-container *ngIf="role === 'Educator'">
+        <li><a routerLink="/educator/addcourse">Add Course</a></li>
+        <li><a routerLink="/educator/addmaterial">Add Material</a></li>
+        <li><a routerLink="/educator/viewcourses">View Courses</a></li>
+        <li><a routerLink="/educator/enrollments">Enrollments</a></li>
+        <li><a routerLink="/educator/feedbacks">Feedback</a></li>
+      </ng-container>
+  
+      <li><button (click)="logout()">Logout</button></li>
+  
+    </ul>
+  </nav>
