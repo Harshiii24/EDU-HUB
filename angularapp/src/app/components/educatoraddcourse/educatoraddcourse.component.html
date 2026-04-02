@@ -1,10 +1,102 @@
-<h2>Create New Course</h2>
-<label>Course Title</label>
-<input type="text" />
-<input [(ngModel)]="course.Title" placeholder="Title">
-<input [(ngModel)]="course.Description" placeholder="Description">
-<input type="date" [(ngModel)]="course.CourseStartDate">
-<input type="date" [(ngModel)]="course.CourseEndDate">
-<input [(ngModel)]="course.Category">
-<input [(ngModel)]="course.Level">
-<button (click)="submit()">Add</button>
+<div class="page">
+    <div class="card">
+      <div class="card-title">Create New Course</div>
+      <div class="card-rule"></div>
+  
+      <form #courseForm="ngForm" class="form" (ngSubmit)="onSubmit()">
+        <div class="field">
+          <label>Course Name <span class="req">*</span></label>
+          <input
+            type="text"
+            name="title"
+            [(ngModel)]="model.title"
+            #title="ngModel"
+            required
+            minlength="3"
+            maxlength="40"
+            pattern="^[A-Za-z0-9 ]+$"
+          />
+          <div class="err" *ngIf="title.invalid && (title.dirty || title.touched)">
+            <div *ngIf="title.errors?.['required']">Course Name is required</div>
+            <div *ngIf="title.errors?.['minlength']">Minimum 3 characters required</div>
+            <div *ngIf="title.errors?.['maxlength']">Maximum 40 characters allowed</div>
+            <div *ngIf="title.errors?.['pattern']">Only letters, numbers and spaces allowed</div>
+          </div>
+        </div>
+  
+        <div class="field">
+          <label>Course Description <span class="req">*</span></label>
+          <input
+            type="text"
+            name="description"
+            [(ngModel)]="model.description"
+            #description="ngModel"
+            required
+            minlength="5"
+            maxlength="120"
+          />
+          <div class="err" *ngIf="description.invalid && (description.dirty || description.touched)">
+            <div *ngIf="description.errors?.['required']">Course Description is required</div>
+            <div *ngIf="description.errors?.['minlength']">Minimum 5 characters required</div>
+            <div *ngIf="description.errors?.['maxlength']">Maximum 120 characters allowed</div>
+          </div>
+        </div>
+  
+        <div class="field">
+          <label>Course Start Date <span class="req">*</span></label>
+          <input
+            type="date"
+            name="courseStartDate"
+            [(ngModel)]="model.courseStartDate"
+            #courseStartDate="ngModel"
+            required
+          />
+          <div class="err" *ngIf="courseStartDate.invalid && (courseStartDate.dirty || courseStartDate.touched)">
+            <div *ngIf="courseStartDate.errors?.['required']">Course Start Date is required</div>
+          </div>
+        </div>
+  
+        <div class="field">
+          <label>Course End Date <span class="req">*</span></label>
+          <input
+            type="date"
+            name="courseEndDate"
+            [(ngModel)]="model.courseEndDate"
+            #courseEndDate="ngModel"
+            required
+          />
+          <div class="err" *ngIf="courseEndDate.invalid && (courseEndDate.dirty || courseEndDate.touched)">
+            <div *ngIf="courseEndDate.errors?.['required']">Course End Date is required</div>
+          </div>
+          <div class="err" *ngIf="!courseEndDate.invalid && (courseEndDate.dirty || courseEndDate.touched) && isEndDateInvalid()">
+            End Date must be greater than or equal to Start Date
+          </div>
+        </div>
+  
+        <div class="field">
+          <label>Level <span class="req">*</span></label>
+          <select
+            name="level"
+            [(ngModel)]="model.level"
+            #level="ngModel"
+            required
+          >
+            <option value="" disabled selected>Select</option>
+            <option *ngFor="let l of levels" [value]="l">{{ l }}</option>
+          </select>
+          <div class="err" *ngIf="level.invalid && (level.dirty || level.touched)">
+            <div *ngIf="level.errors?.['required']">Level is required</div>
+          </div>
+        </div>
+  
+        <button class="save" type="submit" [disabled]="courseForm.invalid || isEndDateInvalid() || saving">
+          {{ saving ? 'Saving...' : 'Save' }}
+        </button>
+      </form>
+    </div>
+  
+    <div class="toast" [class.show]="toastVisible" [ngClass]="toastType" (click)="closeToast()">
+      <div class="icon">{{ toastType === 'success' ? '✓' : '✕' }}</div>
+      <div class="msg">{{ toastMessage }}</div>
+    </div>
+  </div>

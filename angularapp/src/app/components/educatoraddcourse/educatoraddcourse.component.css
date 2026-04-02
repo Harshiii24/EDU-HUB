@@ -1,0 +1,148 @@
+.page {
+    min-height: calc(100vh - 60px);
+    display: grid;
+    place-items: center;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    padding: 20px 0 40px;
+  }
+  
+  .card {
+    width: 360px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    padding: 14px 16px 16px;
+  }
+  
+  .card-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #2b2b2b;
+    margin-top: 4px;
+  }
+  
+  .card-rule {
+    height: 2px;
+    background: #2f74ff;
+    width: 85%;
+    margin: 10px auto 12px;
+    border-radius: 2px;
+  }
+  
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 4px;
+  }
+  
+  .field input,
+  .field select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #d8d8d8;
+    border-radius: 4px;
+    outline: none;
+    font-size: 12px;
+  }
+  
+  .field select {
+    background: #fff;
+  }
+  
+  .req {
+    color: #d93025;
+    font-weight: 900;
+  }
+  
+  .err {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #d93025;
+  }
+  
+  .save {
+    margin-top: 6px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 3px;
+    background: #0b5ed7;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .save[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .toast {
+    position: fixed;
+    top: 0px;
+    right: 0px;
+    min-width: 280px;
+    max-width: 380px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    z-index: 1200;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 250ms ease, transform 250ms ease;
+  }
+  
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  
+  .toast .icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+  }
+  
+  .toast.success {
+    background: #e7f6ec;
+    color: #1b5e20;
+    border: 1px solid #b7e1c0;
+  }
+  
+  .toast.success .icon {
+    background: #2ea44f;
+    color: #fff;
+  }
+  
+  .toast.error {
+    background: #fdecea;
+    color: #8a1f11;
+    border: 1px solid #f5b5ae;
+  }
+  
+  .toast.error .icon {
+    background: #d93025;
+    color: #fff;
+  }
+  
