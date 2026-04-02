@@ -1,1 +1,177 @@
-<p>studentviewcourse works!</p>
+<div class="page">
+  <div class="header">
+    <h2>Available Courses</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="toolbar">
+    <input
+      class="search"
+      type="text"
+      placeholder="Search..."
+      [(ngModel)]="searchText"
+      name="searchText"
+      (ngModelChange)="onSearchChange($event)"
+    />
+  </div>
+
+  <div class="status" *ngIf="loading">Loading courses...</div>
+
+  <div class="table-wrap" *ngIf="!loading">
+    <table class="course-table">
+      <thead>
+        <tr>
+          <th class="col-sn">S.No</th>
+          <th class="col-name">Course Name</th>
+          <th class="col-desc">Course Description</th>
+          <th class="col-date">Start Date</th>
+          <th class="col-date">End Date</th>
+          <th class="col-action">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let course of filteredCourses; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ getCourseName(course) }}</td>
+          <td>{{ getCourseDescription(course) }}</td>
+          <td>{{ getStartDate(course) | date:'dd-MM-yyyy' }}</td>
+          <td>{{ getEndDate(course) | date:'dd-MM-yyyy' }}</td>
+          <td class="actions">
+            <button class="btn enroll" type="button" (click)="onEnrollClick(course)">Enroll</button>
+            <button class="btn material" type="button" (click)="onViewMaterialClick(course)">View Material</button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredCourses.length === 0">
+          <td class="empty" colspan="6">No courses found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showEnrollFormPopup" (click)="onCloseEnrollPopup()"></div>
+
+  <div class="modal form-modal" *ngIf="showEnrollFormPopup">
+    <div class="modal-header">
+      <div class="modal-title">Enrollment Form</div>
+      <button class="x" type="button" (click)="onCloseEnrollPopup()">×</button>
+    </div>
+
+    <form class="form" #enrollForm="ngForm" (ngSubmit)="onSubmitEnrollment()">
+      <div class="field">
+        <label>Course Name</label>
+        <input type="text" [value]="selectedCourse ? getCourseName(selectedCourse) : ''" readonly />
+      </div>
+
+      <div class="field">
+        <label>Student Name <span class="req">*</span></label>
+        <input
+          type="text"
+          name="studentName"
+          [(ngModel)]="enrollModel.studentName"
+          #studentName="ngModel"
+          required
+          minlength="3"
+          maxlength="30"
+          pattern="^[A-Za-z ]+$"
+        />
+        <div class="err" *ngIf="studentName.invalid && (studentName.dirty || studentName.touched)">
+          <div *ngIf="studentName.errors?.['required']">Student Name is required</div>
+          <div *ngIf="studentName.errors?.['minlength']">Minimum 3 characters required</div>
+          <div *ngIf="studentName.errors?.['maxlength']">Maximum 30 characters allowed</div>
+          <div *ngIf="studentName.errors?.['pattern']">Only alphabets and spaces allowed</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email <span class="req">*</span></label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="enrollModel.email"
+          #email="ngModel"
+          required
+          email
+        />
+        <div class="err" *ngIf="email.invalid && (email.dirty || email.touched)">
+          <div *ngIf="email.errors?.['required']">Email is required</div>
+          <div *ngIf="email.errors?.['email']">Enter a valid email</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Mobile Number <span class="req">*</span></label>
+        <input
+          type="text"
+          name="mobileNumber"
+          [(ngModel)]="enrollModel.mobileNumber"
+          #mobileNumber="ngModel"
+          required
+          pattern="^[6-9][0-9]{9}$"
+        />
+        <div class="err" *ngIf="mobileNumber.invalid && (mobileNumber.dirty || mobileNumber.touched)">
+          <div *ngIf="mobileNumber.errors?.['required']">Mobile Number is required</div>
+          <div *ngIf="mobileNumber.errors?.['pattern']">Enter a valid 10-digit mobile number</div>
+        </div>
+      </div>
+
+      <div class="field check">
+        <input
+          type="checkbox"
+          name="agree"
+          [(ngModel)]="enrollModel.agree"
+          #agree="ngModel"
+          required
+        />
+        <label>I agree to the terms <span class="req">*</span></label>
+      </div>
+
+      <div class="err" *ngIf="agree.invalid && (agree.dirty || agree.touched)">
+        <div>Agreement is required</div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn yes" type="submit" [disabled]="enrollForm.invalid">Confirm Enroll</button>
+        <button class="btn no" type="button" (click)="onCancelEnrollment()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showMaterialPopup" (click)="onCloseMaterialPopup()"></div>
+
+  <div class="modal material-modal" *ngIf="showMaterialPopup">
+    <div class="modal-header">
+      <div class="modal-title">Materials</div>
+      <button class="x" type="button" (click)="onCloseMaterialPopup()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="mat-line">
+        <span class="label">Course:</span>
+        <span class="value">{{ selectedCourse ? getCourseName(selectedCourse) : '' }}</span>
+      </div>
+      <div class="mat-line">
+        <span class="label">Title:</span>
+        <span class="value">{{ selectedCourse ? getMaterialTitle(selectedCourse) : '' }}</span>
+      </div>
+      <div class="mat-line">
+        <span class="label">Description:</span>
+        <span class="value">{{ selectedCourse ? getMaterialDescription(selectedCourse) : '' }}</span>
+      </div>
+      <div class="mat-line">
+        <span class="label">Duration:</span>
+        <span class="value">
+          {{ selectedCourse ? (getStartDate(selectedCourse) | date:'dd MMM yyyy') : '' }}
+          -
+          {{ selectedCourse ? (getEndDate(selectedCourse) | date:'dd MMM yyyy') : '' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="toast" *ngIf="toastVisible" [ngClass]="toastType" (click)="closeToast()"> -->
+    <div class="toast" [class.show]="toastVisible" [ngClass]="toastType" (click)="closeToast()">
+    <div class="icon">{{ toastType === 'success' ? '✓' : '✕' }}</div>
+    <div class="msg">{{ toastMessage }}</div>
+  </div>
+</div>
