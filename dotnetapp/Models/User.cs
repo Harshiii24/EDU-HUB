@@ -50,6 +50,6 @@ namespace dotnetapp.Models
         public string MobileNumber { get; set; }
 
       
-        public string UserRole { get; set; }   // Educator / Student
+        public string UserRole { get; set; } 
     }
 }

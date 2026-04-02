@@ -11,7 +11,7 @@ import { Login } from '../models/login.model';
 export class AuthService {
 
   
-  public apiUrl = 'https://<workspace-url>-8080.csb.app';
+  public apiUrl = 'https://8080-dedacfebbeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
 
   userRole$ = new BehaviorSubject<string>('');
   userId$ = new BehaviorSubject<number>(0);

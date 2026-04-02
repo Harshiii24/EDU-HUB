@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using dotnetapp.Models;
 using dotnetapp.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace dotnetapp.Controllers
 {
@@ -23,6 +24,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles="Student")]
         public async Task<ActionResult<Enrollment>> GetById(int id)
         {
             var result = await _service.GetEnrollmentById(id);
@@ -31,6 +33,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles="Student")]
         public async Task<ActionResult> Add([FromBody] Enrollment enrollment)
         {
             var ok = await _service.AddEnrollment(enrollment);
@@ -39,6 +42,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles="Student")]
         public async Task<ActionResult> Update(int id, [FromBody] Enrollment en)
         {
             var ok = await _service.UpdateEnrollment(id, en);
@@ -47,6 +51,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles="Student")]
         public async Task<ActionResult> Delete(int id)
         {
             var ok = await _service.DeleteEnrollment(id);
@@ -55,6 +60,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet("user/{userId}")]
+        [Authorize(Roles="Educator")]
         public async Task<ActionResult<IEnumerable<Enrollment>>> ByUser(int userId)
         {
             var list = await _service.GetEnrollmentsByUserId(userId);
@@ -62,6 +68,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet("course/{courseId}")]
+        [Authorize(Roles="Educator")]
         public async Task<ActionResult<IEnumerable<Enrollment>>> ByCourse(int courseId)
         {
             var list = await _service.GetEnrollmentsByCourseId(courseId);

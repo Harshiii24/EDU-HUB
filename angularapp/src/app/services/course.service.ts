@@ -9,7 +9,7 @@ import { Course } from '../models/course.model';
 export class CourseService {
 
   //  Replace with your workspace URL running on port 8080
-  public apiUrl = 'https://<your-workspace-url>-8080.csb.app';
+  public apiUrl = 'https://8080-dedacfebbeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
 
   constructor(private http: HttpClient) {}
 
