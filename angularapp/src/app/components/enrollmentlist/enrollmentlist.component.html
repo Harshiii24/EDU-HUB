@@ -1,1 +1,74 @@
-<h2>Enrollments</h2>
+<!-- Main Content -->
+<div class="container">
+    <h2 class="title">Available Courses</h2>
+    <hr>
+  
+    <!-- Search -->
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Search..."
+      [(ngModel)]="searchText"
+    >
+  
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="success-msg">
+      {{ successMessage }}
+    </div>
+  
+    <!-- Table -->
+    <table class="course-table">
+      <thead>
+        <tr>
+          <th>S.no</th>
+          <th>Course Name</th>
+          <th>Course Description</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let course of filteredCourses(); index as i">
+          <td>{{ i + 1 }}</td>
+          <td>{{ course.courseName }}</td>
+          <td>{{ course.courseDescription }}</td>
+          <td>{{ course.startDate }}</td>
+          <td>{{ course.endDate }}</td>
+          <td>
+            <button class="btn enroll" (click)="enroll(course.courseId)">
+              Enroll
+            </button>
+            <button class="btn material" (click)="viewMaterial(course)">
+              View Material
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <!-- ✅ MATERIAL POPUP (MODAL) -->
+  <div class="modal-overlay" *ngIf="showMaterialModal">
+    <div class="modal-box">
+      <span class="close-btn" (click)="closeMaterial()">✖</span>
+  
+      <h3>Materials</h3>
+  
+      <p><strong>Course:</strong> {{ selectedCourse?.courseName }}</p>
+      <p><strong>{{ selectedCourse?.material?.title }}</strong></p>
+      <p>Description: {{ selectedCourse?.material?.description }}</p>
+  
+      <p>
+        URL:
+        <span style="color:#1e88e5;">
+          {{ selectedCourse?.material?.url }}
+        </span>
+      </p>
+  
+      <p class="upload-date">
+        Upload Date: {{ selectedCourse?.material?.uploadDate }}
+      </p>
+    </div>
+  </div>
