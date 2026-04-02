@@ -7,6 +7,7 @@ import { CourseService } from 'src/app/services/course.service';
   templateUrl: './educatoraddcourse.component.html',
   styleUrls: ['./educatoraddcourse.component.css']
 })
+
 export class EducatoraddcourseComponent {
   model: any = {
     title: '',

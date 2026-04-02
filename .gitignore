@@ -10,7 +10,12 @@ angularapp/node_modules
 #backend
 dotnetapp/.env
 dotnetapp/Migrations
+<<<<<<<<< Temporary merge branch 1
+=========
 
 
+
+
+>>>>>>>>> Temporary merge branch 2
 
 

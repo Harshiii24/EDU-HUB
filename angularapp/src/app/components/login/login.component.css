@@ -1,0 +1,82 @@
+/* Full Background */
+.login-wrapper {
+    height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  }
+  
+  /* Login Card */
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.6s ease-in-out;
+  }
+  
+  /* Welcome Section */
+  .welcome-section h2 {
+    font-weight: 700;
+    color: #302b63;
+  }
+  
+  .welcome-section p {
+    color: #666;
+    margin-bottom: 25px;
+  }
+  
+  /* Input Fields */
+  .custom-input {
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #ccc;
+  }
+  
+  .custom-input:focus {
+    border-color: #302b63;
+    box-shadow: 0 0 0 0.2rem rgba(48, 43, 99, 0.25);
+  }
+  
+  /* Login Button */
+  .login-btn {
+    background: linear-gradient(135deg, #41295a, #2f0743);
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+  }
+  
+  .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(65, 41, 90, 0.6);
+  }
+  
+  /* Register Link */
+  .register-link {
+    color: #41295a;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  
+  .register-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Fade Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }

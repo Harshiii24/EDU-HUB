@@ -72,4 +72,4 @@ namespace dotnetapp.Controllers
             catch (CourseException ex) { return StatusCode(500, ex.Message); }
         }
     }
-}
+    }

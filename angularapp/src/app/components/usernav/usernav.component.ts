@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-usernav',
@@ -7,4 +8,14 @@ import { Component } from '@angular/core';
 })
 export class UsernavComponent {
 
+  role: string | null;
+
+  constructor(private router: Router) {
+    this.role = localStorage.getItem('UserRole'); // Student / Educator
+  }
+
+  logout() {
+    localStorage.clear();
+    this.router.navigate(['/login']);
+  }
 }
