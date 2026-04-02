@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
-import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/auth.service';
-import { Login } from '../../models/login.model';
+import { Login } from 'src/app/models/login.model';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -11,27 +10,30 @@ import { Login } from '../../models/login.model';
 })
 export class LoginComponent {
 
-  loginData: Login = {
-    Email: '',
-    Password: ''
-  };
+  loginData: Login = new Login();
+  errorMessage = '';
 
   constructor(
     private authService: AuthService,
     private router: Router
   ) {}
 
-  login(form: NgForm) {
+  onLogin(form: any) {
+
     if (form.invalid) {
       return;
     }
 
+    // FRONTEND → BACKEND CALL
     this.authService.login(this.loginData).subscribe({
       next: (res) => {
-        // Assume token & role stored in AuthService
-        this.router.navigate(['/adminNav']);
+        // Login successful
+        this.router.navigate(['/home']);
       },
-      error: err => alert(err.error)
+      error: (err) => {
+        //  Login failed
+        this.errorMessage = err.error?.message || 'Invalid credentials';
+      }
     });
   }
 }
