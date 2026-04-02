@@ -1,1 +1,39 @@
-<p>login works!</p>
+<div class="login-container">
+
+    <h2>Login</h2>
+  
+    <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+  
+      <!-- Email -->
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        [(ngModel)]="loginData.Email"
+        required
+        #email="ngModel"
+      />
+      <div class="error" *ngIf="email.invalid && email.touched">
+        * Email is required
+      </div>
+  
+      <!-- Password -->
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        [(ngModel)]="loginData.Password"
+        required
+        #password="ngModel"
+      />
+      <div class="error" *ngIf="password.invalid && password.touched">
+        * Password is required
+      </div>
+  
+      <button type="submit" [disabled]="loginForm.invalid">
+        Login
+      </button>
+  
+    </form>
+  
+  </div>
