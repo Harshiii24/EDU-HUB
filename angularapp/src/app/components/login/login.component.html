@@ -1,1 +1,167 @@
-<p>login works!</p>
+<app-navbar></app-navbar>
+
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <!-- Welcome Section -->
+    <div class="welcome-section text-center">
+      <h2>Welcome Back, Buddy</h2>
+      <p>Login to continue learning</p>
+    </div>
+
+    <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label>Email</label>
+        <input
+          type="email"
+          class="form-control custom-input"
+          name="Email"
+          [(ngModel)]="loginData.Email"
+          required
+          email
+          #email="ngModel"
+        />
+        <small class="text-danger" *ngIf="email.invalid && email.touched">
+          Please enter a valid email
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-4">
+        <label>Password</label>
+        <input
+          type="password"
+          class="form-control custom-input"
+          name="Password"
+          [(ngModel)]="loginData.Password"
+          required
+          minlength="6"
+          #password="ngModel"
+        />
+        <small class="text-danger" *ngIf="password.invalid && password.touched">
+          Password must be at least 6 characters
+        </small>
+      </div>
+
+      <!-- Error -->
+      <div class="text-danger text-center mb-3">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Login Button -->
+      <button
+        type="submit"
+        class="btn login-btn w-100"
+        [disabled]="loginForm.invalid"
+      >
+        Login
+      </button>
+
+      <!-- Register -->
+      <p class="text-center mt-3">
+        Don’t have an account?
+        <a routerLink="/register" class="register-link">Register here</a>
+      </p>
+
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Navbar
+<nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand">EDU-HUB</span>
+  </nav>
+  
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow p-4 login-card">
+  
+      <h4 class="text-center mb-4">Login</h4>
+  
+      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+  
+        Email
+        <div class="mb-3">
+          <label>Email *</label>
+          <input
+            type="email"
+            class="form-control"
+            name="Email"
+            [(ngModel)]="loginData.Email"
+            required
+            email
+            #email="ngModel"
+          />
+  
+          <small class="text-danger" *ngIf="email.invalid && email.touched">
+            Valid email is required
+          </small>
+        </div>
+  
+        <!-- Password -->
+        <!-- <div class="mb-3">
+          <label>Password *</label>
+          <input
+            type="password"
+            class="form-control"
+            name="Password"
+            [(ngModel)]="loginData.Password"
+            required
+            minlength="6"
+            #password="ngModel"
+          /> -->
+  
+          <!-- <small class="text-danger" *ngIf="password.invalid && password.touched">
+            Password must be at least 6 characters
+          </small>
+        </div> -->
+  
+        <!-- Error -->
+        <!-- <div class="text-danger text-center mb-2">
+          {{ errorMessage }}
+        </div> -->
+  
+        <!-- Button -->
+        <!-- <button
+          type="submit"
+          class="btn btn-success w-100"
+          [disabled]="loginForm.invalid"
+        >
+          Login
+        </button> -->
+  
+        <!-- Register -->
+        <!-- <p class="text-center mt-3">
+          Don’t have an account?
+          <a routerLink="/register">Register here</a>
+        </p>
+  
+      </form>
+  
+    </div>
+  </div> -->
+   -->
