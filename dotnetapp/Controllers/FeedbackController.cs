@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using dotnetapp.Models;
 using dotnetapp.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace dotnetapp.Controllers
 {
@@ -16,18 +17,22 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles="Educator")]
         public async Task<ActionResult<IEnumerable<Feedback>>> GetAll()
         {
-            return Ok(await _service.GetAllFeedbacks());
+            var res= await _service.GetAllFeedbacks();
+            return Ok(res);
         }
 
         [HttpGet("{userId}")]
+        [Authorize(Roles="Student")]
         public async Task<ActionResult<IEnumerable<Feedback>>> ByUser(int userId)
         {
             return Ok(await _service.GetFeedbacksByUserId(userId));
         }
 
         [HttpPost]
+        [Authorize(Roles="Student")]
         public async Task<ActionResult> Add([FromBody] Feedback feedback)
         {
             await _service.AddFeedback(feedback);
@@ -35,6 +40,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles="Student")]
         public async Task<ActionResult> Delete(int id)
         {
             var ok = await _service.DeleteFeedback(id);
