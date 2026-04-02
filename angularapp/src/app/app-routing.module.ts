@@ -32,7 +32,8 @@ import { ErrorComponent } from './components/error/error.component';
 const routes: Routes = [
 
   // Default route → Login
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
+   { path: '', redirectTo: '/home', pathMatch: 'full' },
+  // { path: '', component:HomeComponent },
 
   // Authentication
   { path: 'login', component: LoginComponent },

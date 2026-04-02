@@ -1,17 +1,68 @@
-<nav class="navbar">
+<nav class="navbar custom-navbar px-4">
 
-    <!-- Empty left spacer -->
-    <div class="spacer"></div>
+  <!-- LEFT SIDE -->
+  <div class="navbar-brand">
+    EDU<span class="hub-text">-HUB</span>
+  </div>
+
+  <!-- RIGHT SIDE -->
+
+  <!-- BEFORE LOGIN -->
+  <div class="nav-actions" *ngIf="!isLoggedIn">
+
+    <!-- Show Login ONLY if not on Login page -->
+    <a
+      *ngIf="!isLoginPage"
+      routerLink="/login"
+      class="nav-link-custom"
+    >
+      Login
+    </a>
+
+    <!-- Show Register ONLY if not on Register page -->
+    <a
+      *ngIf="!isRegisterPage"
+      routerLink="/register"
+      class="nav-link-custom"
+    >
+      Register
+    </a>
+
+  </div>
+
+  <!-- AFTER LOGIN -->
+  <div class="nav-actions" *ngIf="isLoggedIn">
+    <a routerLink="/home" class="nav-link-custom">Home</a>
+    <a routerLink="/courses" class="nav-link-custom">Courses</a>
+    <a routerLink="/enrolled" class="nav-link-custom">Enrolled Courses</a>
+    <a routerLink="/feedback" class="nav-link-custom">Feedback</a>
+
+    <button class="btn logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+</nav>
+
+
+
+
+
+
+
+
+<!-- <nav class="navbar">
+
+    <!-- Empty left spacer
+    <div class="spacer"></div> -->
   
     <!-- Center title -->
-    <div class="center">
+    <!-- <div class="center">
       <h2>EDU-HUB</h2>
     </div>
   
     <!-- Right buttons -->
-    <div class="right">
+    <!-- <div class="right">
       <button routerLink="/register" class="btn register-btn">Register</button>
       <button routerLink="/login" class="btn login-btn">Login</button>
     </div>
   
-  </nav>
+  </nav> --> 

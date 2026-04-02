@@ -1,2 +1,71 @@
-<h1>Edu-HUB</h1>
-<p>educational platform </p>
+<!-- Public landing page
+<div *ngIf="!isLoggedIn" class="home-public">
+    <h1 class="text-center mt-5">EDU‑HUB</h1>
+    <p class="text-center mt-3">
+        EDU‑HUB is a comprehensive learning platform designed to seamlessly connect students and educators
+         in one unified digital space. It empowers students to explore a wide range of courses, enroll in subjects 
+         of interest, track their learning progress, and provide feedback on their educational journey. Educators 
+         can create and manage courses,
+          upload study materials, monitor enrollments, and engage with students effectively. With a user‑friendly interface and role‑based dashboards,
+           EDU‑HUB ensures a smooth and organized learning experience. 
+        The platform promotes collaboration, accessibility, and continuous growth,
+         making education more interactive, efficient, and future‑ready for all users.
+    </p> -->
+     
+  
+  <!-- Optional content after login -->
+  <!-- <div *ngIf="isLoggedIn" class="text-center mt-5">
+    <h3>Welcome to EDU‑HUB</h3>
+  </div> -->
+
+
+
+<!-- Public landing page -->
+<div *ngIf="!isLoggedIn" class="home-hero">
+    <div class="home-card">
+  
+      <!-- Title Animation -->
+      <h1 class="home-title animate-title">
+        EDU‑HUB
+      </h1>
+  
+      <!-- Description Animation -->
+      <p class="home-text animate-text">
+        EDU‑HUB is a comprehensive learning platform designed to seamlessly connect
+        students and educators in one unified digital space. It empowers students to
+        explore a wide range of courses, enroll in subjects of interest, track their
+        learning progress, and provide feedback on their educational journey.
+        Educators can create and manage courses, upload study materials, monitor
+        enrollments, and engage with students effectively. With a user‑friendly
+        interface and role‑based dashboards, EDU‑HUB ensures a smooth and organized
+        learning experience, promoting collaboration, accessibility, and continuous growth.
+      </p>
+  
+    </div>
+  </div>
+
+
+<!-- 
+
+<!-- PUBLIC LANDING CONTENT (before login) -->
+<!-- <div *ngIf="!isLoggedIn" class="home-public">
+
+  <h1 class="text-center mt-5">EDU‑HUB</h1>
+
+  <p class="text-center mt-4">
+    EDU‑HUB is a learning platform designed to connect students and educators
+    on a single platform. Students can explore courses, track progress, and
+    gain certifications, while educators can manage content and guide learners.
+  </p>
+
+</div> -->
+
+<!-- STUDENT VIEW (after login) -->
+<!-- <div *ngIf="isLoggedIn && role === 'Student'">
+  <app-studentnav></app-studentnav>
+</div> -->
+
+<!-- EDUCATOR VIEW (after login) -->
+<!-- <div *ngIf="isLoggedIn && role === 'Educator'">
+  <app-educatornav></app-educatornav>
+</div> --> 

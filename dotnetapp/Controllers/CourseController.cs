@@ -34,7 +34,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles="Educator")]
+        [Authorize(Roles = "Educator,Student")]
         public async Task<ActionResult> AddCourse([FromBody] Course course)
         {
             try
