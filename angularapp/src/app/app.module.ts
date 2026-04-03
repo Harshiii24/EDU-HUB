@@ -5,7 +5,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AdminnavComponent } from './components/adminnav/adminnav.component';
 import { AdminviewfeedbackComponent } from './components/adminviewfeedback/adminviewfeedback.component';
-import { AuthguardComponent } from './components/authguard/authguard.component';
 import { EducatoraddcourseComponent } from './components/educatoraddcourse/educatoraddcourse.component';
 import { EducatoraddmaterialComponent } from './components/educatoraddmaterial/educatoraddmaterial.component';
 import { EducatorviewcourseComponent } from './components/educatorviewcourse/educatorviewcourse.component';
@@ -22,13 +21,13 @@ import { UsernavComponent } from './components/usernav/usernav.component';
 import { UserviewfeedbackComponent } from './components/userviewfeedback/userviewfeedback.component';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { EducatoreditcourseComponent } from './components/educatoreditcourse/educatoreditcourse.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     AdminnavComponent,
     AdminviewfeedbackComponent,
-    AuthguardComponent,
     EducatoraddcourseComponent,
     EducatoraddmaterialComponent,
     EducatorviewcourseComponent,
@@ -42,7 +41,8 @@ import { FormsModule } from '@angular/forms';
     StudentviewcourseComponent,
     UseraddfeedbackComponent,
     UsernavComponent,
-    UserviewfeedbackComponent
+    UserviewfeedbackComponent,
+    EducatoreditcourseComponent
   ],
   imports: [
     BrowserModule,

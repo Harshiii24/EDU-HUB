@@ -18,7 +18,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles="Educator,Student")]
+        //[Authorize(Roles="Educator,Student")]
         public async Task<ActionResult<IEnumerable<Course>>> GetAllCourses()
         {
             var courses = await _courseService.GetAllCourses();
@@ -34,7 +34,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Educator,Student")]
+        //[Authorize(Roles = "Educator")]
         public async Task<ActionResult> AddCourse([FromBody] Course course)
         {
             try
@@ -47,7 +47,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPut("{courseId}")]
-        [Authorize(Roles="Educator")]
+       // [Authorize(Roles="Educator")]
         public async Task<ActionResult> UpdateCourse(int courseId, [FromBody] Course course)
         {
             try
@@ -60,7 +60,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpDelete("{courseId}")]
-        [Authorize(Roles="Educator")]
+       // [Authorize(Roles="Educator")]
         public async Task<ActionResult> DeleteCourse(int courseId)
         {
             try
