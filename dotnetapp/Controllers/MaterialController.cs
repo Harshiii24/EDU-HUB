@@ -51,7 +51,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPost]
-        //[Authorize(Roles="Educator")]
+        [Authorize(Roles="Educator")]
         public async Task<ActionResult> AddMaterial([FromBody] Material material)
         {
             try

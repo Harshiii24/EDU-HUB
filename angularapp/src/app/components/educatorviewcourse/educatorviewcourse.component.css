@@ -1,3 +1,26 @@
+.link {
+  color: #2f74ff;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+.empty-box {
+  padding: 10px;
+  font-weight: 700;
+  color: #666;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.mat-card .sep {
+  height: 1px;
+  background: #eee;
+  margin: 10px 0;
+}
+
 .page {
     padding: 18px 0 40px;
     font-family: Arial, sans-serif;

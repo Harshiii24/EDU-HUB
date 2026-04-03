@@ -68,30 +68,55 @@
   <div class="modal-backdrop" *ngIf="materialPopupOpen" (click)="closeMaterialPopup()"></div>
   <div class="modal material-modal" *ngIf="materialPopupOpen">
     <div class="modal-header">
-      <div class="modal-h">Material Details</div>
+      <div class="modal-title">Material Details</div>
       <button class="x" type="button" (click)="closeMaterialPopup()">×</button>
     </div>
 
     <div class="modal-body">
       <div class="line">
         <span class="label">Course:</span>
-        <span class="value">{{ materialCourse ? getTitle(materialCourse) : '' }}</span>
+        <span class="value">{{ materialCourseTitle }}</span>
       </div>
-      <div class="line">
-        <span class="label">Title:</span>
-        <span class="value">{{ materialCourse ? getMaterialTitle(materialCourse) : '' }}</span>
+
+      <div class="status" *ngIf="materialLoading">Loading materials...</div>
+
+      <div class="empty-box" *ngIf="!materialLoading && materialList.length === 0">
+        No materials found for this course
       </div>
-      <div class="line">
-        <span class="label">Description:</span>
-        <span class="value">{{ materialCourse ? getMaterialDescription(materialCourse) : '' }}</span>
-      </div>
-      <div class="line">
-        <span class="label">Duration:</span>
-        <span class="value">
-          {{ materialCourse ? (getStartDate(materialCourse) | date:'dd MMM yyyy') : '' }}
-          -
-          {{ materialCourse ? (getEndDate(materialCourse) | date:'dd MMM yyyy') : '' }}
-        </span>
+
+      <div *ngIf="!materialLoading && materialList.length > 0" class="mat-scroll">
+        <div class="mat-card" *ngFor="let m of materialList; let i = index">
+          <div class="line">
+            <span class="label">Title:</span>
+            <span class="value">{{ getMaterialTitle(m) }}</span>
+          </div>
+
+          <div class="line">
+            <span class="label">Description:</span>
+            <span class="value">{{ getMaterialDescription(m) }}</span>
+          </div>
+
+          <div class="line">
+            <span class="label">URL:</span>
+            <span class="value">
+              <a class="link" [href]="getMaterialUrl(m)" target="_blank">
+                {{ getMaterialUrl(m) }}
+              </a>
+            </span>
+          </div>
+
+          <div class="line">
+            <span class="label">Created Date:</span>
+            <span class="value">{{ getMaterialUploadDate(m) | date:'dd MMM yyyy' }}</span>
+          </div>
+
+          <div class="line">
+            <span class="label">Content Type:</span>
+            <span class="value">{{ getMaterialContentType(m) }}</span>
+          </div>
+
+          <div class="sep" *ngIf="i < materialList.length - 1"></div>
+        </div>
       </div>
     </div>
   </div>

@@ -7,6 +7,16 @@
 
     <form #matForm="ngForm" class="form" (ngSubmit)="onSubmit()">
       <div class="field">
+        <label>Course Id</label>
+        <input type="text" [value]="courseId" readonly />
+      </div>
+
+      <div class="field">
+        <label>Course Description</label>
+        <input type="text" [value]="courseDescription" readonly />
+      </div>
+
+      <div class="field">
         <label>Title <span class="req">*</span></label>
         <input
           type="text"
@@ -56,41 +66,38 @@
         />
         <div class="err" *ngIf="url.invalid && (url.dirty || url.touched)">
           <div *ngIf="url.errors?.['required']">URL is required</div>
-          <div *ngIf="url.errors?.['pattern']">
-            Enter a valid URL starting with http:// or https://
-          </div>
+          <div *ngIf="url.errors?.['pattern']">Enter a valid URL starting with http:// or https://</div>
         </div>
       </div>
 
       <div class="field">
-        <label>Course Type <span class="req">*</span></label>
+        <label>Content Type <span class="req">*</span></label>
         <input
           type="text"
-          name="courseType"
-          [(ngModel)]="model.courseType"
-          #courseType="ngModel"
+          name="contentType"
+          [(ngModel)]="model.contentType"
+          #contentType="ngModel"
           required
           minlength="3"
           maxlength="30"
         />
-        <div class="err" *ngIf="courseType.invalid && (courseType.dirty || courseType.touched)">
-          <div *ngIf="courseType.errors?.['required']">Course Type is required</div>
-          <div *ngIf="courseType.errors?.['minlength']">Minimum 3 characters required</div>
-          <div *ngIf="courseType.errors?.['maxlength']">Maximum 30 characters allowed</div>
+        <div class="err" *ngIf="contentType.invalid && (contentType.dirty || contentType.touched)">
+          <div *ngIf="contentType.errors?.['required']">Content Type is required</div>
+          <div *ngIf="contentType.errors?.['minlength']">Minimum 3 characters required</div>
+          <div *ngIf="contentType.errors?.['maxlength']">Maximum 30 characters allowed</div>
         </div>
       </div>
 
       <button class="submit" type="submit" [disabled]="matForm.invalid || saving">
         {{ saving ? 'Submitting...' : 'Submit' }}
       </button>
-
     </form>
   </div>
 
   <div class="modal-backdrop" *ngIf="confirmBoxOpen"></div>
   <div class="modal" *ngIf="confirmBoxOpen">
     <div class="modal-body">
-      <div class="modal-title">Successfully Added!</div>
+      <div class="modal-title" [ngClass]="confirmType">{{ confirmMessage }}</div>
       <div class="modal-actions">
         <button class="ok" type="button" (click)="onOk()">OK</button>
       </div>
