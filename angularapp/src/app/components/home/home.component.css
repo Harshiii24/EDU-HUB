@@ -7,6 +7,13 @@
     background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
     padding: 20px;
   }
+
+  .home-brand{
+    color: black;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
   
   /* Card container */
   .home-card {
@@ -46,6 +53,15 @@
   .animate-text {
     animation: textFadeIn 1s ease-out forwards;
     animation-delay: 0.8s; /* ✅ appears after title */
+  }
+  .hub-text {
+    color: black;
+  }
+  .home-brand {
+    color: black;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
   }
   
   /* Keyframes */

@@ -1,97 +1,146 @@
-<div class="registration-container">
 
-    <h2>Registration</h2>
+<div class="registration-wrapper">
+ 
+    <!-- YOUR EXISTING REGISTRATION FORM -->
+    <div class="registration-container">
+
+      <h2>Registration</h2>
+    
+      <form #regForm="ngForm" (ngSubmit)="register(regForm)">
+    
+        Username
+      
+        <!-- <input
+          type="text"
+          name="username"
+          placeholder="Username"
+          [(ngModel)]="user.Username"
+          required
+          #username="ngModel"
+        />
+        <div class="error" *ngIf="username.invalid && username.touched">
+          * Username is required
+        </div> -->
+        <!-- Username -->
+<input
+type="text"
+name="username"
+placeholder="Username"
+[(ngModel)]="user.Username"
+required
+pattern="^[A-Za-z][A-Za-z0-9_]*$"
+#username="ngModel"
+/>
+
+<!-- Required error -->
+<div class="error" *ngIf="username.errors?.['required'] && username.touched">
+* Username is required
+</div>
+
+<!-- Pattern error -->
+<div class="error" *ngIf="username.errors?.['pattern'] && username.touched">
+* Username must start with a letter and cannot begin with special characters.
+<br />
+<small>Example: John123, Rahul_Doe</small>
+</div>
+
+    
+        Email
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          [(ngModel)]="user.Email"
+          required
+          #email="ngModel"
+        />
+        <div class="error" *ngIf="email.invalid && email.touched">
+          * Email is required
+        </div>
+    
+      
   
-    <form #regForm="ngForm" (ngSubmit)="register(regForm)">
+        Password
+  <div class="password-wrapper">
+    <input
+      [type]="showPassword ? 'text' : 'password'"
+      name="password"
+      placeholder="Password"
+      [(ngModel)]="user.Password"
+      required
+      #password="ngModel"
+    />
   
-      <!-- Username -->
-      <input
-        type="text"
-        name="username"
-        placeholder="Username"
-        [(ngModel)]="user.Username"
-        required
-        #username="ngModel"
-      />
-      <div class="error" *ngIf="username.invalid && username.touched">
-        * Username is required
-      </div>
-  
-      <!-- Email -->
-      <input
-        type="email"
-        name="email"
-        placeholder="Email"
-        [(ngModel)]="user.Email"
-        required
-        #email="ngModel"
-      />
-      <div class="error" *ngIf="email.invalid && email.touched">
-        * Email is required
-      </div>
-  
-      <!-- Password -->
-      <input
-        type="password"
-        name="password"
-        placeholder="Password"
-        [(ngModel)]="user.Password"
-        required
-        #password="ngModel"
-      />
-      <div class="error" *ngIf="password.invalid && password.touched">
-        * Password is required
-      </div>
-  
-      <!-- Confirm Password -->
-      <input
-        type="password"
-        name="confirmPassword"
-        placeholder="Confirm Password"
-        [(ngModel)]="confirmPassword"
-        required
-        #confirmPwd="ngModel"
-      />
-      <div class="error" *ngIf="confirmPwd.invalid && confirmPwd.touched">
-        * Confirm Password is required
-      </div>
-      <div class="error" *ngIf="passwordMismatch">
-        * Passwords do not match
-      </div>
-  
-      <!-- Mobile Number -->
-      <input
-        type="text"
-        name="mobile"
-        placeholder="Mobile Number"
-        [(ngModel)]="user.MobileNumber"
-        required
-        #mobile="ngModel"
-      />
-      <div class="error" *ngIf="mobile.invalid && mobile.touched">
-        * Mobile Number is required
-      </div>
-  
-      <!-- Role -->
-      <select
-        name="role"
-        [(ngModel)]="user.UserRole"
-        required
-        #role="ngModel"
-      >
-        <option value="">Select Role</option>
-        <option value="Student">Student</option>
-        <option value="Educator">Educator</option>
-      </select>
-      <div class="error" *ngIf="role.invalid && role.touched">
-        * Role is required
-      </div>
-  
-      <!-- Submit -->
-      <button type="submit" [disabled]="regForm.invalid">
-        Register
-      </button>
-  
-    </form>
-  
+    <span class="toggle-btn" (click)="togglePassword()">
+      {{ showPassword ? 'Hide' : 'Show' }}
+    </span>
   </div>
+  
+  <div class="error" *ngIf="password.invalid && password.touched">
+    * Password is required
+  </div>
+    
+        
+  
+        Confirm Password
+  <div class="password-wrapper">
+    <input
+      [type]="showConfirmPassword ? 'text' : 'password'"
+      name="confirmPassword"
+      placeholder="Confirm Password"
+      [(ngModel)]="confirmPassword"
+      required
+      #confirmPwd="ngModel"
+    />
+  
+    <span class="toggle-btn" (click)="toggleConfirmPassword()">
+      {{ showConfirmPassword ? 'Hide' : 'Show' }}
+    </span>
+  </div>
+  
+  <div class="error" *ngIf="confirmPwd.invalid && confirmPwd.touched">
+    * Confirm Password is required
+  </div>
+    
+        Mobile Number
+        <input
+          type="text"
+          name="mobile"
+          placeholder="Mobile Number"
+          [(ngModel)]="user.MobileNumber"
+          required
+          #mobile="ngModel"
+        />
+        <div class="error" *ngIf="mobile.invalid && mobile.touched">
+          * Mobile Number is required
+        </div>
+    
+        Role
+        <select
+          name="role"
+          [(ngModel)]="user.UserRole"
+          required
+          #role="ngModel"
+        >
+          <option value="">Select Role</option>
+          <option value="Student">Student</option>
+          <option value="Educator">Educator</option>
+        </select>
+        <div class="error" *ngIf="role.invalid && role.touched">
+          * Role is required
+        </div>
+    
+        <!-- Submit -->
+        <button type="submit" [disabled]="regForm.invalid">
+          Register
+        </button>
+    
+      </form>
+    
+    </div>
+  </div>
+
+
+
+
+
