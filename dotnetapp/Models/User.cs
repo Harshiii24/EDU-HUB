@@ -36,6 +36,7 @@ namespace dotnetapp.Models
           // ✅ REQUIRED: Primary Key
        
         public int UserId { get; set; }
+        public string? AspNetUserId { get; set; }
 
      
         public string Email { get; set; }
