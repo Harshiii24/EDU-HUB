@@ -58,7 +58,7 @@ export class EducatoraddcourseComponent {
         if (status === 200 || status === 201 || status === 204) {
           this.showToast('Course added successfully', 'success');
           setTimeout(() => {
-            this.router.navigate(['educator/viewcourses']);
+            this.router.navigate(['/educator/viewcourses']);
           }, 1000);
           return;
         }
@@ -72,7 +72,7 @@ export class EducatoraddcourseComponent {
         if (status === 200 || status === 201 || status === 204) {
           this.showToast('Course added successfully', 'success');
           setTimeout(() => {
-            this.router.navigate(['/viewcourses']);
+            this.router.navigate(['/educator/viewcourses']);
           }, 1000);
           return;
         }

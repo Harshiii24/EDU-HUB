@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CourseService } from 'src/app/services/course.service';
+import { MaterialService } from 'src/app/services/material.service';
 import { Course } from 'src/app/models/course.model';
+import { Material } from 'src/app/models/material.model';
 
 @Component({
   selector: 'app-educatorviewcourse',
@@ -18,14 +20,20 @@ export class EducatorviewcourseComponent implements OnInit {
   selectedCourse: any = null;
 
   materialPopupOpen = false;
-  materialCourse: any = null;
+  materialLoading = false;
+  materialList: Material[] = [];
+  materialCourseTitle = '';
 
   toastVisible = false;
   toastMessage = '';
   toastType: 'success' | 'error' = 'success';
   toastTimer: any;
 
-  constructor(private courseService: CourseService, private router: Router) {}
+  constructor(
+    private courseService: CourseService,
+    private materialService: MaterialService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.fetchCourses();
@@ -56,7 +64,7 @@ export class EducatorviewcourseComponent implements OnInit {
       return;
     }
 
-    this.filteredCourses = this.courses.filter(c => {
+    this.filteredCourses = this.courses.filter((c: any) => {
       const title = (this.getTitle(c) || '').toLowerCase();
       const desc = (this.getDescription(c) || '').toLowerCase();
       const level = (this.getLevel(c) || '').toLowerCase();
@@ -66,22 +74,39 @@ export class EducatorviewcourseComponent implements OnInit {
 
   onEditClick(course: any): void {
     const id = this.getId(course);
-    this.router.navigate([`educator/editcourse/${id}`]);
+    this.router.navigate([`/educator/editcourse/${id}`]);
   }
 
   onAddMaterialClick(course: any): void {
     const id = this.getId(course);
-    this.router.navigate(['educator/addmaterial'], { queryParams: { courseId: id } });
+    this.router.navigate(['/educator/addmaterial'], { queryParams: { courseId: id } });
   }
 
   onViewMaterialClick(course: any): void {
-    this.materialCourse = course;
+    const courseId = this.getId(course);
+
+    this.materialCourseTitle = this.getTitle(course);
+    this.materialList = [];
+    this.materialLoading = true;
     this.materialPopupOpen = true;
+
+    this.materialService.getMaterialsByCourseId(courseId).subscribe(
+      (data: any) => {
+        this.materialList = data || [];
+        this.materialLoading = false;
+      },
+      () => {
+        this.materialList = [];
+        this.materialLoading = false;
+      }
+    );
   }
 
   closeMaterialPopup(): void {
     this.materialPopupOpen = false;
-    this.materialCourse = null;
+    this.materialLoading = false;
+    this.materialList = [];
+    this.materialCourseTitle = '';
   }
 
   onDeleteClick(course: any): void {
@@ -97,30 +122,30 @@ export class EducatorviewcourseComponent implements OnInit {
   confirmDelete(): void {
     const id = this.getId(this.selectedCourse);
     this.confirmDeleteOpen = false;
-  
+
     if (!id) {
       this.showToast('Failed to delete course', 'error');
       this.selectedCourse = null;
       return;
     }
-  
+
     this.courseService.deleteCourse(id).subscribe(
       (res: any) => {
         const status = res?.status;
-  
-        if (status === 200 || status === 201 || status === 204) {
+
+        if (status === 200 || status === 201 || status === 204 || status == null) {
           this.courses = this.courses.filter(c => this.getId(c) !== id);
           this.filteredCourses = this.filteredCourses.filter(c => this.getId(c) !== id);
           this.showToast('Course deleted successfully', 'success');
         } else {
           this.showToast('Failed to delete course', 'error');
         }
-  
+
         this.selectedCourse = null;
       },
       (err: any) => {
         const status = err?.status;
-  
+
         if (status === 200 || status === 201 || status === 204) {
           this.courses = this.courses.filter(c => this.getId(c) !== id);
           this.filteredCourses = this.filteredCourses.filter(c => this.getId(c) !== id);
@@ -128,7 +153,7 @@ export class EducatorviewcourseComponent implements OnInit {
         } else {
           this.showToast('Failed to delete course', 'error');
         }
-  
+
         this.selectedCourse = null;
       }
     );
@@ -156,7 +181,7 @@ export class EducatorviewcourseComponent implements OnInit {
   }
 
   getId(c: any): number {
-    return c?.courseId ?? c?.CourseId ?? c?.id ?? 0;
+    return c?.courseId ?? c?.CourseId ?? c?.id ?? c?.Id ?? 0;
   }
 
   getTitle(c: any): string {
@@ -179,11 +204,23 @@ export class EducatorviewcourseComponent implements OnInit {
     return (c?.level ?? c?.Level ?? '').toString();
   }
 
-  getMaterialTitle(c: any): string {
-    return (c?.materialTitle ?? c?.title ?? c?.Title ?? 'Material').toString();
+  getMaterialTitle(m: any): string {
+    return (m?.Title ?? m?.title ?? '').toString();
   }
 
-  getMaterialDescription(c: any): string {
-    return (c?.materialDescription ?? c?.description ?? c?.Description ?? '').toString();
+  getMaterialDescription(m: any): string {
+    return (m?.Description ?? m?.description ?? '').toString();
+  }
+
+  getMaterialUrl(m: any): string {
+    return (m?.URL ?? m?.url ?? '').toString();
+  }
+
+  getMaterialUploadDate(m: any): any {
+    return m?.UploadDate ?? m?.uploadDate ?? null;
+  }
+
+  getMaterialContentType(m: any): string {
+    return (m?.ContentType ?? m?.contentType ?? '').toString();
   }
 }

@@ -47,43 +47,17 @@ Home
 
     <!-- STUDENT MENU -->
     <ng-container *ngIf="role === 'Student'">
-      <!-- <a routerLink="/courses" class="nav-link-custom">Courses</a>
-      <a routerLink="/enrolled" class="nav-link-custom">Enrolled Courses</a>
-      <a routerLink="/feedback" class="nav-link-custom">Feedback</a> -->
-      <!-- Student -->
-<a routerLink="/courses" class="nav-link-custom"
-routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-Courses
-</a>
-
-<a routerLink="/enrolled" class="nav-link-custom"
-routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-Enrolled Courses
-</a>
-
-<a routerLink="/feedback" class="nav-link-custom"
-routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-Feedback
-</a>
+      <a routerLink="/student/courses" class="nav-link-custom">Courses</a>
+      <a routerLink="/student/mycourses" class="nav-link-custom">Enrolled Courses</a>
+      <a routerLink="/student/addfeedback" class="nav-link-custom">Feedback</a>
     </ng-container>
 
     <!-- EDUCATOR MENU -->
     <ng-container *ngIf="role === 'Educator'">
-      <!-- <a routerLink="/courses" class="nav-link-custom">Courses</a> -->
-      <a routerLink="/student/course" class="nav-link-custom"
-routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-Courses
-</a>
-      <!-- <a routerLink="/enrollments" class="nav-link-custom">
-        Enrollment Requests
-      </a> -->
-      <a routerLink="/enrollments" class="nav-link-custom"
-   routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-  Enrollment Requests
-</a>
-      <!-- <a routerLink="/feedback" class="nav-link-custom">Feedback</a> -->
-      <a routerLink="/feedback" class="nav-link-custom" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-       Feedback</a>
+      <a routerLink="/educator/addcourses" class="nav-link-custom">Add Courses</a>
+      <a routerLink="/educator/viewcourses" class="nav-link-custom">View Courses</a>
+      <a routerLink="/educator/enrollments" class="nav-link-custom">Enrollment Requests</a>
+      <a routerLink="/educator/feedbacks" class="nav-link-custom">Feedback</a>
     </ng-container>
 
     <button class="btn logout-btn" (click)="logout()">Logout</button>

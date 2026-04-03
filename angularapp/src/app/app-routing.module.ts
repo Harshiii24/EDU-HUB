@@ -34,7 +34,6 @@ const routes: Routes = [
 
   // Default route → Login
    { path: '', redirectTo: '/home', pathMatch: 'full' },
-  // { path: '', component:HomeComponent },
 
   // Authentication
   { path: 'login', component: LoginComponent },
