@@ -28,6 +28,7 @@ import { EnrollmentlistComponent } from './components/enrollmentlist/enrollmentl
 
 // Error
 import { ErrorComponent } from './components/error/error.component';
+import { EducatoreditcourseComponent } from './components/educatoreditcourse/educatoreditcourse.component';
 
 const routes: Routes = [
 
@@ -49,7 +50,8 @@ const routes: Routes = [
   { path: 'student/viewfeedback', component: UserviewfeedbackComponent },
 
   // ---------- EDUCATOR ROUTES ----------
-  { path: 'educator/addcourse', component: EducatoraddcourseComponent },
+  {path: 'educator/editcourse/:id', component:EducatoreditcourseComponent },
+  { path: 'educator/addcourses', component: EducatoraddcourseComponent },
   { path: 'educator/addmaterial', component: EducatoraddmaterialComponent },
   { path: 'educator/viewcourses', component: EducatorviewcourseComponent },
   { path: 'educator/enrollments', component: EnrollmentlistComponent },
