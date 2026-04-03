@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { User } from '../models/user.model';
 import { Login } from '../models/login.model';
+import { jwtDecode } from 'jwt-decode';
 // import { Login } from '../models/login.model';
 
 @Injectable({
@@ -11,7 +12,7 @@ import { Login } from '../models/login.model';
 export class AuthService {
 
   
-  public apiUrl = 'https://8080-dedacfebbeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  public apiUrl = 'https://8080-efdbdbdfffaeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
 
   userRole$ = new BehaviorSubject<string>('');
   userId$ = new BehaviorSubject<number>(0);
@@ -19,6 +20,7 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   register(user: User): Observable<any> {
+    console.log(user.UserRole);
     return this.http.post(`${this.apiUrl}/api/register`, user);
   }
 
@@ -31,13 +33,17 @@ export class AuthService {
        
             localStorage.setItem('authToken', response.token);
 
-            this.userRole$.next(response.role);
-            localStorage.setItem('role', response.role);
+            const decoded = jwtDecode<payload>(response.token);
 
-            this.userId$.next(Number(response.userId));
-            localStorage.setItem('userId', response.userId);
+            localStorage.setItem('role',decoded.role);
+            localStorage.setItem('userId',decoded.userId);
           }
         })
       );
   }
+}
+
+export interface payload{
+  role?: string ;
+  userId?:string;
 }
