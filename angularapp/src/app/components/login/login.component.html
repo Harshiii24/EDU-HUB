@@ -1,5 +1,3 @@
-
-
 <div class="login-wrapper">
   <div class="login-card">
 
@@ -28,18 +26,29 @@
         </small>
       </div>
 
-      <!-- Password -->
+ 
+
+
       <div class="mb-4">
         <label>Password</label>
-        <input
-          type="password"
-          class="form-control custom-input"
-          name="Password"
-          [(ngModel)]="loginData.Password"
-          required
-          minlength="6"
-          #password="ngModel"
-        />
+      
+        <div class="password-wrapper">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            class="form-control custom-input"
+            name="Password"
+            [(ngModel)]="loginData.Password"
+            required
+            minlength="6"
+            #password="ngModel"
+          />
+      
+          <!-- Button INSIDE the input (right side) -->
+          <span class="toggle-btn" (click)="togglePassword()">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </span>
+        </div>
+      
         <small class="text-danger" *ngIf="password.invalid && password.touched">
           Password must be at least 6 characters
         </small>

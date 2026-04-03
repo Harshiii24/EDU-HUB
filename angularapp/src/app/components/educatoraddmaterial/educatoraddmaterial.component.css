@@ -1,0 +1,143 @@
+.page {
+    min-height: calc(100vh - 60px);
+    display: grid;
+    place-items: start center;
+    padding: 40px 0 60px;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+  }
+  
+  .card {
+    width: 420px;
+    background: #f6f6f6;
+    border: 1px solid #e7e7e7;
+    border-radius: 6px;
+    padding: 16px 16px 18px;
+  }
+  
+  .topbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  
+  .heading {
+    font-weight: 700;
+    color: #333;
+    font-size: 14px;
+  }
+  
+  .back {
+    position: absolute;
+    right: 0;
+    top: 0;
+    border: none;
+    background: #2f74ff;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .field label {
+    display: block;
+    font-weight: 700;
+    font-size: 12px;
+    color: #444;
+    margin-bottom: 4px;
+  }
+  
+  .field input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #d7d7d7;
+    border-radius: 4px;
+    outline: none;
+    font-size: 12px;
+    background: #fff;
+  }
+  
+  .req {
+    color: #d93025;
+    font-weight: 900;
+  }
+  
+  .err {
+    margin-top: 4px;
+    color: #d93025;
+    font-weight: 700;
+    font-size: 11px;
+  }
+  
+  .submit {
+    width: 70px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    background: #2ea44f;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  
+  .submit[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 999;
+  }
+  
+  .modal {
+    position: fixed;
+    left: 50%;
+    top: 58%;
+    transform: translate(-50%, -50%);
+    width: 240px;
+    background: #dff3df;
+    border: 1px solid #b7e1c0;
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+  }
+  
+  .modal-body {
+    padding: 14px 12px;
+    text-align: center;
+  }
+  
+  .modal-title {
+    font-weight: 700;
+    color: #1b5e20;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  
+  .modal-actions {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .ok {
+    border: none;
+    background: #2ea44f;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+  }

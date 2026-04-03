@@ -21,6 +21,7 @@ import { UsernavComponent } from './components/usernav/usernav.component';
 import { UserviewfeedbackComponent } from './components/userviewfeedback/userviewfeedback.component';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { EducatoreditcourseComponent } from './components/educatoreditcourse/educatoreditcourse.component';
 
 @NgModule({
   declarations: [
@@ -40,7 +41,8 @@ import { FormsModule } from '@angular/forms';
     StudentviewcourseComponent,
     UseraddfeedbackComponent,
     UsernavComponent,
-    UserviewfeedbackComponent
+    UserviewfeedbackComponent,
+    EducatoreditcourseComponent
   ],
   imports: [
     BrowserModule,
