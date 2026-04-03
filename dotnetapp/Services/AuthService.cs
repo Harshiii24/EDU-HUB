@@ -49,6 +49,7 @@ namespace dotnetapp.Services
             };
 
             var result = await _userManager.CreateAsync(applicationUser, model.Password);
+            model.AspNetUserId = applicationUser.Id;
             if (!result.Succeeded)
             {
                 return (0, "User creation failed");
@@ -84,12 +85,15 @@ namespace dotnetapp.Services
             }
 
             var roles = await _userManager.GetRolesAsync(user);
+            var users = await _context.Users.FirstOrDefaultAsync(e => e.AspNetUserId == user.Id);
 
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, user.UserName),
                 new Claim(ClaimTypes.Email, user.Email),
-                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                new Claim("role", users.UserRole),
+                new Claim("userId",users.UserId.ToString())
+                // new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
             };
 
             foreach (var role in roles)

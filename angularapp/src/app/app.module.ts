@@ -5,7 +5,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AdminnavComponent } from './components/adminnav/adminnav.component';
 import { AdminviewfeedbackComponent } from './components/adminviewfeedback/adminviewfeedback.component';
-import { AuthguardComponent } from './components/authguard/authguard.component';
 import { EducatoraddcourseComponent } from './components/educatoraddcourse/educatoraddcourse.component';
 import { EducatoraddmaterialComponent } from './components/educatoraddmaterial/educatoraddmaterial.component';
 import { EducatorviewcourseComponent } from './components/educatorviewcourse/educatorviewcourse.component';
@@ -28,7 +27,6 @@ import { FormsModule } from '@angular/forms';
     AppComponent,
     AdminnavComponent,
     AdminviewfeedbackComponent,
-    AuthguardComponent,
     EducatoraddcourseComponent,
     EducatoraddmaterialComponent,
     EducatorviewcourseComponent,
