@@ -47,27 +47,16 @@
   </div>
 
 
-<!-- 
 
- PUBLIC LANDING CONTENT (before login) -->
-<!-- <div *ngIf="!isLoggedIn" class="home-public">
 
-  <h1 class="text-center mt-5">EDU‑HUB</h1>
-
-  <p class="text-center mt-4">
-    EDU‑HUB is a learning platform designed to connect students and educators
-    on a single platform. Students can explore courses, track progress, and
-    gain certifications, while educators can manage content and guide learners.
-  </p>
-
-</div> -->
-
-<!-- STUDENT VIEW (after login) -->
-<!-- <div *ngIf="isLoggedIn && role === 'Student'">
+<!-- STUDENT VIEW (after login) --> 
+<div *ngIf="isLoggedIn && role === 'Student'">
+  <h3>Welcome Dear, Student to EDU‑HUB</h3>
   <app-studentnav></app-studentnav>
-</div> -->
+</div>
 
 <!-- EDUCATOR VIEW (after login) -->
-<!-- <div *ngIf="isLoggedIn && role === 'Educator'">
+ <div *ngIf="isLoggedIn && role === 'Educator'">
+  <h3>Welcome Admin to EDU‑HUB</h3>
   <app-educatornav></app-educatornav>
-</div> --> 
+</div> 

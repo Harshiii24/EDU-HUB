@@ -14,7 +14,7 @@ export class EnrollmentlistComponent  implements OnInit{
 
   userId: string | null = '';
 
-  // ✅ MATERIAL POPUP STATE
+  //  MATERIAL POPUP STATE
   showMaterialModal: boolean = false;
   selectedCourse: any = null;
 
@@ -60,13 +60,13 @@ export class EnrollmentlistComponent  implements OnInit{
       });
   }
 
-  // ✅ OPEN MATERIAL POPUP (View Material)
+  // OPEN MATERIAL POPUP (View Material)
   viewMaterial(course: any) {
     this.selectedCourse = course;
     this.showMaterialModal = true;
   }
 
-  // ✅ CLOSE MATERIAL POPUP
+  //CLOSE MATERIAL POPUP
   closeMaterial() {
     this.showMaterialModal = false;
     this.selectedCourse = null;
