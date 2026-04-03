@@ -1,33 +1,26 @@
-/* Main Navbar */
 .custom-navbar {
   height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(90deg, #0f0c29, #302b63, #2c2c54);
+  background: linear-gradient(90deg, #0f0c29, #302b63, #24243e);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
-/* Brand */
-.navbar-brand {
+.navbar-brand h1 {
   color: #ffffff;
+  margin: 0;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
-.hub-text {
-  color: #c77dff;
-}
-
-/* Right Actions */
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
 }
 
-/* Links */
 .nav-link-custom {
   color: #e0e0e0;
   text-decoration: none;
@@ -40,7 +33,6 @@
   transform: translateY(-1px);
 }
 
-/* Logout Button */
 .logout-btn {
   background: linear-gradient(135deg, #7209b7, #560bad);
   border: none;
@@ -48,30 +40,30 @@
   padding: 6px 16px;
   border-radius: 20px;
   font-weight: 600;
-  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .logout-btn:hover {
-  transform: translateY(-2px);
   box-shadow: 0 6px 14px rgba(114, 9, 183, 0.6);
+}
+
+/* ROLE BADGE */
+.role-badge {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 
 
 
-/* .navbar {
-    background-color: #1f3c88;
-    color: white;
-    padding: 12px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .right a {
-    color: white;
-    margin-left: 20px;
-    text-decoration: none;
-    font-weight: 500;
-  }
-   */
+
+
+
+
+
+
+
