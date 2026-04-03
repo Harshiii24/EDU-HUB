@@ -40,10 +40,10 @@ togglePassword(): void {
 
         //  Redirect based on role
         if (role === 'Student') {
-          this.router.navigate(['/student/dashboard']);
+          this.router.navigate(['/home']);
         } 
         else if (role === 'Educator') {
-          this.router.navigate(['/educator/dashboard']);
+          this.router.navigate(['/home']);
         } 
         else {
           // fallback
