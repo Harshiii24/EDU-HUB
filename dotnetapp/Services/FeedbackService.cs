@@ -18,7 +18,9 @@ namespace dotnetapp.Services
 
         public async Task<IEnumerable<Feedback>> GetAllFeedbacks()
         {
-            return await _context.Feedbacks.ToListAsync();
+            return await _context.Feedbacks
+            .Include(f=>f.User)
+            .ToListAsync();
         }
 
         public async Task<IEnumerable<Feedback>> GetFeedbacksByUserId(int userId)
@@ -28,9 +30,18 @@ namespace dotnetapp.Services
 
         public async Task<bool> AddFeedback(Feedback feedback)
         {
-            _context.Feedbacks.Add(feedback);
-            await _context.SaveChangesAsync();
-            return true;
+              try
+            {
+                _context.Feedbacks.Add(feedback);
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ERROR while adding feedback:");
+                Console.WriteLine(ex.Message);
+                throw;
+            }
         }
 
         public async Task<bool> DeleteFeedback(int feedbackId)

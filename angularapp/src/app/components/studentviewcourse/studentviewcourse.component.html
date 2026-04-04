@@ -1,53 +1,55 @@
 <div class="page">
-  <div class="header">
-    <h2>Available Courses</h2>
-    <div class="rule"></div>
-  </div>
+  <div class="page-content" [class.blurred]="showEnrollFormPopup || termsPopupOpen || showMaterialPopup">
+    <div class="header">
+      <h2>Available Courses</h2>
+      <div class="rule"></div>
+    </div>
 
-  <div class="toolbar">
-    <input
-      class="search"
-      type="text"
-      placeholder="Search..."
-      [(ngModel)]="searchText"
-      name="searchText"
-      (ngModelChange)="onSearchChange($event)"
-    />
-  </div>
+    <div class="toolbar">
+      <input
+        class="search"
+        type="text"
+        placeholder="Search..."
+        [(ngModel)]="searchText"
+        name="searchText"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </div>
 
-  <div class="status" *ngIf="loading">Loading courses...</div>
+    <div class="status" *ngIf="loading">Loading courses...</div>
 
-  <div class="table-wrap" *ngIf="!loading">
-    <table class="course-table">
-      <thead>
-        <tr>
-          <th class="col-sn">S.No</th>
-          <th class="col-name">Course Name</th>
-          <th class="col-desc">Course Description</th>
-          <th class="col-date">Start Date</th>
-          <th class="col-date">End Date</th>
-          <th class="col-action">Action</th>
-        </tr>
-      </thead>
+    <div class="table-wrap" *ngIf="!loading">
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th class="col-sn">S.No</th>
+            <th class="col-name">Course Name</th>
+            <th class="col-desc">Course Description</th>
+            <th class="col-date">Start Date</th>
+            <th class="col-date">End Date</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
 
-      <tbody>
-        <tr *ngFor="let course of filteredCourses; let i = index">
-          <td>{{ i + 1 }}</td>
-          <td>{{ getCourseName(course) }}</td>
-          <td>{{ getCourseDescription(course) }}</td>
-          <td>{{ getStartDate(course) | date:'dd-MM-yyyy' }}</td>
-          <td>{{ getEndDate(course) | date:'dd-MM-yyyy' }}</td>
-          <td class="actions">
-            <button class="btn enroll" type="button" (click)="onEnrollClick(course)">Enroll</button>
-            <button class="btn material" type="button" (click)="onViewMaterialClick(course)">View Material</button>
-          </td>
-        </tr>
+        <tbody>
+          <tr *ngFor="let course of filteredCourses; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ getCourseName(course) }}</td>
+            <td>{{ getCourseDescription(course) }}</td>
+            <td>{{ getStartDate(course) | date:'dd-MM-yyyy' }}</td>
+            <td>{{ getEndDate(course) | date:'dd-MM-yyyy' }}</td>
+            <td class="actions">
+              <button class="btn enroll" type="button" (click)="onEnrollClick(course)">Enroll</button>
+              <button class="btn material" type="button" (click)="onViewMaterialClick(course)">View Material</button>
+            </td>
+          </tr>
 
-        <tr *ngIf="filteredCourses.length === 0">
-          <td class="empty" colspan="6">No courses found</td>
-        </tr>
-      </tbody>
-    </table>
+          <tr *ngIf="filteredCourses.length === 0">
+            <td class="empty" colspan="6">No courses found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <div class="modal-backdrop" *ngIf="showEnrollFormPopup" (click)="onCloseEnrollPopup()"></div>
@@ -124,7 +126,11 @@
           #agree="ngModel"
           required
         />
-        <label>I agree to the terms <span class="req">*</span></label>
+        <label>
+          I agree to the
+          <a class="terms-link" href="javascript:void(0)" (click)="openTermsPopup()">terms</a>
+          <span class="req">*</span>
+        </label>
       </div>
 
       <div class="err" *ngIf="agree.invalid && (agree.dirty || agree.touched)">
@@ -138,6 +144,35 @@
     </form>
   </div>
 
+  <div class="modal-backdrop terms-backdrop" *ngIf="termsPopupOpen" (click)="closeTermsPopup()"></div>
+
+  <div class="modal terms-modal terms-layer" *ngIf="termsPopupOpen">
+    <div class="modal-header">
+      <div class="modal-title">Terms & Conditions</div>
+      <button class="x" type="button" (click)="closeTermsPopup()">×</button>
+    </div>
+
+    <div class="modal-body terms-body">
+      <div class="terms-text">
+        <p><b>1.</b> Enrollment is subject to course availability.</p>
+        <p><b>2.</b> Provide correct details while enrolling.</p>
+        <p><b>3.</b> Materials are only for learning and must not be redistributed.</p>
+        <p><b>4.</b> Any misuse may lead to access restrictions.</p>
+        <p><b>5.</b> By accepting, you agree to follow platform rules.</p>
+      </div>
+
+      <div class="terms-accept">
+        <input type="checkbox" [(ngModel)]="termsModel.accepted" name="termsAccepted" />
+        <span>I have read and accept the terms</span>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn yes" type="button" [disabled]="!termsModel.accepted" (click)="confirmTerms()">Accept</button>
+        <button class="btn no" type="button" (click)="closeTermsPopup()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" *ngIf="showMaterialPopup" (click)="onCloseMaterialPopup()"></div>
 
   <div class="modal material-modal" *ngIf="showMaterialPopup">
@@ -145,20 +180,15 @@
       <div class="modal-title">Materials</div>
       <button class="x" type="button" (click)="onCloseMaterialPopup()">×</button>
     </div>
+
     <div class="modal-body">
-      <div class="mat-line">
-        <span class="label">Course:</span>
-        <span class="value">{{ selectedCourse ? getCourseName(selectedCourse) : '' }}</span>
+      <div class="line">
+        <span class="courseTit">
+          <h3><i>{{ materialCourseTitle }}</i></h3>
+        </span>
       </div>
-      <div class="mat-line">
-        <span class="label">Title:</span>
-        <span class="value">{{ selectedCourse ? getMaterialTitle(selectedCourse) : '' }}</span>
-      </div>
-      <div class="mat-line">
-        <span class="label">Description:</span>
-        <span class="value">{{ selectedCourse ? getMaterialDescription(selectedCourse) : '' }}</span>
-      </div>
-      <div class="mat-line">
+
+      <div class="line duration-line">
         <span class="label">Duration:</span>
         <span class="value">
           {{ selectedCourse ? (getStartDate(selectedCourse) | date:'dd MMM yyyy') : '' }}
@@ -166,11 +196,49 @@
           {{ selectedCourse ? (getEndDate(selectedCourse) | date:'dd MMM yyyy') : '' }}
         </span>
       </div>
+
+      <div class="status" *ngIf="materialLoading">Loading materials...</div>
+
+      <div class="empty-box" *ngIf="!materialLoading && materialList.length === 0">
+        No materials found for this course
+      </div>
+
+      <div *ngIf="!materialLoading && materialList.length > 0" class="mat-scroll">
+        <div class="mat-card" *ngFor="let m of materialList; let i = index">
+          <div class="line">
+            <span class="label">Title:</span>
+            <span class="value">{{ getMaterialTitle(m) }}</span>
+          </div>
+
+          <div class="line">
+            <span class="label">Description:</span>
+            <span class="value">{{ getMaterialDescription(m) }}</span>
+          </div>
+
+          <div class="line">
+            <span class="label">URL:</span>
+            <span class="value">
+              <a class="link" [href]="getMaterialUrl(m)" target="_blank">{{ getMaterialUrl(m) }}</a>
+            </span>
+          </div>
+
+          <div class="line">
+            <span class="label">Created Date:</span>
+            <span class="value">{{ getMaterialUploadDate(m) | date:'dd MMM yyyy' }}</span>
+          </div>
+
+          <div class="line">
+            <span class="label">Content Type:</span>
+            <span class="value">{{ getMaterialContentType(m) }}</span>
+          </div>
+
+          <div class="sep" *ngIf="i < materialList.length - 1"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- <div class="toast" *ngIf="toastVisible" [ngClass]="toastType" (click)="closeToast()"> -->
-    <div class="toast" [class.show]="toastVisible" [ngClass]="toastType" (click)="closeToast()">
+  <div class="toast" [class.show]="toastVisible" [ngClass]="toastType" (click)="closeToast()">
     <div class="icon">{{ toastType === 'success' ? '✓' : '✕' }}</div>
     <div class="msg">{{ toastMessage }}</div>
   </div>

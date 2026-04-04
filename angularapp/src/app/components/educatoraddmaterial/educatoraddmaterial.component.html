@@ -1,21 +1,11 @@
 <div class="page">
   <div class="card">
     <div class="topbar">
-      <div class="heading">Add Material</div>
+      <div class="heading">{{ editMode ? 'Edit Material' : 'Add Material' }}</div>
       <button class="back" type="button" (click)="onBack()">Back</button>
     </div>
 
     <form #matForm="ngForm" class="form" (ngSubmit)="onSubmit()">
-      <div class="field">
-        <label>Course Id</label>
-        <input type="text" [value]="courseId" readonly />
-      </div>
-
-      <div class="field">
-        <label>Course Description</label>
-        <input type="text" [value]="courseDescription" readonly />
-      </div>
-
       <div class="field">
         <label>Title <span class="req">*</span></label>
         <input
@@ -88,10 +78,38 @@
         </div>
       </div>
 
-      <button class="submit" type="submit" [disabled]="matForm.invalid || saving">
-        {{ saving ? 'Submitting...' : 'Submit' }}
-      </button>
+      <div class="btn-row">
+        <button
+          class="submit"
+          [ngClass]="editMode ? 'update' : 'create'"
+          type="submit"
+          [disabled]="matForm.invalid || saving || deleting"
+        >
+          {{ saving ? (editMode ? 'Updating...' : 'Submitting...') : (editMode ? 'Update' : 'Submit') }}
+        </button>
+
+        <button
+          *ngIf="editMode"
+          class="submit del"
+          type="button"
+          [disabled]="saving || deleting"
+          (click)="onDeleteClick()"
+        >
+          {{ deleting ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
     </form>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="confirmDeleteOpen"></div>
+  <div class="modal" *ngIf="confirmDeleteOpen">
+    <div class="modal-body">
+      <div class="modal-title error">Are you sure you want to delete this material?</div>
+      <div class="modal-actions">
+        <button class="ok delok" type="button" (click)="confirmDelete()">OK</button>
+        <button class="ok cancel" type="button" (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
   </div>
 
   <div class="modal-backdrop" *ngIf="confirmBoxOpen"></div>

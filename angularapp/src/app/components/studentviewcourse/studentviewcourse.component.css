@@ -1,6 +1,19 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 .page {
   padding: 18px 0 40px;
   font-family: Arial, sans-serif;
+}
+
+.page-content.blurred {
+  filter: blur(6px);
+  transform: translateZ(0);
+  pointer-events: none;
+  user-select: none;
 }
 
 .header {
@@ -26,8 +39,6 @@
 .toolbar {
   width: 92%;
   margin: 18px auto 10px;
-  display: flex;
-  justify-content: flex-start;
 }
 
 .search {
@@ -81,10 +92,11 @@
 
 .btn {
   border: none;
-  padding: 6px 12px;
+  padding: 6px 14px;
   font-size: 12px;
   border-radius: 4px;
   cursor: pointer;
+  min-width: 110px;
 }
 
 .enroll {
@@ -107,10 +119,12 @@
   color: #fff;
 }
 
+.empty-box,
 .empty {
   padding: 16px;
   color: #666;
   background: #fafafa;
+  border-radius: 6px;
 }
 
 .modal-backdrop {
@@ -118,6 +132,8 @@
   inset: 0;
   background: rgba(0,0,0,0.25);
   z-index: 999;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .modal {
@@ -125,19 +141,20 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 420px;
   background: #fff;
-  border-radius: 6px;
+  border-radius: 8px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.25);
   z-index: 1000;
+  max-width: calc(100vw - 40px);
 }
 
-.form-modal {
+.form-modal,
+.terms-modal {
   width: 460px;
 }
 
 .material-modal {
-  width: 420px;
+  width: 520px;
 }
 
 .modal-header {
@@ -149,8 +166,8 @@
 }
 
 .modal-title {
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: 800;
+  font-size: 15px;
   color: #333;
 }
 
@@ -185,6 +202,7 @@
 .field input[type="text"],
 .field input[type="email"] {
   width: 100%;
+  max-width: 100%;
   padding: 8px 10px;
   border: 1px solid #d6d6d6;
   border-radius: 4px;
@@ -195,6 +213,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.terms-link {
+  color: #2f74ff;
+  text-decoration: underline;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .req {
@@ -210,38 +235,121 @@
 }
 
 .modal-actions {
-  margin-top: 12px;
+  margin-top: 14px;
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
 }
 
-.btn[disabled] {
-  opacity: 0.6;
-  cursor: not-allowed;
+.terms-backdrop {
+  z-index: 2000;
 }
 
-.mat-line {
+.terms-layer {
+  z-index: 2100;
+}
+
+.terms-body {
+  padding: 14px 16px 16px;
+  height: 320px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.terms-text p {
+  margin: 6px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #333;
+}
+
+.terms-accept {
   display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-weight: 700;
+  color: #222;
+}
+
+.material-modal .modal-body {
+  padding: 12px 16px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.courseTit {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 4px 0 10px;
+}
+
+.courseTit h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #2b2b2b;
+  text-align: center;
+}
+
+.courseTit h3 i {
+  font-style: normal;
+}
+
+.duration-line {
+  margin-bottom: 10px;
+}
+
+.line {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0;
+  align-items: flex-start;
 }
 
 .label {
-  width: 90px;
-  font-weight: 700;
+  width: 120px;
+  min-width: 120px;
+  font-weight: 800;
   color: #555;
+  font-size: 13px;
 }
 
 .value {
   flex: 1;
   color: #333;
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.link {
+  color: #2f74ff;
+  text-decoration: underline;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.mat-scroll {
+  max-height: 240px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.sep {
+  height: 1px;
+  background: #eee;
+  margin: 10px 0;
 }
 
 .toast {
   position: fixed;
-  top: 0px;
-  right: 0px;
+  top: 80px;
+  right: 20px;
   min-width: 280px;
   max-width: 380px;
   padding: 12px 14px;
@@ -249,7 +357,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  z-index: 1200;
+  z-index: 2200;
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(0,0,0,0.18);
   font-weight: 700;
@@ -294,4 +402,9 @@
 .toast.error .icon {
   background: #d93025;
   color: #fff;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
