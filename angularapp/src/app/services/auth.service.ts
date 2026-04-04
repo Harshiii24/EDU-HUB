@@ -12,7 +12,7 @@ import { jwtDecode } from 'jwt-decode';
 export class AuthService {
 
   
-  public apiUrl = 'https://8080-dedacfebbeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  public apiUrl = 'https://8080-efdbdbdfffaeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
 
   userRole$ = new BehaviorSubject<string>('');
   userId$ = new BehaviorSubject<number>(0);
@@ -41,6 +41,43 @@ export class AuthService {
         })
       );
   }
+
+  
+  //  REQUIRED by your AuthGuard
+  isAuthenticated(): boolean {
+    const token = localStorage.getItem('authToken');
+    return !!token && token.trim().length > 0;
+  }
+
+  //  REQUIRED by your AuthGuard
+  getRole(): string {
+    return localStorage.getItem('role') || '';
+  }
+
+  // Helpful for other components
+  getUserId(): number {
+    return Number(localStorage.getItem('userId') || 0);
+  }
+
+  //  Helpful for services/interceptor
+  getToken(): string {
+    return localStorage.getItem('authToken') || '';
+  }
+
+  // Logout (prevents back-navigation issue when used with replaceUrl in router)
+  logout(): void {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('role');
+    localStorage.removeItem('userId');
+
+    this.userRole$.next('');
+    this.userId$.next(0);
+    
+  }
+
+
+
+
 }
 
 export interface payload{
