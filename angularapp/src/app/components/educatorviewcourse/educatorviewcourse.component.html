@@ -1,3 +1,4 @@
+
 <div class="page">
   <div class="page-content" [class.blurred]="confirmDeleteOpen || materialPopupOpen">
     <div class="header">
@@ -14,11 +15,26 @@
         name="searchText"
         (ngModelChange)="onSearchChange($event)"
       />
+      <!-- <button class="btn toggle" type="button" (click)="toggleView()">
+        {{ viewMode === 'table' ? 'Card View' : 'Table View' }}
+      </button> -->
+      <div
+        class="view-switch"
+        role="button"
+        tabindex="0"
+        (click)="toggleView()"
+        (keydown.enter)="toggleView()"
+        (keydown.space)="toggleView()"
+      >
+        <span class="switch-text left" [class.active]="viewMode === 'table'">Table View</span>
+        <span class="switch-text right" [class.active]="viewMode === 'card'">Card View</span>
+        <span class="switch-knob" [class.right]="viewMode === 'card'"></span>
+      </div>
     </div>
 
     <div class="status" *ngIf="loading">Loading courses...</div>
 
-    <div class="table-wrap" *ngIf="!loading">
+    <div class="table-wrap" *ngIf="!loading && viewMode === 'table'">
       <table class="course-table">
         <thead>
           <tr>
@@ -55,6 +71,42 @@
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="cards-wrap" *ngIf="!loading && viewMode === 'card'">
+      <div class="course-card" *ngFor="let c of filteredCourses; let i = index">
+        <div class="card-top">
+          <div class="card-title">
+            <span class="sn">#{{ i + 1 }}</span>
+            <span class="name">{{ getTitle(c) }}</span>
+          </div>
+          <div class="badge">{{ getLevel(c) }}</div>
+        </div>
+
+        <div class="card-desc">{{ getDescription(c) }}</div>
+
+        <div class="card-meta">
+          <div class="meta-row">
+            <span class="meta-label">Start:</span>
+            <span class="meta-value">{{ getStartDate(c) | date:'dd-MM-yyyy' }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">End:</span>
+            <span class="meta-value">{{ getEndDate(c) | date:'dd-MM-yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn edit" type="button" (click)="onEditClick(c)">Edit</button>
+          <button class="btn delete" type="button" (click)="onDeleteClick(c)">Delete</button>
+          <button class="btn" [ngClass]="hasMaterial(c) ? 'editmat' : 'addmat'" type="button" (click)="onMaterialActionClick(c)">
+            {{ hasMaterial(c) ? 'Edit Material' : 'Add Material' }}
+          </button>
+          <button class="btn viewmat" type="button" (click)="onViewMaterialClick(c)">View Material</button>
+        </div>
+      </div>
+
+      <div class="empty" *ngIf="filteredCourses.length === 0">No courses found</div>
     </div>
   </div>
 
