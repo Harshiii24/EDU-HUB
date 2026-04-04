@@ -1,7 +1,8 @@
+======
 <!-- Public landing page
 <div *ngIf="!isLoggedIn" class="home-public">
-    <h1 class="text-center mt-5">EDU‑HUB</h1>
-    <p class="text-center mt-3">
+<h1 class="text-center mt-5">EDU‑HUB</h1>
+<p class="text-center mt-3">
         EDU‑HUB is a comprehensive learning platform designed to seamlessly connect students and educators
          in one unified digital space. It empowers students to explore a wide range of courses, enroll in subjects 
          of interest, track their learning progress, and provide feedback on their educational journey. Educators 
@@ -10,29 +11,24 @@
            EDU‑HUB ensures a smooth and organized learning experience. 
         The platform promotes collaboration, accessibility, and continuous growth,
          making education more interactive, efficient, and future‑ready for all users.
-    </p> -->
-     
-  
-  <!-- Optional content after login -->
-  <!-- <div *ngIf="isLoggedIn" class="text-center mt-5">
-    <h3>Welcome to EDU‑HUB</h3>
-  </div> -->
+</p> -->
 
-
-
+<!-- Optional content after login -->
+<!-- <div *ngIf="isLoggedIn" class="text-center mt-5">
+<h3>Welcome to EDU‑HUB</h3>
+</div> -->
+ 
+ 
 <!-- Public landing page -->
 <div *ngIf="!isLoggedIn" class="home-hero">
-    <div class="home-card">
-  
-     
-      
-      <div class="home-brand">
-        <h2>
+<div class="home-card">
+
+<div class="home-brand">
+<h2>
         Edu-HUB</h2>
-      </div>
-  
-      <!-- Description Animation -->
-      <p class="home-text animate-text">
+</div>
+<!-- Description Animation -->
+<p class="home-text animate-text">
         EDU‑HUB is a comprehensive educational platform designed to seamlessly connect
         students and educators in one unified digital space. It empowers students to
         explore a wide range of courses, enroll in subjects of interest, track their
@@ -41,22 +37,123 @@
         enrollments, and engage with students effectively. With a user‑friendly
         interface and role‑based dashboards, EDU‑HUB ensures a smooth and organized
         learning experience, promoting collaboration, accessibility, and continuous growth.
-      </p>
-  
-    </div>
-  </div>
-
-
-
-
+</p>
+</div>
+</div>
+ 
+ 
+ 
 <!-- STUDENT VIEW (after login) --> 
 <div *ngIf="isLoggedIn && role === 'Student'">
-  <h3>Welcome Dear, Student to EDU‑HUB</h3>
+<!-- <h3>Welcome Dear, Student to EDU‑HUB</h3> -->
+<!-- <h3>Welcome {{user.username}} </h3> -->
+<h3 class="welcome-title">Welcome, {{ user.username }} 👋</h3>
+ 
+<p class="welcome-subtitle">
+  Your learning journey starts here. Explore, enroll, and grow every day!
+</p>
+ 
+<!-- 🎯 Motivation Quote -->
+<div class="quote-box">
+<p>
+    “Education is the most powerful weapon which you can use to change the world.”
+</p>
+<span>– Nelson Mandela</span>
+</div>
+ 
+<!-- 🚀 Feature Cards -->
+<div class="card-grid">
+ 
+  <div class="feature-card">
+<h3>📚 Explore Courses</h3>
+<p>Discover new subjects and unlock your potential.</p>
+<a routerLink="/student/courses">View Courses</a>
+</div>
+ 
+  <div class="feature-card">
+<h3>✅ My Enrollments</h3>
+<p>Track your enrolled courses and learning progress.</p>
+<a routerLink="/student/mycourses">My Courses</a>
+</div>
+ 
+  <div class="feature-card">
+<h3>📝 Share Feedback</h3>
+<p>Your voice matters. Help us improve learning experiences.</p>
+<a routerLink="/student/addfeedback">Give Feedback</a>
+</div>
+ 
+</div>
+ 
+<!-- 📈 Growth Message -->
+<div class="growth-message">
+  🌱 Keep learning consistently. Even small steps lead to big achievements.
+</div>
+ 
+<!-- ✅ Student Navigation -->
+ 
+ 
   <app-studentnav></app-studentnav>
 </div>
-
+ 
 <!-- EDUCATOR VIEW (after login) -->
- <div *ngIf="isLoggedIn && role === 'Educator'">
-  <h3>Welcome Admin to EDU‑HUB</h3>
+<div *ngIf="isLoggedIn && role === 'Educator'">
+<!-- <h3>Welcome Admin to EDU‑HUB</h3> -->
+<!-- <h3>Welcome {{user.Username}} </h3> -->
+<h3 class="welcome-title">Welcome, {{ user.username }} 👩‍🏫</h3>
+<p class="welcome-subtitle">
+  You’re shaping futures today. Create meaningful courses and guide learners to success.
+</p>
+ 
+<!-- 🌟 Educator Quote -->
+<div class="quote-box educator-quote">
+<p>
+    “A good teacher can inspire hope, ignite the imagination, and instill a love of learning.”
+</p>
+<span>– Brad Henry</span>
+</div>
+ 
+<!-- ⚡ Quick Action Cards -->
+<div class="card-grid">
+ 
+  <div class="feature-card educator-card">
+<h3>➕ Create New Course</h3>
+<p>Design a course with title, description and dates.</p>
+<a routerLink="/educator/addcourses">Create Course</a>
+</div>
+ 
+  <div class="feature-card educator-card">
+<h3>📘 View Courses</h3>
+<p>Manage courses and keep them updated.</p>
+<a routerLink="/educator/viewcourses">View Courses</a>
+</div>
+ 
+  <div class="feature-card educator-card">
+<h3>📩 Enrollment Requests</h3>
+<p>Approve or reject student enrollments.</p>
+<a routerLink="/educator/enrollments">View Enrollments</a>
+</div>
+ 
+  <div class="feature-card educator-card">
+<h3>📎 Add Material</h3>
+<p>Upload learning resources (URL-based material).</p>
+<a routerLink="/educator/addmaterial">Add Material</a>
+</div>
+ 
+  <div class="feature-card educator-card">
+<h3>💬 View Feedback</h3>
+<p>See student feedback to improve your teaching.</p>
+<a routerLink="/educator/feedbacks">Feedback</a>
+</div>
+ 
+</div>
+ 
+<!-- ✅ Mini Tip -->
+<div class="growth-message educator-tip">
+  ✨ Tip: Add short materials regularly — students stay engaged when learning is consistent.
+</div>
+ 
+<!-- ✅ Educator Navigation -->
+ 
   <app-educatornav></app-educatornav>
-</div> 
+</div>
+ 

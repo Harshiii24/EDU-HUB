@@ -131,7 +131,7 @@ export class StudentviewcourseComponent implements OnInit {
         if (status === 200 || status === 201 || status === 204) {
           this.showToast('Enrollment Successful', 'success');
           setTimeout(() => {
-            this.router.navigate(['/enrolled']);
+            this.router.navigate(['/student/courses']);
           }, 1000);
           return;
         }
