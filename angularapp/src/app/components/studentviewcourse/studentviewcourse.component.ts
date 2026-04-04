@@ -16,6 +16,7 @@ export class StudentviewcourseComponent implements OnInit {
   courses: Course[] = [];
   filteredCourses: Course[] = [];
   searchText = '';
+  loading = false;
 
   selectedCourse: Course | null = null;
 
@@ -26,12 +27,8 @@ export class StudentviewcourseComponent implements OnInit {
   materialList: Material[] = [];
   materialCourseTitle = '';
 
-  toastVisible = false;
-  toastMessage = '';
-  toastType: 'success' | 'error' = 'success';
-  toastTimer: any;
-
-  loading = false;
+  termsPopupOpen = false;
+  termsModel = { accepted: false };
 
   enrollModel = {
     studentName: '',
@@ -40,11 +37,10 @@ export class StudentviewcourseComponent implements OnInit {
     agree: false
   };
 
-  termsPopupOpen = false;
-
-  termsModel = {
-    accepted: false
-  };
+  toastVisible = false;
+  toastMessage = '';
+  toastType: 'success' | 'error' = 'success';
+  toastTimer: any;
 
   constructor(
     private courseService: CourseService,
@@ -60,7 +56,7 @@ export class StudentviewcourseComponent implements OnInit {
   fetchCourses(): void {
     this.loading = true;
     this.courseService.getAllCourses().subscribe(
-      (data) => {
+      (data: any) => {
         this.courses = data || [];
         this.filteredCourses = [...this.courses];
         this.loading = false;
@@ -82,7 +78,7 @@ export class StudentviewcourseComponent implements OnInit {
       return;
     }
 
-    this.filteredCourses = this.courses.filter(c => {
+    this.filteredCourses = this.courses.filter((c: any) => {
       const name = (this.getCourseName(c) || '').toLowerCase();
       const desc = (this.getCourseDescription(c) || '').toLowerCase();
       return name.includes(q) || desc.includes(q);
@@ -150,6 +146,24 @@ export class StudentviewcourseComponent implements OnInit {
     this.showToast('Enrollment Cancelled', 'error');
   }
 
+  onCloseEnrollPopup(): void {
+    this.showEnrollFormPopup = false;
+  }
+
+  openTermsPopup(): void {
+    this.termsModel.accepted = !!this.enrollModel.agree;
+    this.termsPopupOpen = true;
+  }
+
+  closeTermsPopup(): void {
+    this.termsPopupOpen = false;
+  }
+
+  confirmTerms(): void {
+    this.enrollModel.agree = this.termsModel.accepted;
+    this.termsPopupOpen = false;
+  }
+
   onViewMaterialClick(course: Course): void {
     this.selectedCourse = course;
     const courseId = this.getId(course);
@@ -178,29 +192,9 @@ export class StudentviewcourseComponent implements OnInit {
     this.materialCourseTitle = '';
   }
 
-  onCloseEnrollPopup(): void {
-    this.showEnrollFormPopup = false;
-  }
-
-  openTermsPopup(): void {
-    this.termsModel.accepted = !!this.enrollModel.agree;
-    this.termsPopupOpen = true;
-  }
-
-  closeTermsPopup(): void {
-    this.termsPopupOpen = false;
-  }
-
-  confirmTerms(): void {
-    this.enrollModel.agree = this.termsModel.accepted;
-    this.termsPopupOpen = false;
-  }
-
   closeToast(): void {
     this.toastVisible = false;
-    if (this.toastTimer) {
-      clearTimeout(this.toastTimer);
-    }
+    if (this.toastTimer) clearTimeout(this.toastTimer);
   }
 
   private showToast(message: string, type: 'success' | 'error'): void {
@@ -211,9 +205,7 @@ export class StudentviewcourseComponent implements OnInit {
       this.toastType = type;
       this.toastVisible = true;
 
-      if (this.toastTimer) {
-        clearTimeout(this.toastTimer);
-      }
+      if (this.toastTimer) clearTimeout(this.toastTimer);
 
       this.toastTimer = setTimeout(() => {
         this.toastVisible = false;

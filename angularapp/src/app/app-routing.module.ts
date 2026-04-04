@@ -4,7 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 // Authentication
 import { LoginComponent } from './components/login/login.component';
 import { RegistrationComponent } from './components/registration/registration.component'; 
-
+import { authguardGuard } from './components/authguard/authguard.guard';
 // Home + Navigation
 import { HomeComponent } from './components/home/home.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
@@ -43,18 +43,18 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent },
 
   // ---------- STUDENT ROUTES ----------
-  { path: 'student/courses', component: StudentviewcourseComponent },
-  { path: 'student/mycourses', component: MycourseComponent },
-  { path: 'student/addfeedback', component: UseraddfeedbackComponent },
-  { path: 'student/viewfeedback', component: UserviewfeedbackComponent },
-
+  { path: 'student/courses', component: StudentviewcourseComponent , canActivate: [authguardGuard], data: { roles: ['Student'] } },
+  { path: 'student/mycourses', component: MycourseComponent, canActivate: [authguardGuard], data: { roles: ['Student'] } },
+  { path: 'student/addfeedback', component: UseraddfeedbackComponent,canActivate: [authguardGuard], data: { roles: ['Student'] } },
+  { path: 'student/viewfeedback', component: UserviewfeedbackComponent,canActivate: [authguardGuard], data: { roles: ['Student'] } },
+ 
   // ---------- EDUCATOR ROUTES ----------
-  {path: 'educator/editcourse/:id', component:EducatoreditcourseComponent },
-  { path: 'educator/addcourses', component: EducatoraddcourseComponent },
-  { path: 'educator/addmaterial', component: EducatoraddmaterialComponent },
-  { path: 'educator/viewcourses', component: EducatorviewcourseComponent },
-  { path: 'educator/enrollments', component: EnrollmentlistComponent },
-  { path: 'educator/feedbacks', component: AdminviewfeedbackComponent },
+  {path: 'educator/editcourse/:id', component:EducatoreditcourseComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
+  { path: 'educator/addcourses', component: EducatoraddcourseComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
+  { path: 'educator/addmaterial', component: EducatoraddmaterialComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
+  { path: 'educator/viewcourses', component: EducatorviewcourseComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
+  { path: 'educator/enrollments', component: EnrollmentlistComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
+  { path: 'educator/feedbacks', component: AdminviewfeedbackComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
 
   // Navigation Components (optional routes)
   { path: 'navbar', component: NavbarComponent },

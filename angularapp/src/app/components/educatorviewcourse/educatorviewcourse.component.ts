@@ -4,6 +4,8 @@ import { CourseService } from 'src/app/services/course.service';
 import { MaterialService } from 'src/app/services/material.service';
 import { Course } from 'src/app/models/course.model';
 import { Material } from 'src/app/models/material.model';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 @Component({
   selector: 'app-educatorviewcourse',
@@ -39,58 +41,56 @@ export class EducatorviewcourseComponent implements OnInit {
 
   ngOnInit(): void {
     this.fetchCourses();
-    this.fetchMaterialMap();
   }
 
   fetchCourses(): void {
     this.loading = true;
     this.courseService.getAllCourses().subscribe(
-      (data) => {
+      (data: any) => {
         this.courses = data || [];
         this.filteredCourses = [...this.courses];
         this.loading = false;
+        this.fetchMaterialMap();
       },
       () => {
         this.courses = [];
         this.filteredCourses = [];
         this.loading = false;
+        this.materialByCourseId.clear();
         this.showToast('Failed to load courses', 'error');
       }
     );
   }
 
   fetchMaterialMap(): void {
-    this.materialService.getAllMaterials().subscribe(
-      (materials: any) => {
+    this.materialByCourseId.clear();
+    if (!this.courses.length) return;
+
+    const calls = this.courses.map((c: any) => {
+      const courseId = this.getId(c);
+      return this.materialService.getMaterialsByCourseId(courseId).pipe(
+        catchError(() => of([] as any[]))
+      );
+    });
+
+    forkJoin(calls).subscribe((results: any[]) => {
+      results.forEach((materials: any[], index: number) => {
+        const course = this.courses[index] as any;
+        const courseId = this.getId(course);
         const list = materials || [];
-        const latestByCourse = new Map<number, any>();
+        if (!list.length) return;
 
-        list.forEach((m: any) => {
-          const cid = this.getMaterialCourseId(m);
-          if (!cid) return;
-
-          const prev = latestByCourse.get(cid);
-          if (!prev) {
-            latestByCourse.set(cid, m);
-            return;
-          }
-
-          const prevTime = new Date(this.getMaterialUploadDate(prev) || 0).getTime();
-          const currTime = new Date(this.getMaterialUploadDate(m) || 0).getTime();
-          if (currTime >= prevTime) {
-            latestByCourse.set(cid, m);
-          }
+        list.sort((a: any, b: any) => {
+          const da = new Date(this.getMaterialUploadDate(a) || 0).getTime();
+          const db = new Date(this.getMaterialUploadDate(b) || 0).getTime();
+          return db - da;
         });
 
-        this.materialByCourseId.clear();
-        latestByCourse.forEach((mat, cid) => {
-          this.materialByCourseId.set(cid, this.getMaterialId(mat));
-        });
-      },
-      () => {
-        this.materialByCourseId.clear();
-      }
-    );
+        const latest = list[0];
+        const materialId = this.getMaterialId(latest);
+        if (materialId) this.materialByCourseId.set(courseId, materialId);
+      });
+    });
   }
 
   onSearchChange(value: string): void {
@@ -183,6 +183,7 @@ export class EducatorviewcourseComponent implements OnInit {
         if (status === 200 || status === 201 || status === 204 || status == null) {
           this.courses = this.courses.filter(c => this.getId(c) !== id);
           this.filteredCourses = this.filteredCourses.filter(c => this.getId(c) !== id);
+          this.materialByCourseId.delete(id);
           this.showToast('Course deleted successfully', 'success');
         } else {
           this.showToast('Failed to delete course', 'error');
@@ -194,6 +195,7 @@ export class EducatorviewcourseComponent implements OnInit {
         if (status === 200 || status === 201 || status === 204) {
           this.courses = this.courses.filter(c => this.getId(c) !== id);
           this.filteredCourses = this.filteredCourses.filter(c => this.getId(c) !== id);
+          this.materialByCourseId.delete(id);
           this.showToast('Course deleted successfully', 'success');
         } else {
           this.showToast('Failed to delete course', 'error');
@@ -220,7 +222,7 @@ export class EducatorviewcourseComponent implements OnInit {
 
       this.toastTimer = setTimeout(() => {
         this.toastVisible = false;
-      }, 1000);
+      }, 1200);
     }, 0);
   }
 
@@ -250,10 +252,6 @@ export class EducatorviewcourseComponent implements OnInit {
 
   getMaterialId(m: any): number {
     return m?.MaterialId ?? m?.materialId ?? 0;
-  }
-
-  getMaterialCourseId(m: any): number {
-    return m?.CourseId ?? m?.courseId ?? 0;
   }
 
   getMaterialTitle(m: any): string {

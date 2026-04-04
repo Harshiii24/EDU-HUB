@@ -209,7 +209,6 @@ export class EducatoraddmaterialComponent implements OnInit {
 
   onOk(): void {
     this.confirmBoxOpen = false;
-
     if (this.confirmType === 'success') {
       this.router.navigateByUrl('/educator/viewcourses');
     }

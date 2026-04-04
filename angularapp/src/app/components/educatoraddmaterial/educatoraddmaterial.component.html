@@ -101,9 +101,9 @@
     </form>
   </div>
 
-  <div class="modal-backdrop" *ngIf="confirmDeleteOpen"></div>
-  <div class="modal" *ngIf="confirmDeleteOpen">
-    <div class="modal-body">
+  <div class="app-backdrop" *ngIf="confirmDeleteOpen" (click)="cancelDelete()"></div>
+  <div class="app-modal confirm-modal" *ngIf="confirmDeleteOpen" (click)="$event.stopPropagation()">
+    <div class="app-modal-body">
       <div class="modal-title error">Are you sure you want to delete this material?</div>
       <div class="modal-actions">
         <button class="ok delok" type="button" (click)="confirmDelete()">OK</button>
@@ -112,9 +112,9 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" *ngIf="confirmBoxOpen"></div>
-  <div class="modal" *ngIf="confirmBoxOpen">
-    <div class="modal-body">
+  <div class="app-backdrop" *ngIf="confirmBoxOpen" (click)="onOk()"></div>
+  <div class="app-modal info-modal" *ngIf="confirmBoxOpen" (click)="$event.stopPropagation()">
+    <div class="app-modal-body">
       <div class="modal-title" [ngClass]="confirmType">{{ confirmMessage }}</div>
       <div class="modal-actions">
         <button class="ok" type="button" (click)="onOk()">OK</button>
