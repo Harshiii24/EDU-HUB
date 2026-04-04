@@ -20,7 +20,6 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles="Student")]
         public async Task<ActionResult<IEnumerable<Material>>> GetAllMaterials()
         {
             try

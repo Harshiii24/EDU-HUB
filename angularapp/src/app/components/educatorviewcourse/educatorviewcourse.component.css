@@ -1,3 +1,30 @@
+.courseTit {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;  
+}
+
+.courseTit h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #2b2b2b;
+  margin: 0;  
+  padding: 0;     
+}
+
+.courseTit h3 i {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.addmat {
+  background: #ff9800;
+  color: #fff;
+}
+
+.editmat {
+  background: #6f42c1;
+  color: #fff;
+}
 .link {
   color: #2f74ff;
   text-decoration: underline;
