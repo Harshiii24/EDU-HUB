@@ -52,11 +52,10 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" *ngIf="showEnrollFormPopup" (click)="onCloseEnrollPopup()"></div>
-
-  <div class="modal form-modal" *ngIf="showEnrollFormPopup">
-    <div class="modal-header">
-      <div class="modal-title">Enrollment Form</div>
+  <div class="app-backdrop" *ngIf="showEnrollFormPopup" (click)="onCloseEnrollPopup()"></div>
+  <div class="app-modal form-modal" *ngIf="showEnrollFormPopup" (click)="$event.stopPropagation()">
+    <div class="app-modal-header">
+      <div class="app-modal-title">Enrollment Form</div>
       <button class="x" type="button" (click)="onCloseEnrollPopup()">×</button>
     </div>
 
@@ -128,7 +127,11 @@
         />
         <label>
           I agree to the
-          <a class="terms-link" href="javascript:void(0)" (click)="openTermsPopup()">terms</a>
+          <a
+            class="terms-link"
+            href="javascript:void(0)"
+            (click)="openTermsPopup(); $event.preventDefault(); $event.stopPropagation()"
+          >terms</a>
           <span class="req">*</span>
         </label>
       </div>
@@ -137,22 +140,21 @@
         <div>Agreement is required</div>
       </div>
 
-      <div class="modal-actions">
-        <button class="btn yes" type="submit" [disabled]="enrollForm.invalid">Confirm Enroll</button>
+      <div class="app-actions">
+        <button class="btn yes" type="submit" [disabled]="enrollForm.invalid || !enrollModel.agree">Confirm Enroll</button>
         <button class="btn no" type="button" (click)="onCancelEnrollment()">Cancel</button>
       </div>
     </form>
   </div>
 
-  <div class="modal-backdrop terms-backdrop" *ngIf="termsPopupOpen" (click)="closeTermsPopup()"></div>
-
-  <div class="modal terms-modal terms-layer" *ngIf="termsPopupOpen">
-    <div class="modal-header">
-      <div class="modal-title">Terms & Conditions</div>
+  <div class="app-backdrop terms-backdrop" *ngIf="termsPopupOpen" (click)="closeTermsPopup()"></div>
+  <div class="app-modal terms-modal terms-layer" *ngIf="termsPopupOpen" (click)="$event.stopPropagation()">
+    <div class="app-modal-header">
+      <div class="app-modal-title">Terms & Conditions</div>
       <button class="x" type="button" (click)="closeTermsPopup()">×</button>
     </div>
 
-    <div class="modal-body terms-body">
+    <div class="app-modal-body terms-body">
       <div class="terms-text">
         <p><b>1.</b> Enrollment is subject to course availability.</p>
         <p><b>2.</b> Provide correct details while enrolling.</p>
@@ -166,26 +168,23 @@
         <span>I have read and accept the terms</span>
       </div>
 
-      <div class="modal-actions">
+      <div class="app-actions">
         <button class="btn yes" type="button" [disabled]="!termsModel.accepted" (click)="confirmTerms()">Accept</button>
         <button class="btn no" type="button" (click)="closeTermsPopup()">Cancel</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" *ngIf="showMaterialPopup" (click)="onCloseMaterialPopup()"></div>
-
-  <div class="modal material-modal" *ngIf="showMaterialPopup">
-    <div class="modal-header">
-      <div class="modal-title">Materials</div>
+  <div class="app-backdrop" *ngIf="showMaterialPopup" (click)="onCloseMaterialPopup()"></div>
+  <div class="app-modal material-modal" *ngIf="showMaterialPopup" (click)="$event.stopPropagation()">
+    <div class="app-modal-header">
+      <div class="app-modal-title">Materials</div>
       <button class="x" type="button" (click)="onCloseMaterialPopup()">×</button>
     </div>
 
-    <div class="modal-body">
-      <div class="line">
-        <span class="courseTit">
-          <h3><i>{{ materialCourseTitle }}</i></h3>
-        </span>
+    <div class="app-modal-body">
+      <div class="courseTit">
+        <h3>{{ materialCourseTitle }}</h3>
       </div>
 
       <div class="line duration-line">

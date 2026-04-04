@@ -16,8 +16,8 @@ export class UsernavComponent {
 
   logout() {
     localStorage.clear();
-    // this.router.navigate(['/login']);
-    this.router.navigateByUrl('/home', { replaceUrl: true });
+    this.router.navigate(['/login']);
+    // this.router.navigateByUrl('/home', { replaceUrl: true });
 
   }
 }

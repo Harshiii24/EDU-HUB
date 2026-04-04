@@ -9,13 +9,6 @@
   font-family: Arial, sans-serif;
 }
 
-.page-content.blurred {
-  filter: blur(6px);
-  transform: translateZ(0);
-  pointer-events: none;
-  user-select: none;
-}
-
 .header {
   width: 92%;
   margin: 0 auto;
@@ -119,32 +112,30 @@
   color: #fff;
 }
 
-.empty-box,
-.empty {
+.empty,
+.empty-box {
   padding: 16px;
   color: #666;
   background: #fafafa;
   border-radius: 6px;
 }
 
-.modal-backdrop {
+.app-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.25);
-  z-index: 999;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0,0,0,0.35);
+  z-index: 50000;
 }
 
-.modal {
+.app-modal {
   position: fixed;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-  z-index: 1000;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  z-index: 60000;
   max-width: calc(100vw - 40px);
 }
 
@@ -157,7 +148,7 @@
   width: 520px;
 }
 
-.modal-header {
+.app-modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -165,7 +156,7 @@
   border-bottom: 1px solid #eee;
 }
 
-.modal-title {
+.app-modal-title {
   font-weight: 800;
   font-size: 15px;
   color: #333;
@@ -185,6 +176,10 @@
 
 .form {
   padding: 14px 16px 16px;
+}
+
+.app-modal-body {
+  padding: 12px 16px;
 }
 
 .field {
@@ -234,7 +229,7 @@
   font-weight: 700;
 }
 
-.modal-actions {
+.app-actions {
   margin-top: 14px;
   display: flex;
   justify-content: center;
@@ -242,15 +237,14 @@
 }
 
 .terms-backdrop {
-  z-index: 2000;
+  z-index: 70000;
 }
 
 .terms-layer {
-  z-index: 2100;
+  z-index: 71000;
 }
 
 .terms-body {
-  padding: 14px 16px 16px;
   height: 320px;
   max-height: 70vh;
   overflow-y: auto;
@@ -272,8 +266,7 @@
   color: #222;
 }
 
-.material-modal .modal-body {
-  padding: 12px 16px;
+.material-modal .app-modal-body {
   max-height: 340px;
   overflow-y: auto;
 }
@@ -292,10 +285,6 @@
   font-weight: 900;
   color: #2b2b2b;
   text-align: center;
-}
-
-.courseTit h3 i {
-  font-style: normal;
 }
 
 .duration-line {
@@ -357,7 +346,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  z-index: 2200;
+  z-index: 72000;
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(0,0,0,0.18);
   font-weight: 700;
@@ -407,4 +396,10 @@
 .btn[disabled] {
   opacity: 0.6;
   cursor: not-allowed;
+}
+.page-content.blurred {
+  filter: blur(6px);
+  transform: translateZ(0);
+  pointer-events: none;
+  user-select: none;
 }

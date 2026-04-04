@@ -29,6 +29,8 @@ export class EducatoreditcourseComponent implements OnInit {
   toastType: 'success' | 'error' = 'success';
   toastTimer: any;
 
+  confirmUpdateOpen = false;
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -52,12 +54,12 @@ export class EducatoreditcourseComponent implements OnInit {
     this.courseService.getCourseById(this.courseId).subscribe(
       (c: any) => {
         this.loading = false;
-        this.model.title = c?.title ?? '';
-        this.model.description = c?.description ?? '';
-        this.model.courseStartDate = this.toDateInputValue(c?.courseStartDate);
-        this.model.courseEndDate = this.toDateInputValue(c?.courseEndDate);
-        this.model.category = c?.category ?? 'General';
-        this.model.level = c?.level ?? '';
+        this.model.title = c?.title ?? c?.Title ?? '';
+        this.model.description = c?.description ?? c?.Description ?? '';
+        this.model.courseStartDate = this.toDateInputValue(c?.courseStartDate ?? c?.CourseStartDate);
+        this.model.courseEndDate = this.toDateInputValue(c?.courseEndDate ?? c?.CourseEndDate);
+        this.model.category = c?.category ?? c?.Category ?? 'General';
+        this.model.level = c?.level ?? c?.Level ?? '';
       },
       () => {
         this.loading = false;
@@ -76,6 +78,15 @@ export class EducatoreditcourseComponent implements OnInit {
       this.showToast('Update failed', 'error');
       return;
     }
+    this.confirmUpdateOpen = true;
+  }
+
+  cancelUpdate(): void {
+    this.confirmUpdateOpen = false;
+  }
+
+  confirmUpdate(): void {
+    this.confirmUpdateOpen = false;
 
     const payload: Course = {
       courseId: this.courseId,
@@ -95,7 +106,7 @@ export class EducatoreditcourseComponent implements OnInit {
         this.showToast('Course updated successfully', 'success');
         setTimeout(() => {
           this.router.navigate(['/educator/viewcourses']);
-        }, 1000);
+        }, 1600);
       },
       (err: any) => {
         this.saving = false;
@@ -104,14 +115,14 @@ export class EducatoreditcourseComponent implements OnInit {
           this.showToast('Course updated successfully', 'success');
           setTimeout(() => {
             this.router.navigate(['/educator/viewcourses']);
-          }, 1000);
+          }, 1600);
           return;
         }
 
         this.showToast('Update failed', 'error');
         setTimeout(() => {
           this.router.navigate(['/educator/viewcourses']);
-        }, 1000);
+        }, 1600);
       }
     );
   }
@@ -122,9 +133,7 @@ export class EducatoreditcourseComponent implements OnInit {
 
   closeToast(): void {
     this.toastVisible = false;
-    if (this.toastTimer) {
-      clearTimeout(this.toastTimer);
-    }
+    if (this.toastTimer) clearTimeout(this.toastTimer);
   }
 
   private showToast(message: string, type: 'success' | 'error'): void {
@@ -135,13 +144,11 @@ export class EducatoreditcourseComponent implements OnInit {
       this.toastType = type;
       this.toastVisible = true;
 
-      if (this.toastTimer) {
-        clearTimeout(this.toastTimer);
-      }
+      if (this.toastTimer) clearTimeout(this.toastTimer);
 
       this.toastTimer = setTimeout(() => {
         this.toastVisible = false;
-      }, 1000);
+      }, 1400);
     }, 0);
   }
 

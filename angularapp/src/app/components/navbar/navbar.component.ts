@@ -37,8 +37,8 @@ export class NavbarComponent implements OnInit {
 
   logout(): void {
     localStorage.clear();
-    // this.router.navigate(['/login']);
-    this.router.navigateByUrl('/home', { replaceUrl: true });
+    this.router.navigate(['/login']);
+    // this.router.navigateByUrl('/home', { replaceUrl: true });
   }
 }
 
