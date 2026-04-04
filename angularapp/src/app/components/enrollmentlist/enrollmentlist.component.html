@@ -48,14 +48,13 @@
         <td>{{ i + 1 }}</td>
     
         <!-- ✅ Use PascalCase keys -->
-        <td>{{ e.Username }}</td>
-        <td>{{ e.CourseTitle }}</td>
-        <td>{{ e.EnrollmentDate | date:'yyyy-MM-dd' }}</td>
-    
+        <td>{{ getUsername(e) }}</td>
+        <td>{{ getCourseTitle(e) }}</td>
+        <td>{{ getEnrollmentDate(e) | date:'yyyy-MM-dd' }}</td>
+
         <td>
-          <span [class]="getStatusClass(e.Status)">{{ e.Status }}</span>
+          <span [class]="getStatusClass(getStatus(e))">{{ getStatus(e) }}</span>
         </td>
-    
         <td class="action-col">
           <!-- ✅ send FULL object to methods -->
           <button

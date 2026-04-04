@@ -17,6 +17,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles="Educator")]
         public async Task<ActionResult<IEnumerable<Enrollment>>> GetAll()
         {
             var list = await _service.GetAllEnrollments();
@@ -42,7 +43,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPut("{id}")]
-        [Authorize(Roles="Student")]
+        [Authorize(Roles="Educator")]
         public async Task<ActionResult> Update(int id, [FromBody] Enrollment en)
         {
             var ok = await _service.UpdateEnrollment(id, en);
@@ -60,7 +61,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet("user/{userId}")]
-        [Authorize(Roles="Educator")]
+        [Authorize(Roles="Student")]
         public async Task<ActionResult<IEnumerable<Enrollment>>> ByUser(int userId)
         {
             var list = await _service.GetEnrollmentsByUserId(userId);
