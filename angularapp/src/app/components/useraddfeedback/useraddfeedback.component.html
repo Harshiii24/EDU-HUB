@@ -1,1 +1,31 @@
-<h2>Add Feedback</h2>
+
+
+<div class="page-center">
+  <div class="feedback-box">
+
+    <h2>Add Feedback</h2>
+
+    <textarea
+      [(ngModel)]="feedbackText"
+      placeholder="Enter your feedback here..."
+      rows="6">
+    </textarea>
+
+    <p class="error-message" *ngIf="showError">
+      Feedback cannot be empty
+    </p>
+
+    <button (click)="submitFeedback()">
+      Submit
+    </button>
+
+  </div>
+</div>
+
+<!-- ✅ SUCCESS POPUP -->
+<div class="popup-overlay" *ngIf="showSuccessPopup">
+  <div class="popup-box">
+    <p>Successfully Added!</p>
+    <button (click)="closePopup()">OK</button>
+  </div>
+</div>
