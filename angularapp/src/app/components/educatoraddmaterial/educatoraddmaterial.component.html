@@ -1,14 +1,106 @@
-<h2>Add Material</h2>
+<div class="page">
+  <div class="card">
+    <div class="topbar">
+      <div class="heading">Add Material</div>
+      <button class="back" type="button" (click)="onBack()">Back</button>
+    </div>
 
-<div class="material-form">
-  <label>Title</label>
-  <input type="text" [(ngModel)]="material.Title">
+    <form #matForm="ngForm" class="form" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label>Course Id</label>
+        <input type="text" [value]="courseId" readonly />
+      </div>
 
-  <label>Description</label>
-  <input type="text" [(ngModel)]="material.Description">
+      <div class="field">
+        <label>Course Description</label>
+        <input type="text" [value]="courseDescription" readonly />
+      </div>
 
-  <label>URL</label>
-  <input type="text" [(ngModel)]="material.URL">
+      <div class="field">
+        <label>Title <span class="req">*</span></label>
+        <input
+          type="text"
+          name="title"
+          [(ngModel)]="model.title"
+          #title="ngModel"
+          required
+          minlength="3"
+          maxlength="40"
+          pattern="^[A-Za-z0-9 ]+$"
+        />
+        <div class="err" *ngIf="title.invalid && (title.dirty || title.touched)">
+          <div *ngIf="title.errors?.['required']">Title is required</div>
+          <div *ngIf="title.errors?.['minlength']">Minimum 3 characters required</div>
+          <div *ngIf="title.errors?.['maxlength']">Maximum 40 characters allowed</div>
+          <div *ngIf="title.errors?.['pattern']">Only letters, numbers and spaces allowed</div>
+        </div>
+      </div>
 
-  <button (click)="addMaterial()">Add</button>
+      <div class="field">
+        <label>Description <span class="req">*</span></label>
+        <input
+          type="text"
+          name="description"
+          [(ngModel)]="model.description"
+          #description="ngModel"
+          required
+          minlength="5"
+          maxlength="120"
+        />
+        <div class="err" *ngIf="description.invalid && (description.dirty || description.touched)">
+          <div *ngIf="description.errors?.['required']">Description is required</div>
+          <div *ngIf="description.errors?.['minlength']">Minimum 5 characters required</div>
+          <div *ngIf="description.errors?.['maxlength']">Maximum 120 characters allowed</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>URL <span class="req">*</span></label>
+        <input
+          type="text"
+          name="url"
+          [(ngModel)]="model.url"
+          #url="ngModel"
+          required
+          pattern="^https?:\/\/.+"
+        />
+        <div class="err" *ngIf="url.invalid && (url.dirty || url.touched)">
+          <div *ngIf="url.errors?.['required']">URL is required</div>
+          <div *ngIf="url.errors?.['pattern']">Enter a valid URL starting with http:// or https://</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Content Type <span class="req">*</span></label>
+        <input
+          type="text"
+          name="contentType"
+          [(ngModel)]="model.contentType"
+          #contentType="ngModel"
+          required
+          minlength="3"
+          maxlength="30"
+        />
+        <div class="err" *ngIf="contentType.invalid && (contentType.dirty || contentType.touched)">
+          <div *ngIf="contentType.errors?.['required']">Content Type is required</div>
+          <div *ngIf="contentType.errors?.['minlength']">Minimum 3 characters required</div>
+          <div *ngIf="contentType.errors?.['maxlength']">Maximum 30 characters allowed</div>
+        </div>
+      </div>
+
+      <button class="submit" type="submit" [disabled]="matForm.invalid || saving">
+        {{ saving ? 'Submitting...' : 'Submit' }}
+      </button>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="confirmBoxOpen"></div>
+  <div class="modal" *ngIf="confirmBoxOpen">
+    <div class="modal-body">
+      <div class="modal-title" [ngClass]="confirmType">{{ confirmMessage }}</div>
+      <div class="modal-actions">
+        <button class="ok" type="button" (click)="onOk()">OK</button>
+      </div>
+    </div>
+  </div>
 </div>

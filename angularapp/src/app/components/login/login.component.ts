@@ -12,30 +12,38 @@ export class LoginComponent {
 
   loginData: Login = new Login();
   errorMessage = '';
+  showPassword: boolean = false;
 
   constructor(
     private authService: AuthService,
     private router: Router
   ) {}
 
+  
+togglePassword(): void {
+  this.showPassword = !this.showPassword;
+}
+
+
   onLogin(form: any): void {
 
     if (form.invalid) {
       return;
     }
+  
 
     this.authService.login(this.loginData).subscribe({
       next: () => {
 
-        // ✅ Get role stored by AuthService
+        //  Get role stored by AuthService
         const role = localStorage.getItem('role');
 
-        // ✅ Redirect based on role
+        //  Redirect based on role
         if (role === 'Student') {
-          this.router.navigate(['/student/dashboard']);
+          this.router.navigate(['/home']);
         } 
         else if (role === 'Educator') {
-          this.router.navigate(['/educator/dashboard']);
+          this.router.navigate(['/home']);
         } 
         else {
           // fallback
