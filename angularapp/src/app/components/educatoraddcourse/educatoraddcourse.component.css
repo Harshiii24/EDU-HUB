@@ -6,9 +6,15 @@
   background: #ffffff;
   padding: 20px 0 40px;
 }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 .card {
   width: 380px;
+  max-width: calc(100vw - 40px);
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.12);
@@ -37,6 +43,10 @@
   gap: 12px;
 }
 
+.field {
+  width: 100%;
+}
+
 .field label {
   display: block;
   font-size: 12px;
@@ -48,11 +58,18 @@
 .field input,
 .field select {
   width: 100%;
+  max-width: 100%;
   padding: 8px 10px;
   border: 1px solid #d8d8d8;
   border-radius: 4px;
   outline: none;
   font-size: 12px;
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #0b5ed7;
 }
 
 .req {
@@ -83,6 +100,7 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
 
 .toast {
   position: fixed;

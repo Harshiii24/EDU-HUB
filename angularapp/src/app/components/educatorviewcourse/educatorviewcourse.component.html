@@ -42,7 +42,7 @@
           <td class="actions">
             <button class="btn edit" type="button" (click)="onEditClick(c)">Edit</button>
             <button class="btn delete" type="button" (click)="onDeleteClick(c)">Delete</button>
-            <button class="btn addmat" type="button" (click)="onAddMaterialClick(c)">Add Material</button>
+            <button class="btn" [ngClass]="hasMaterial(c) ? 'editmat' : 'addmat'" type="button" (click)="onMaterialActionClick(c)">{{ hasMaterial(c) ? 'Edit Material' : 'Add Material' }}</button>
             <button class="btn viewmat" type="button" (click)="onViewMaterialClick(c)">View Material</button>
           </td>
         </tr>
@@ -74,8 +74,7 @@
 
     <div class="modal-body">
       <div class="line">
-        <span class="label">Course:</span>
-        <span class="value">{{ materialCourseTitle }}</span>
+        <span class="courseTit"><h3><i>{{ materialCourseTitle }}</i></h3></span>
       </div>
 
       <div class="status" *ngIf="materialLoading">Loading materials...</div>

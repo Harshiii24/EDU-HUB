@@ -29,6 +29,8 @@ export class EducatorviewcourseComponent implements OnInit {
   toastType: 'success' | 'error' = 'success';
   toastTimer: any;
 
+  materialByCourseId = new Map<number, number>();
+
   constructor(
     private courseService: CourseService,
     private materialService: MaterialService,
@@ -37,6 +39,7 @@ export class EducatorviewcourseComponent implements OnInit {
 
   ngOnInit(): void {
     this.fetchCourses();
+    this.fetchMaterialMap();
   }
 
   fetchCourses(): void {
@@ -52,6 +55,40 @@ export class EducatorviewcourseComponent implements OnInit {
         this.filteredCourses = [];
         this.loading = false;
         this.showToast('Failed to load courses', 'error');
+      }
+    );
+  }
+
+  fetchMaterialMap(): void {
+    this.materialService.getAllMaterials().subscribe(
+      (materials: any) => {
+        const list = materials || [];
+        const latestByCourse = new Map<number, any>();
+
+        list.forEach((m: any) => {
+          const cid = this.getMaterialCourseId(m);
+          if (!cid) return;
+
+          const prev = latestByCourse.get(cid);
+          if (!prev) {
+            latestByCourse.set(cid, m);
+            return;
+          }
+
+          const prevTime = new Date(this.getMaterialUploadDate(prev) || 0).getTime();
+          const currTime = new Date(this.getMaterialUploadDate(m) || 0).getTime();
+          if (currTime >= prevTime) {
+            latestByCourse.set(cid, m);
+          }
+        });
+
+        this.materialByCourseId.clear();
+        latestByCourse.forEach((mat, cid) => {
+          this.materialByCourseId.set(cid, this.getMaterialId(mat));
+        });
+      },
+      () => {
+        this.materialByCourseId.clear();
       }
     );
   }
@@ -77,9 +114,20 @@ export class EducatorviewcourseComponent implements OnInit {
     this.router.navigate([`/educator/editcourse/${id}`]);
   }
 
-  onAddMaterialClick(course: any): void {
-    const id = this.getId(course);
-    this.router.navigate(['/educator/addmaterial'], { queryParams: { courseId: id } });
+  hasMaterial(course: any): boolean {
+    const courseId = this.getId(course);
+    return this.materialByCourseId.has(courseId);
+  }
+
+  onMaterialActionClick(course: any): void {
+    const courseId = this.getId(course);
+    const materialId = this.materialByCourseId.get(courseId);
+
+    if (materialId) {
+      this.router.navigate(['/educator/addmaterial'], { queryParams: { courseId, materialId } });
+    } else {
+      this.router.navigate(['/educator/addmaterial'], { queryParams: { courseId } });
+    }
   }
 
   onViewMaterialClick(course: any): void {
@@ -132,7 +180,6 @@ export class EducatorviewcourseComponent implements OnInit {
     this.courseService.deleteCourse(id).subscribe(
       (res: any) => {
         const status = res?.status;
-
         if (status === 200 || status === 201 || status === 204 || status == null) {
           this.courses = this.courses.filter(c => this.getId(c) !== id);
           this.filteredCourses = this.filteredCourses.filter(c => this.getId(c) !== id);
@@ -140,12 +187,10 @@ export class EducatorviewcourseComponent implements OnInit {
         } else {
           this.showToast('Failed to delete course', 'error');
         }
-
         this.selectedCourse = null;
       },
       (err: any) => {
         const status = err?.status;
-
         if (status === 200 || status === 201 || status === 204) {
           this.courses = this.courses.filter(c => this.getId(c) !== id);
           this.filteredCourses = this.filteredCourses.filter(c => this.getId(c) !== id);
@@ -153,7 +198,6 @@ export class EducatorviewcourseComponent implements OnInit {
         } else {
           this.showToast('Failed to delete course', 'error');
         }
-
         this.selectedCourse = null;
       }
     );
@@ -202,6 +246,14 @@ export class EducatorviewcourseComponent implements OnInit {
 
   getLevel(c: any): string {
     return (c?.level ?? c?.Level ?? '').toString();
+  }
+
+  getMaterialId(m: any): number {
+    return m?.MaterialId ?? m?.materialId ?? 0;
+  }
+
+  getMaterialCourseId(m: any): number {
+    return m?.CourseId ?? m?.courseId ?? 0;
   }
 
   getMaterialTitle(m: any): string {
