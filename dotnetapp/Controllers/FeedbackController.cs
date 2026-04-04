@@ -36,7 +36,7 @@ namespace dotnetapp.Controllers
         public async Task<ActionResult> Add([FromBody] Feedback feedback)
         {
             await _service.AddFeedback(feedback);
-            return Ok("Feedback added successfully");
+            return Ok();
         }
 
         [HttpDelete("{id}")]
@@ -45,7 +45,9 @@ namespace dotnetapp.Controllers
         {
             var ok = await _service.DeleteFeedback(id);
             if (!ok) return NotFound("Cannot find any feedback");
-            return Ok("Feedback deleted successfully");
+            return Ok(new {
+                message = "deleted succesfully"
+            });
         }
     }
 }

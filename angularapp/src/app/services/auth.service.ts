@@ -4,7 +4,7 @@ import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { User } from '../models/user.model';
 import { Login } from '../models/login.model';
 import { jwtDecode } from 'jwt-decode';
-// import { Login } from '../models/login.model';
+//import { Login } from '../models/login.model';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +12,7 @@ import { jwtDecode } from 'jwt-decode';
 export class AuthService {
 
   
-  public apiUrl = 'https://8080-efdbdbdfffaeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  public apiUrl = 'https://8080-aeadaededdcdeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
 
   userRole$ = new BehaviorSubject<string>('');
   userId$ = new BehaviorSubject<number>(0);
