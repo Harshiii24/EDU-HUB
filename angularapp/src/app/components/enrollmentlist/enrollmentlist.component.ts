@@ -26,11 +26,10 @@ export class EnrollmentlistComponent implements OnInit {
   role: string = (localStorage.getItem('role') || '').toLowerCase();
   userId: number = Number(localStorage.getItem('userId') || 0);
 
-  // ✅ Maps
+  
   private courseTitleMap = new Map<number, string>();
   private usernameMap = new Map<number, string>();
 
-  // ✅ same base url as your services
   private apiUrl = 'https://8080-baacdafcbceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
 
   constructor(
@@ -40,9 +39,9 @@ export class EnrollmentlistComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // ✅ Load mapping first (async), then load enrollments
+  
     this.loadCourseMap();
-    this.loadUserMap();       // if endpoint exists
+    this.loadUserMap();       
     this.loadAllEnrollments();
   }
 
@@ -70,11 +69,7 @@ export class EnrollmentlistComponent implements OnInit {
     });
   }
 
-  /**
-   * ✅ IMPORTANT:
-   * Username tabhi aa sakta hai jab backend me users fetch ka endpoint ho.
-   * Aapka endpoint agar /api/user nahi hai, to yaha sirf URL change karo.
-   */
+ 
   private loadUserMap(): void {
     this.http.get<any[]>(`${this.apiUrl}/api/user`, { headers: this.getAuthHeaders() }).subscribe({
       next: (users) => {
@@ -119,29 +114,7 @@ export class EnrollmentlistComponent implements OnInit {
     return list as Enrollment[];
   }
 
-  // approve(enr: Enrollment): void {
-  //   const updated: Enrollment = { ...enr, Status: 'Approved' };
-
-  //   this.enrollmentService.updateEnrollmentStatus(String(enr.EnrollmentId), updated).subscribe({
-  //     next: () => {
-  //       enr.Status = 'Approved';
-  //       this.showSuccess('Enrollment approved successfully.');
-  //     },
-  //     error: () => this.showError('Failed to approve enrollment.')
-  //   });
-  // }
-
-  // reject(enr: Enrollment): void {
-  //   const updated: Enrollment = { ...enr, Status: 'Rejected' };
-
-  //   this.enrollmentService.updateEnrollmentStatus(String(enr.EnrollmentId), updated).subscribe({
-  //     next: () => {
-  //       enr.Status = 'Rejected';
-  //       this.showSuccess('Enrollment rejected successfully.');
-  //     },
-  //     error: () => this.showError('Failed to reject enrollment.')
-  //   });
-  // }
+ 
   approve(enr: any): void {
     const payload = {
       EnrollmentId: enr?.EnrollmentId ?? enr?.enrollmentId,
@@ -157,7 +130,7 @@ export class EnrollmentlistComponent implements OnInit {
         this.showSuccess('Enrollment approved successfully.');
       },
       error: (err) => {
-        // ✅ Some environments return 200/204 in error callback
+        
         const status = err?.status;
         if (status === 200 || status === 201 || status === 204) {
           enr.Status = 'Approved';
@@ -195,24 +168,21 @@ export class EnrollmentlistComponent implements OnInit {
     });
   }
 
-  // ✅ Username from map (UserId -> Name)
   getUsername(e: any): string {
     const uid = Number(e?.UserId ?? e?.userId ?? 0);
     return this.usernameMap.get(uid) ?? `User-${uid || 'N/A'}`;
   }
 
-  // ✅ Course title from map (CourseId -> Title)
   getCourseTitle(e: any): string {
     const cid = Number(e?.CourseId ?? e?.courseId ?? 0);
     return this.courseTitleMap.get(cid) ?? `Course-${cid || 'N/A'}`;
   }
 
-  // ✅ date casing safe
+ 
   getEnrollmentDate(e: any): any {
     return e?.EnrollmentDate ?? e?.enrollmentDate ?? null;
   }
 
-  // ✅ status casing safe
   getStatus(e: any): string {
     return (e?.Status ?? e?.status ?? 'Pending').toString();
   }

@@ -47,7 +47,7 @@
       <tr *ngFor="let e of filteredEnrollments(); index as i">
         <td>{{ i + 1 }}</td>
     
-        <!-- ✅ Use PascalCase keys -->
+        
         <td>{{ getUsername(e) }}</td>
         <td>{{ getCourseTitle(e) }}</td>
         <td>{{ getEnrollmentDate(e) | date:'yyyy-MM-dd' }}</td>
@@ -56,7 +56,7 @@
           <span [class]="getStatusClass(getStatus(e))">{{ getStatus(e) }}</span>
         </td>
         <td class="action-col">
-          <!-- ✅ send FULL object to methods -->
+       
           <button
             class="btn approve"
             *ngIf="e.Status !== 'Approved'"
