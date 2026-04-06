@@ -207,12 +207,12 @@ export class RegistrationComponent {
   validateConfirmPassword(): void {
     const cp = this.confirmPassword?.trim() || '';
     if (!cp) {
-      this.errors.confirmPassword = 'Confirm password is required.';
+      this.errors.confirmPassword = 'Confirmation field is required.';
       return;
     }
 
     if ((this.user.Password || '') !== this.confirmPassword) {
-      this.errors.confirmPassword = 'Password and Confirm Password do not match.';
+      this.errors.confirmPassword = 'The two fields do not match.';
       return;
     }
 
