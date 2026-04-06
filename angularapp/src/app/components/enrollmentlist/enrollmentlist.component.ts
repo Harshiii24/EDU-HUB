@@ -81,7 +81,7 @@ export class EnrollmentlistComponent implements OnInit {
         });
       },
       error: () => {
-        // endpoint missing/forbidden => username can't be shown
+       
         this.usernameMap.clear();
       }
     });
