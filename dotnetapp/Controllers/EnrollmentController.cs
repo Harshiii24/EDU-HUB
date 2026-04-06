@@ -17,7 +17,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles="Educator")]
+        [Authorize(Roles = "Educator")]
         public async Task<ActionResult<IEnumerable<Enrollment>>> GetAll()
         {
             var list = await _service.GetAllEnrollments();
@@ -25,7 +25,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet("{id}")]
-        [Authorize(Roles="Student")]
+        [Authorize(Roles = "Student")]
         public async Task<ActionResult<Enrollment>> GetById(int id)
         {
             var result = await _service.GetEnrollmentById(id);
@@ -34,16 +34,39 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles="Student")]
+        [Authorize(Roles = "Student")]
         public async Task<ActionResult> Add([FromBody] Enrollment enrollment)
         {
+            if (enrollment == null || enrollment.UserId <= 0 || enrollment.CourseId <= 0)
+                return BadRequest("Invalid enrollment data");
+
+            var activeExists = await _service.IsActiveEnrollmentExists(enrollment.UserId, enrollment.CourseId);
+            if (activeExists)
+                return Conflict("Already enrolled or request already pending for this course");
+
+            var existing = await _service.GetEnrollmentByUserAndCourse(enrollment.UserId, enrollment.CourseId);
+
+            if (existing != null && existing.Status == "Rejected")
+            {
+                existing.Status = "Pending";
+                existing.EnrollmentDate = DateTime.UtcNow;
+
+                var okUpdate = await _service.UpdateEnrollment(existing.EnrollmentId, existing);
+                if (okUpdate) return Ok("Enrollment requested again");
+                return StatusCode(500, "Failed to re-request enrollment");
+            }
+
+            enrollment.EnrollmentDate = DateTime.UtcNow;
+            if (string.IsNullOrWhiteSpace(enrollment.Status))
+                enrollment.Status = "Pending";
+
             var ok = await _service.AddEnrollment(enrollment);
             if (ok) return Ok("Enrollment added successfully");
             return StatusCode(500, "Failed to add enrollment");
         }
 
         [HttpPut("{id}")]
-        [Authorize(Roles="Educator")]
+        [Authorize(Roles = "Educator")]
         public async Task<ActionResult> Update(int id, [FromBody] Enrollment en)
         {
             var ok = await _service.UpdateEnrollment(id, en);
@@ -52,7 +75,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Roles="Student")]
+        [Authorize(Roles = "Student")]
         public async Task<ActionResult> Delete(int id)
         {
             var ok = await _service.DeleteEnrollment(id);
@@ -61,7 +84,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet("user/{userId}")]
-        [Authorize(Roles="Student")]
+        [Authorize(Roles = "Student")]
         public async Task<ActionResult<IEnumerable<Enrollment>>> ByUser(int userId)
         {
             var list = await _service.GetEnrollmentsByUserId(userId);
@@ -69,7 +92,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet("course/{courseId}")]
-        [Authorize(Roles="Educator")]
+        [Authorize(Roles = "Educator")]
         public async Task<ActionResult<IEnumerable<Enrollment>>> ByCourse(int courseId)
         {
             var list = await _service.GetEnrollmentsByCourseId(courseId);

@@ -39,8 +39,22 @@
             <td>{{ getStartDate(course) | date:'dd-MM-yyyy' }}</td>
             <td>{{ getEndDate(course) | date:'dd-MM-yyyy' }}</td>
             <td class="actions">
-              <button class="btn enroll" type="button" (click)="onEnrollClick(course)">Enroll</button>
-              <button class="btn material" type="button" (click)="onViewMaterialClick(course)">View Material</button>
+              <button
+                class="btn enroll"
+                type="button"
+                (click)="onEnrollClick(course)"
+                [disabled]="enrolledCourseIds.has(getId(course))"
+              >
+                {{
+                  enrolledCourseIds.has(getId(course))
+                    ? (enrollmentStatusByCourseId.get(getId(course)) === 'Approved' ? 'Enrolled' : 'Pending')
+                    : 'Enroll'
+                }}
+              </button>
+
+              <button class="btn material" type="button" (click)="onViewMaterialClick(course)">
+                View Material
+              </button>
             </td>
           </tr>
 
@@ -131,7 +145,8 @@
             class="terms-link"
             href="javascript:void(0)"
             (click)="openTermsPopup(); $event.preventDefault(); $event.stopPropagation()"
-          >terms</a>
+            >terms</a
+          >
           <span class="req">*</span>
         </label>
       </div>
@@ -141,7 +156,9 @@
       </div>
 
       <div class="app-actions">
-        <button class="btn yes" type="submit" [disabled]="enrollForm.invalid || !enrollModel.agree">Confirm Enroll</button>
+        <button class="btn yes" type="submit" [disabled]="enrollForm.invalid || !enrollModel.agree">
+          Confirm Enroll
+        </button>
         <button class="btn no" type="button" (click)="onCancelEnrollment()">Cancel</button>
       </div>
     </form>
@@ -238,7 +255,9 @@
   </div>
 
   <div class="toast" [class.show]="toastVisible" [ngClass]="toastType" (click)="closeToast()">
-    <div class="icon">{{ toastType === 'success' ? '✓' : '✕' }}</div>
+    <div class="icon">
+      {{ toastType === 'success' ? '✓' : (toastType === 'warning' ? '!' : '✕') }}
+    </div>
     <div class="msg">{{ toastMessage }}</div>
   </div>
 </div>
