@@ -9,7 +9,7 @@
 
     <form #matForm="ngForm" class="form" (ngSubmit)="onSubmit()">
       <div class="field">
-        <label>Title <span class="req">*</span></label>
+        <label for="title">Title <span class="req">*</span></label>
         <input
           type="text"
           name="title"
@@ -29,7 +29,7 @@
       </div>
 
       <div class="field">
-        <label>Description <span class="req">*</span></label>
+        <label for="description">Description <span class="req">*</span></label>
         <input
           type="text"
           name="description"
@@ -47,7 +47,7 @@
       </div>
 
       <div class="field">
-        <label>URL <span class="req">*</span></label>
+        <label for="url">URL <span class="req">*</span></label>
         <input
           type="text"
           name="url"
@@ -63,7 +63,7 @@
       </div>
 
       <div class="field">
-        <label>Content Type <span class="req">*</span></label>
+        <label for="contentType">Content Type <span class="req">*</span></label>
         <input
           type="text"
           name="contentType"
