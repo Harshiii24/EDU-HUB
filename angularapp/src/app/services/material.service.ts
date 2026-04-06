@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class MaterialService {
-  public apiUrl= 'https://8080-baacdafcbceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  public apiUrl= 'https://8080-dedacfebbeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
 
   constructor(private http: HttpClient) {}
 

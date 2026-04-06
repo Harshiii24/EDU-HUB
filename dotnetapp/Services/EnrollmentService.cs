@@ -32,6 +32,26 @@ namespace dotnetapp.Services
                 .FirstOrDefaultAsync(e => e.EnrollmentId == enrollmentId);
         }
 
+        public async Task<Enrollment?> GetEnrollmentByUserAndCourse(int userId, int courseId)
+        {
+            return await _context.Enrollments
+                .FirstOrDefaultAsync(e => e.UserId == userId && e.CourseId == courseId);
+        }
+
+        public async Task<bool> IsActiveEnrollmentExists(int userId, int courseId)
+        {
+            return await _context.Enrollments.AnyAsync(e =>
+                e.UserId == userId &&
+                e.CourseId == courseId &&
+                (e.Status == "Pending" || e.Status == "Approved")
+            );
+        }
+
+        public async Task<bool> EnrollmentExists(int userId, int courseId)
+        {
+            return await IsActiveEnrollmentExists(userId, courseId);
+        }
+
         public async Task<bool> AddEnrollment(Enrollment enrollment)
         {
             await _context.Enrollments.AddAsync(enrollment);
