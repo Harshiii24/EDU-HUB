@@ -1,4 +1,4 @@
-<div class="registration-wrapper">
+<!-- <div class="registration-wrapper">
   <div class="registration-container">
 
 
@@ -6,7 +6,6 @@
     <form #regForm="ngForm" (ngSubmit)="register(regForm)" novalidate>
       <h2>Registration</h2>
 
-      <!-- Username -->
       <label>Username</label>
       <input type="text" name="username" placeholder="Full Name (e.g., John Doe)" [(ngModel)]="user.Username" required
         minlength="3" maxlength="40" (input)="validateUsername()" (blur)="validateUsername()" />
@@ -104,9 +103,86 @@
     </form>
 
     <div class="animation-side">
-      <!-- <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_jcikwtux.json" background="transparent"
+      <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_jcikwtux.json" background="transparent"
         speed="1" style="width: 100%; height: 100%;" loop autoplay>
-      </lottie-player> -->
+      </lottie-player>
     </div>
+  </div>
+</div> -->
+
+<div class="registration-wrapper">
+  <div class="registration-container">
+
+    <form #regForm="ngForm" (ngSubmit)="register(regForm)" novalidate>
+
+      <h2>Registration</h2>
+
+      <label>Username</label>
+      <input type="text" name="username"
+             [(ngModel)]="user.Username"
+             (input)="validateUsername()" />
+      <div class="error" *ngIf="errors.username">{{ errors.username }}</div>
+
+      <label>Email</label>
+      <input type="email" name="email"
+             [(ngModel)]="user.Email"
+             (input)="validateEmail()" />
+      <div class="error" *ngIf="errors.email">{{ errors.email }}</div>
+
+      <label>Primary Value</label>
+      <div class="password-wrapper">
+        <input
+          [type]="showPrimaryValue ? 'text' : 'password'"
+          name="primary"
+          [(ngModel)]="user.Password"
+          (input)="validatePrimary()"
+          (copy)="preventCopyPaste($event)"
+          (paste)="preventCopyPaste($event)"
+          (cut)="preventCopyPaste($event)"
+        />
+        <span class="toggle-btn" (click)="togglePrimary()">👁</span>
+      </div>
+      <div class="error" *ngIf="errors.secret" style="white-space: pre-line;">
+        {{ errors.secret }}
+      </div>
+
+      <label>Confirm Value</label>
+      <div class="password-wrapper">
+        <input
+          [type]="showConfirmValue ? 'text' : 'password'"
+          name="confirmValue"
+          [(ngModel)]="confirmValue"
+          (input)="validateConfirm()"
+          (copy)="preventCopyPaste($event)"
+          (paste)="preventCopyPaste($event)"
+          (cut)="preventCopyPaste($event)"
+        />
+        <span class="toggle-btn" (click)="toggleConfirm()">👁</span>
+      </div>
+      <div class="error" *ngIf="errors.confirmValue">
+        {{ errors.confirmValue }}
+      </div>
+
+      <label>Mobile Number</label>
+      <input type="text" name="mobile"
+             [(ngModel)]="user.MobileNumber"
+             (keypress)="allowOnlyNumbers($event)"
+             (input)="onMobileInput($event.target.value)" />
+      <div class="error" *ngIf="errors.mobile">{{ errors.mobile }}</div>
+
+      <label>Role</label>
+      <select name="role"
+              [(ngModel)]="user.UserRole"
+              (change)="validateRole()">
+        <option value="">Select Role</option>
+        <option value="Student">Student</option>
+        <option value="Educator">Educator</option>
+      </select>
+      <div class="error" *ngIf="errors.role">{{ errors.role }}</div>
+
+      <button type="submit">Register</button>
+
+    </form>
+
   </div>
 </div>
