@@ -78,26 +78,13 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// builder.Services.AddCors(options =>
-// {
-//     options.AddPolicy("CorsPolicy", policy =>
-//     {
-//         policy.WithOrigins(
-//                 "https://8081-dedacfebbeeafbfabbfffdeacfefabfc.premiumproject.examly.io",
-//                 "http://localhost:4200",
-//                 "https://localhost:4200"
-//             )
-//             .AllowAnyHeader()
-//             .AllowAnyMethod();
-//     });
-// });
-// CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll",
-        policy => policy.AllowAnyOrigin()
-                        .AllowAnyMethod()
-                        .AllowAnyHeader());
+    options.AddPolicy("AllowAll", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+    );
 });
 
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -111,17 +98,15 @@ var app = builder.Build();
 app.UseSwagger();
 app.UseSwaggerUI();
 
-// ✅ CORRECT MIDDLEWARE ORDER
 app.UseHttpsRedirection();
-app.UseCors("AllowAll");
-app.UseRouting();
-// app.UseHttpsRedirection();
 
-// app.UseCors("CorsPolicy");
+app.UseRouting();
+
+app.UseCors("AllowAll");
 
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
+app.MapControllers().RequireCors("AllowAll");
 
 app.Run();

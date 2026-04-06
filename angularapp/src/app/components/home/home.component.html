@@ -290,7 +290,64 @@
 </div> -->
 
 <!-- EDUCATOR VIEW (after login) -->
- <div *ngIf="isLoggedIn && role === 'Educator'">
-  <h3>Welcome Admin to EDU‑HUB</h3>
+<div *ngIf="isLoggedIn && role === 'Educator'">
+<!-- <h3>Welcome Admin to EDU‑HUB</h3> -->
+<!-- <h3>Welcome {{user.Username}} </h3> -->
+<h3 class="welcome-title">Welcome, {{ user.username }} 👩‍🏫</h3>
+<p class="welcome-subtitle">
+  You’re shaping futures today. Create meaningful courses and guide learners to success.
+</p>
+ 
+<!-- 🌟 Educator Quote -->
+<div class="quote-box educator-quote">
+<p>
+    “A good teacher can inspire hope, ignite the imagination, and instill a love of learning.”
+</p>
+<span>– Brad Henry</span>
+</div>
+ 
+<!-- ⚡ Quick Action Cards -->
+<div class="card-grid">
+ 
+  <div class="feature-card educator-card">
+<h3>➕ Create New Course</h3>
+<p>Design a course with title, description and dates.</p>
+<a routerLink="/educator/addcourses">Create Course</a>
+</div>
+ 
+  <div class="feature-card educator-card">
+<h3>📘 View Courses</h3>
+<p>Manage courses and keep them updated.</p>
+<a routerLink="/educator/viewcourses">View Courses</a>
+</div>
+ 
+  <div class="feature-card educator-card">
+<h3>📩 Enrollment Requests</h3>
+<p>Approve or reject student enrollments.</p>
+<a routerLink="/educator/enrollments">View Enrollments</a>
+</div>
+ 
+  <div class="feature-card educator-card">
+<h3>📎 Add Material</h3>
+<p>Upload learning resources (URL-based material).</p>
+<a routerLink="/educator/addmaterial">Add Material</a>
+</div>
+ 
+  <div class="feature-card educator-card">
+<h3>💬 View Feedback</h3>
+<p>See student feedback to improve your teaching.</p>
+<a routerLink="/educator/feedbacks">Feedback</a>
+</div>
+ 
+</div>
+ 
+<!-- ✅ Mini Tip -->
+<div class="growth-message educator-tip">
+  ✨ Tip: Add short materials regularly — students stay engaged when learning is consistent.
+</div>
+ 
+<!-- ✅ Educator Navigation -->
+ 
   <app-educatornav></app-educatornav>
-</div> 
+</div>
+ 

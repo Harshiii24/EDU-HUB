@@ -20,7 +20,6 @@ namespace dotnetapp.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles="Student")]
         public async Task<ActionResult<IEnumerable<Material>>> GetAllMaterials()
         {
             try
@@ -51,7 +50,7 @@ namespace dotnetapp.Controllers
         }
 
         [HttpPost]
-        //[Authorize(Roles="Educator")]
+        [Authorize(Roles="Educator")]
         public async Task<ActionResult> AddMaterial([FromBody] Material material)
         {
             try

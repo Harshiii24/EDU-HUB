@@ -3,7 +3,7 @@
 <div class="page">
   <div class="card">
     <div class="topbar">
-      <div class="heading">Add Material</div>
+      <div class="heading">{{ editMode ? 'Edit Material' : 'Add Material' }}</div>
       <button class="back" type="button" (click)="onBack()">Back</button>
     </div>
 
@@ -58,41 +58,66 @@
         />
         <div class="err" *ngIf="url.invalid && (url.dirty || url.touched)">
           <div *ngIf="url.errors?.['required']">URL is required</div>
-          <div *ngIf="url.errors?.['pattern']">
-            Enter a valid URL starting with http:// or https://
-          </div>
+          <div *ngIf="url.errors?.['pattern']">Enter a valid URL starting with http:// or https://</div>
         </div>
       </div>
 
       <div class="field">
-        <label>Course Type <span class="req">*</span></label>
+        <label>Content Type <span class="req">*</span></label>
         <input
           type="text"
-          name="courseType"
-          [(ngModel)]="model.courseType"
-          #courseType="ngModel"
+          name="contentType"
+          [(ngModel)]="model.contentType"
+          #contentType="ngModel"
           required
           minlength="3"
           maxlength="30"
         />
-        <div class="err" *ngIf="courseType.invalid && (courseType.dirty || courseType.touched)">
-          <div *ngIf="courseType.errors?.['required']">Course Type is required</div>
-          <div *ngIf="courseType.errors?.['minlength']">Minimum 3 characters required</div>
-          <div *ngIf="courseType.errors?.['maxlength']">Maximum 30 characters allowed</div>
+        <div class="err" *ngIf="contentType.invalid && (contentType.dirty || contentType.touched)">
+          <div *ngIf="contentType.errors?.['required']">Content Type is required</div>
+          <div *ngIf="contentType.errors?.['minlength']">Minimum 3 characters required</div>
+          <div *ngIf="contentType.errors?.['maxlength']">Maximum 30 characters allowed</div>
         </div>
       </div>
 
-      <button class="submit" type="submit" [disabled]="matForm.invalid || saving">
-        {{ saving ? 'Submitting...' : 'Submit' }}
-      </button>
+      <div class="btn-row">
+        <button
+          class="submit"
+          [ngClass]="editMode ? 'update' : 'create'"
+          type="submit"
+          [disabled]="matForm.invalid || saving || deleting"
+        >
+          {{ saving ? (editMode ? 'Updating...' : 'Submitting...') : (editMode ? 'Update' : 'Submit') }}
+        </button>
 
+        <button
+          *ngIf="editMode"
+          class="submit del"
+          type="button"
+          [disabled]="saving || deleting"
+          (click)="onDeleteClick()"
+        >
+          {{ deleting ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
     </form>
   </div>
 
-  <div class="modal-backdrop" *ngIf="confirmBoxOpen"></div>
-  <div class="modal" *ngIf="confirmBoxOpen">
-    <div class="modal-body">
-      <div class="modal-title">Successfully Added!</div>
+  <div class="app-backdrop" *ngIf="confirmDeleteOpen" (click)="cancelDelete()"></div>
+  <div class="app-modal confirm-modal" *ngIf="confirmDeleteOpen" (click)="$event.stopPropagation()">
+    <div class="app-modal-body">
+      <div class="modal-title error">Are you sure you want to delete this material?</div>
+      <div class="modal-actions">
+        <button class="ok delok" type="button" (click)="confirmDelete()">OK</button>
+        <button class="ok cancel" type="button" (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-backdrop" *ngIf="confirmBoxOpen" (click)="onOk()"></div>
+  <div class="app-modal info-modal" *ngIf="confirmBoxOpen" (click)="$event.stopPropagation()">
+    <div class="app-modal-body">
+      <div class="modal-title" [ngClass]="confirmType">{{ confirmMessage }}</div>
       <div class="modal-actions">
         <button class="ok" type="button" (click)="onOk()">OK</button>
       </div>

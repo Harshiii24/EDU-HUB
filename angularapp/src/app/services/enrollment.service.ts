@@ -47,11 +47,14 @@ export class EnrollmentService {
     });
   }
 
-  unenrollCourse(enrollmentId: string): Observable<Enrollment> {
-    return this.http.delete<Enrollment>(`${this.apiUrl}/api/enrollment/${enrollmentId}`, {
-      headers: this.getAuthHeaders()
-    });
-  }
+ 
+unenrollCourse(enrollmentId: string): Observable<string> {
+  return this.http.delete(`${this.apiUrl}/api/Enrollment/${enrollmentId}`, {
+    headers: this.getAuthHeaders(),
+    responseType: 'text'   // ✅ IMPORTANT: backend returns text, not JSON
+  });
+}
+
 
   getEnrollmentsByUserId(userId: string): Observable<Enrollment[]> {
     return this.http.get<Enrollment[]>(`${this.apiUrl}/api/enrollment/user/${userId}`, {

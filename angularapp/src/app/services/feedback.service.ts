@@ -13,14 +13,16 @@ export class FeedbackService {
   constructor(private http: HttpClient) { }
 
   private getAuthHeaders(): HttpHeaders {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('authToken');
     return new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
   }
 
-  sendFeedback(feedback: Feedback): Observable<Feedback> {
-    return this.http.post<Feedback>(
+  sendFeedback(feedback: Feedback): Observable<any> {
+    console.log(feedback);
+    console.log("added");
+    return this.http.post(
       `${this.apiUrl}`,
       feedback,
       { headers: this.getAuthHeaders() }
@@ -29,7 +31,7 @@ export class FeedbackService {
 
   getAllFeedbacksByUserId(userId: string): Observable<Feedback[]> {
     return this.http.get<Feedback[]>(
-      `${this.apiUrl}/user/${userId}`,
+      `${this.apiUrl}/${userId}`,
       { headers: this.getAuthHeaders() }
     );
   }
@@ -42,9 +44,18 @@ export class FeedbackService {
   }
 
   getFeedbacks(): Observable<Feedback[]> {
+    console.log("viewing feedbacks");
     return this.http.get<Feedback[]>(
       `${this.apiUrl}`,
       { headers: this.getAuthHeaders() }
     );
   }
+
+  getUserById(userId: number): Observable<any> {
+    return this.http.get<any>(
+      `${this.baseUrl}/profile/${userId}`,
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
 }

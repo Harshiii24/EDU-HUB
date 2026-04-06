@@ -57,5 +57,24 @@
                 }
             }
         }
+
+        [HttpGet("profile/{userId}")]
+        public async Task<IActionResult> GetUserProfile(int userId)
+        {
+            var user = await _authService.GetUserById(userId);
+
+            if (user == null)
+                return NotFound("User not found");
+
+            return Ok(new
+            {
+                user.UserId,
+                user.Username,
+                user.Email,
+                user.MobileNumber,
+                user.UserRole
+            });
+        }
+
     }
     
