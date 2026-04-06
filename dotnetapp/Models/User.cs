@@ -5,7 +5,6 @@ namespace dotnetapp.Models
 {
     public class User
     {
-          // ✅ REQUIRED: Primary Key
        
         public int UserId { get; set; }
         public string? AspNetUserId { get; set; }

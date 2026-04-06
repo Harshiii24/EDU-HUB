@@ -1,14 +1,11 @@
-
-
 <div class="login-wrapper">
   <div class="login-container">
 
-    <!-- LEFT SIDE IMAGE -->
+
     <div class="login-image">
       <img src="assets/Illustration.png" alt="Login Illustration">
     </div>
 
-    <!-- RIGHT SIDE FORM -->
     <div class="login-card">
 
       <div class="welcome-section">
@@ -18,41 +15,23 @@
 
       <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)" novalidate>
 
-        <!-- Email -->
         <div class="input-group">
-          <input
-            type="email"
-            class="custom-input"
-            name="Email"
-            placeholder="Email"
-            [(ngModel)]="loginData.Email"
-            required
-          />
+          <input type="email" class="custom-input" name="Email" placeholder="Email" [(ngModel)]="loginData.Email"
+            required />
         </div>
 
         <div class="input-group password-wrapper">
-          <input
-          [type]="showPassword ? 'text' : 'password'"
-          class="form-control custom-input"
-          name="Password"
-          placeholder="Password"
-          [(ngModel)]="loginData.Password"
-          required
-          minlength="6"
-          (copy)="preventCopyPaste($event)"
-          (cut)="preventCopyPaste($event)"
-          (paste)="preventCopyPaste($event)"
-          (contextmenu)="preventContextMenu($event)"
-          autocomplete="off"
-          (drop)="preventDrop($event)"
-          #password="ngModel"
-          />
+          <input [type]="showPassword ? 'text' : 'password'" class="form-control custom-input" name="Password"
+            placeholder="Password" [(ngModel)]="loginData.Password" required minlength="6"
+            (copy)="preventCopyPaste($event)" (cut)="preventCopyPaste($event)" (paste)="preventCopyPaste($event)"
+            (contextmenu)="preventContextMenu($event)" autocomplete="off" (drop)="preventDrop($event)"
+            #password="ngModel" />
           <span class="toggle-btn" (click)="togglePassword()">
             {{ showPassword ? 'Hide' : 'Show' }}
           </span>
         </div>
 
-      
+
         <div class="text-danger" *ngIf="errorMessage">
           {{ errorMessage }}
         </div>
@@ -71,22 +50,3 @@
 
   </div>
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

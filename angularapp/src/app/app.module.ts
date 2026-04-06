@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AdminnavComponent } from './components/adminnav/adminnav.component';
@@ -25,7 +24,6 @@ import { EducatoreditcourseComponent } from './components/educatoreditcourse/edu
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AboutComponent } from './components/about/about.component';
 import { ContactComponent } from './components/contact/contact.component';
-// import { EducatoraddmeterialComponent } from './educatoraddmeterial/educatoraddmeterial.component';
 import { EducatoraddmeterialComponent } from './components/educatoraddmeterial/educatoraddmeterial.component';
 
 @NgModule({

@@ -11,13 +11,13 @@ export class UsernavComponent {
   role: string | null;
 
   constructor(private router: Router) {
-    this.role = localStorage.getItem('UserRole'); // Student / Educator
+    this.role = localStorage.getItem('UserRole'); 
   }
 
   logout() {
     localStorage.clear();
     this.router.navigate(['/login']);
-    // this.router.navigateByUrl('/home', { replaceUrl: true });
+
 
   }
 }

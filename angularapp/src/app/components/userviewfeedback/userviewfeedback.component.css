@@ -1,7 +1,6 @@
-/* Page Layout */
+
 .feedback-view-container {
   min-height: calc(100vh - 70px);
-  /* background: linear-gradient(135deg, #0f0c29, #302b63, #2c2c54); */
   padding: 40px;
   color: #e0e0e0;
 }
@@ -14,7 +13,6 @@
   letter-spacing: 0.5px;
 }
 
-/* Table */
 .feedback-table {
   width: 100%;
   border-collapse: collapse;
@@ -27,7 +25,6 @@
 .feedback-table thead {
   background: linear-gradient(135deg, #5a54ff, #6c63ff);
 
-  /* background: linear-gradient(90deg, #7209b7, #560bad); */
 }
 
 .feedback-table th {
@@ -55,7 +52,6 @@
   border-bottom: none;
 }
 
-/* Delete Button */
 .delete-btn {
   background: transparent;
   border: 1px solid #ff6b6b;
@@ -75,14 +71,12 @@
   transform: translateY(-1px);
 }
 
-/* No Data */
 .no-data {
   color: #9e9e9e;
   font-size: 15px;
   margin-top: 20px;
 }
 
-/* Popup Overlay */
 .popup-overlay {
   position: fixed;
   inset: 0;

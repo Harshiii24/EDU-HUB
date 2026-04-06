@@ -1,4 +1,4 @@
-/* Page Layout */
+
 .page-center {
   min-height: calc(100vh - 70px);
   display: flex;
@@ -9,7 +9,6 @@
   padding: 40px 20px;
 }
 
-/* Feedback Box */
 .feedback-box {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(199, 125, 255, 0.2);
@@ -33,7 +32,6 @@
   color: #c77dff;
 }
 
-/* Textarea */
 .feedback-box textarea {
   width: 100%;
   background: rgba(255, 255, 255, 0.07);
@@ -57,7 +55,6 @@
   box-shadow: 0 0 8px rgba(199, 125, 255, 0.3);
 }
 
-/* Error */
 .error-message {
   color: #ff6b6b;
   font-size: 13px;
@@ -65,14 +62,12 @@
   margin-bottom: 0;
 }
 
-/* Submit Button */
 .feedback-box button {
   margin-top: 20px;
   width: 100%;
   padding: 12px;
   background: linear-gradient(135deg, #5a54ff, #6c63ff);
 
-  /* background: linear-gradient(135deg, #7209b7, #560bad); */
   border: none;
   border-radius: 20px;
   color: #ffffff;
@@ -88,7 +83,6 @@
   box-shadow: 0 6px 18px rgba(114, 9, 183, 0.6);
 }
 
-/* Popup */
 .popup-overlay {
   position: fixed;
   inset: 0;
