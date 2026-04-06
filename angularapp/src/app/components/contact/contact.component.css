@@ -4,7 +4,7 @@
     font-family: 'Inter', sans-serif;
   }
   
-  /* HERO */
+
   .contact-hero {
     /* background: linear-gradient(135deg, #0000ff 0%, #3333cc 100%); */
     background: #5a54ff;
@@ -29,7 +29,6 @@
     color: rgba(255, 255, 255, 0.85);
   }
   
-  /* MAIN */
   .contact-main {
     display: flex;
     flex-direction: column;
@@ -39,7 +38,7 @@
     background: linear-gradient(135deg, #f0f4ff, #f5f7ff);
   }
   
-  /* INFO CARDS */
+ 
   .contact-info {
     display: flex;
     flex-wrap: wrap;
@@ -84,7 +83,7 @@
     margin: 0;
   }
   
-  /* FORM CARD */
+  
   .contact-form-card {
     background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(16px);
@@ -151,7 +150,6 @@
     min-height: 130px;
   }
   
-  /* BUTTON */
   .contact-btn {
     background: linear-gradient(135deg, #0000ff, #3333cc);
     color: #ffffff;
@@ -179,7 +177,7 @@
     transform: translateY(0);
   }
   
-  /* SUCCESS MESSAGE */
+  
   .contact-success {
     margin-top: 1rem;
     background: #e8fff0;
@@ -193,7 +191,7 @@
     animation: fadeInUp 0.4s ease both;
   }
   
-  /* SOCIAL */
+  
   .contact-social {
     background: #0000ff;
     padding: 3rem 2rem;
@@ -231,7 +229,7 @@
     transform: translateY(-2px);
   }
   
-  /* KEYFRAMES */
+  
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -241,8 +239,7 @@
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  
-  /* RESPONSIVE */
+ 
   @media (max-width: 768px) {
     .contact-hero h1 { font-size: 2rem; }
     .contact-form-card { padding: 2rem 1.5rem; }

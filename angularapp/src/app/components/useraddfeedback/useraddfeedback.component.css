@@ -4,7 +4,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0f0c29, #302b63, #2c2c54);
+  /* background: linear-gradient(135deg, #0f0c29, #302b63, #2c2c54); */
+  background: linear-gradient(135deg, #e8eeff 0%, #f5f7ff 50%, #eef0ff 100%);
   padding: 40px 20px;
 }
 
@@ -69,7 +70,9 @@
   margin-top: 20px;
   width: 100%;
   padding: 12px;
-  background: linear-gradient(135deg, #7209b7, #560bad);
+  background: linear-gradient(135deg, #5a54ff, #6c63ff);
+
+  /* background: linear-gradient(135deg, #7209b7, #560bad); */
   border: none;
   border-radius: 20px;
   color: #ffffff;

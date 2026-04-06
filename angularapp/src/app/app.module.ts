@@ -25,6 +25,8 @@ import { EducatoreditcourseComponent } from './components/educatoreditcourse/edu
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AboutComponent } from './components/about/about.component';
 import { ContactComponent } from './components/contact/contact.component';
+// import { EducatoraddmeterialComponent } from './educatoraddmeterial/educatoraddmeterial.component';
+import { EducatoraddmeterialComponent } from './components/educatoraddmeterial/educatoraddmeterial.component';
 
 @NgModule({
   declarations: [
@@ -47,7 +49,8 @@ import { ContactComponent } from './components/contact/contact.component';
     UserviewfeedbackComponent,
     EducatoreditcourseComponent,
     AboutComponent,
-    ContactComponent
+    ContactComponent,
+    EducatoraddmeterialComponent
   ],
   imports: [
     BrowserModule,

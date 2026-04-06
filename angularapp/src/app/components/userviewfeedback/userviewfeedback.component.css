@@ -1,7 +1,7 @@
 /* Page Layout */
 .feedback-view-container {
   min-height: calc(100vh - 70px);
-  background: linear-gradient(135deg, #0f0c29, #302b63, #2c2c54);
+  /* background: linear-gradient(135deg, #0f0c29, #302b63, #2c2c54); */
   padding: 40px;
   color: #e0e0e0;
 }
@@ -25,7 +25,9 @@
 }
 
 .feedback-table thead {
-  background: linear-gradient(90deg, #7209b7, #560bad);
+  background: linear-gradient(135deg, #5a54ff, #6c63ff);
+
+  /* background: linear-gradient(90deg, #7209b7, #560bad); */
 }
 
 .feedback-table th {
@@ -40,7 +42,7 @@
 .feedback-table td {
   padding: 14px 18px;
   font-size: 14px;
-  color: #d0d0d0;
+  color: black ;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -92,7 +94,7 @@
 }
 
 .popup-box {
-  background: linear-gradient(135deg, #1a1a3e, #2c2c54);
+    background: linear-gradient(135deg, #1a1a3e, #2c2c54);
   border: 1px solid rgba(199, 125, 255, 0.3);
   border-radius: 16px;
   padding: 32px 40px;
