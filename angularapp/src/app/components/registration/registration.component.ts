@@ -425,5 +425,3 @@ export class RegistrationComponent {
     });
   }
 }
-
-

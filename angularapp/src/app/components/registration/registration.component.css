@@ -246,7 +246,7 @@
 
 .toggle-btn:hover {
   color: #3333cc;
-  transform: scale(1.15);
+  /* transform: scale(1.15); */
 }
 
 .toggle-btn svg {
