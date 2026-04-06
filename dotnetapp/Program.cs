@@ -198,10 +198,13 @@ builder.Services.AddSwaggerGen(c =>
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader()
+    options.AddPolicy("AllowFrontend", policy =>
+        policy
+            .WithOrigins(
+                "https://8081-dedacfebbeeafbfabbfffdeacfefabfc.premiumproject.examly.io"
+            )
+            .AllowAnyMethod()
+            .AllowAnyHeader()
     );
 });
 
@@ -221,11 +224,11 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
-app.UseCors("AllowAll");
+app.UseCors("AllowFrontend");
 
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers().RequireCors("AllowAll");
+app.MapControllers();
 
 app.Run();
