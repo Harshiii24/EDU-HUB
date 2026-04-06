@@ -2,13 +2,35 @@
 
   <!-- LEFT SIDE -->
   <div class="navbar-brand">
+    <img src="assets/Vector.png" alt="EDU-HUB Logo" class="navbar-logo" />  
     <h1>EDU-HUB</h1>
   </div>
+
+  
 
   <!-- BEFORE LOGIN -->
   <div class="nav-actions" *ngIf="!isLoggedIn">
 
-    <a *ngIf="!isLoginPage" routerLink="/login" class="nav-link-custom">
+    <a routerLink="/home" class="nav-link-custom"
+    routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+   Home
+ </a>
+
+ <a routerLink="/about" class="nav-link-custom"
+    routerLinkActive="active-link">
+   About Us
+ </a>
+
+ <a routerLink="/contact" class="nav-link-custom"
+    routerLinkActive="active-link">
+   Contact Us
+</a>
+
+    <a
+      *ngIf="!isLoginPage"
+      routerLink="/login"
+      class="nav-link-custom"
+    >
       Login
     </a>
 
@@ -37,32 +59,70 @@
     <!-- STUDENT NAVBAR -->
  
     <ng-container *ngIf="role === 'Student'">
-      <a routerLink="/student/courses" class="nav-link-custom">Courses</a>
-      <a routerLink="/student/mycourses" class="nav-link-custom">My Courses</a>
+      <!-- <a routerLink="/courses" class="nav-link-custom">Courses</a>
+      <a routerLink="/enrolled" class="nav-link-custom">Enrolled Courses</a>
+      <a routerLink="/feedback" class="nav-link-custom">Feedback</a> -->
+      <!-- Student -->
+<a routerLink="/student/courses" class="nav-link-custom"
+routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+Courses
+</a>
 
-      <!-- ✅ FEEDBACK AS TWO BUTTONS -->
-      <a routerLink="/student/addfeedback" class="nav-link-custom">
-        Add Feedback
-      </a>
+<a routerLink="/student/mycourses" class="nav-link-custom"
+routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+Enrolled Courses
+</a>
 
-      <a routerLink="/student/viewfeedback" class="nav-link-custom">
-        View Feedback
-      </a>
+<a routerLink="/student/addfeedback" class="nav-link-custom"
+routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+Feedback
+</a>
     </ng-container>
 
 
 
     <!-- EDUCATOR MENU -->
     <ng-container *ngIf="role === 'Educator'">
-      <a routerLink="/educator/addcourses" class="nav-link-custom">Add Courses</a>
-      <a routerLink="/educator/viewcourses" class="nav-link-custom">View Courses</a>
-      <a routerLink="/educator/enrollments" class="nav-link-custom">Enrollment Requests</a>
-      <a routerLink="/educator/feedbacks" class="nav-link-custom">Feedback</a>
+      <a routerLink="/educator/addcourses" class="nav-link-custom"
+routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+Add Courses
+</a>
+      <a routerLink="/educator/viewcourses" class="nav-link-custom"
+routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+View Courses
+</a>
+      <!-- <a routerLink="/enrollments" class="nav-link-custom">
+        Enrollment Requests
+      </a> -->
+      <a routerLink="/educator/enrollments" class="nav-link-custom"
+   routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+  Enrollment Requests
+</a>
+      <!-- <a routerLink="/feedback" class="nav-link-custom">Feedback</a> -->
+      <a routerLink="/educator/feedbacks" class="nav-link-custom" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+       Feedback</a>
     </ng-container>
 
     <button class="btn logout-btn" (click)="logout()">Logout</button>
 
   </div>
+
+  <!-- Logout Confirmation Modal -->
+<div class="logout-overlay" *ngIf="showLogoutModal" (click)="cancelLogout()">
+  <div class="logout-modal" (click)="$event.stopPropagation()">
+    <div class="logout-modal-icon">👋</div>
+    <h3>Leaving so soon?</h3>
+    <p>Are you sure you want to logout from EDU-HUB?</p>
+    <div class="logout-modal-actions">
+      <button class="modal-btn modal-cancel" (click)="cancelLogout()">
+        Stay
+      </button>
+      <button class="modal-btn modal-confirm" (click)="confirmLogout()">
+        Yes, Logout
+      </button>
+    </div>
+  </div>
+</div>
 
 </nav>
 

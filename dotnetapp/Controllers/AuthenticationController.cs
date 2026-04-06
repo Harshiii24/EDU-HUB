@@ -1,53 +1,60 @@
-using Microsoft.AspNetCore.Mvc;
-using dotnetapp.Models;
-using dotnetapp.Services;
-using System;
-using System.Threading.Tasks;
+    using Microsoft.AspNetCore.Mvc;
+    using dotnetapp.Models;
+    using dotnetapp.Services;
+    using System;
+    using System.Threading.Tasks;
 
-namespace dotnetapp.Controllers
-{
-    [ApiController]
-    [Route("api")]
-    public class AuthenticationController : ControllerBase
+    namespace dotnetapp.Controllers
     {
-        private readonly IAuthService _authService;
-
-        public AuthenticationController(IAuthService authService)
+        [ApiController]
+        [Route("api")]
+        public class AuthenticationController : ControllerBase
         {
-            _authService = authService;
-        }
+            private readonly IAuthService _authService;
 
-        [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody] User model)
-        {
-            try
+            public AuthenticationController(IAuthService authService)
             {
-                if (model == null)
-                    return BadRequest("Invalid data");
-
-                var result = await _authService.Registration(model, model.UserRole);
-                return Ok(new { message = result.Item2 });
+                _authService = authService;
             }
-            catch (Exception ex)
-            {
-                return StatusCode(500, ex.Message);
-            }
-        }
 
-        [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginModel model)
-        {
-            try
+            [HttpPost("register")]
+            public async Task<IActionResult> Register([FromBody] User model)
             {
-                if (model == null)
-                    return BadRequest("Invalid data");
+                try
+                {
+                    if (model == null)
+                        return BadRequest("Invalid data");
 
-                var result = await _authService.Login(model);
-                return Ok(new { token = result.Item2 });
+                    var result = await _authService.Registration(model, model.UserRole);
+
+                    ///new code added 
+
+                     if (result.Item1 == 0)
+                    return Conflict(new { message = result.Item2 });
+                    //============================
+                    return Ok(new { message = result.Item2 });
+                }
+                catch (Exception ex)
+                {
+                    return StatusCode(500, ex.Message);
+                }
             }
-            catch (Exception ex)
+
+            [HttpPost("login")]
+            public async Task<IActionResult> Login([FromBody] LoginModel model)
             {
-                return StatusCode(500, ex.Message);
+                try
+                {
+                    if (model == null)
+                        return BadRequest("Invalid data");
+
+                    var result = await _authService.Login(model);
+                    return Ok(new { token = result.Item2 });
+                }
+                catch (Exception ex)
+                {
+                    return StatusCode(500, ex.Message);
+                }
             }
         }
 
@@ -70,5 +77,4 @@ namespace dotnetapp.Controllers
         }
 
     }
-}
-
+    

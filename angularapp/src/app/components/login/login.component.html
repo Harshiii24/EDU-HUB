@@ -1,16 +1,194 @@
+<!-- <div class="login-shell">
+  <div class="login-grid">
+
+    <!-- LEFT: Image/Brand panel -->
+    <!-- <div class="brand-panel">
+      <div class="brand-content">
+        <div class="brand-badge">
+          <span class="dot"></span>
+          <span>EDU-HUB</span>
+        </div>
+
+        <h1 class="brand-title">Welcome back</h1>
+        <p class="brand-subtitle">
+          Login to continue learning and manage your courses easily.
+        </p> -->
+
+        <!-- Replace with your own image in assets -->
+        <!-- <div class="brand-image">
+          <img src="assets/login-visual.png" alt="Login visual" />
+        </div>
+
+        <div class="brand-footer">
+          <span>Secure • Fast • Modern</span>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- RIGHT: Form panel -->
+    <!-- <div class="form-panel">
+      <div class="form-card">
+
+        <div class="form-head">
+          <h2>Sign in</h2>
+          <p>Use your email and password to access EDU-HUB.</p>
+        </div>
+
+        <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)" novalidate> -->
+
+          <!-- Email -->
+          <!-- <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control form-control-lg custom-input"
+              name="email"
+              [(ngModel)]="loginData.Email"
+              required
+              autocomplete="username"
+            />
+          </div> -->
+
+          <!-- Password -->
+          <!-- <div class="mb-2">
+            <label class="form-label">Password</label>
+
+            <div class="password-wrap">
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                class="form-control form-control-lg custom-input"
+                name="password"
+                [(ngModel)]="loginData.Password"
+                required
+                autocomplete="current-password"
+
+                (copy)="preventCopyPaste($event)"
+                (cut)="preventCopyPaste($event)"
+                (paste)="preventCopyPaste($event)"
+                (contextmenu)="preventContextMenu($event)"
+              />
+
+              <button type="button" class="eye-btn" (click)="togglePassword()">
+                {{ showPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+          </div> -->
+
+          <!-- Single error message -->
+          <!-- <div class="error-line" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <button type="submit" class="btn w-100 login-btn" [disabled]="loginForm.invalid">
+            Login
+          </button>
+
+          <div class="extra-links">
+            <span>Don’t have an account?</span>
+            <a routerLink="/register">Create account</a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div> --> -
+
+
+
 <div class="login-wrapper">
-  <div class="login-card">
+  <div class="login-container">
+
+    <!-- LEFT SIDE IMAGE -->
+    <div class="login-image">
+      <img src="assets/Illustration.png" alt="Login Illustration">
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="login-card">
+
+      <div class="welcome-section">
+        <h2>Welcome to</h2>
+        <h3 class="brand">Edu-HUB</h3>
+      </div>
+
+      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)" novalidate>
+
+        <!-- Email -->
+        <div class="input-group">
+          <input
+            type="email"
+            class="custom-input"
+            name="Email"
+            placeholder="Email"
+            [(ngModel)]="loginData.Email"
+            required
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="input-group password-wrapper">
+          <input
+          [type]="showPassword ? 'text' : 'password'"
+          class="form-control custom-input"
+          name="Password"
+          placeholder="Password"
+          [(ngModel)]="loginData.Password"
+          required
+          minlength="6"
+          (copy)="preventCopyPaste($event)"
+          (cut)="preventCopyPaste($event)"
+          (paste)="preventCopyPaste($event)"
+          (contextmenu)="preventContextMenu($event)"
+          autocomplete="off"
+          (drop)="preventDrop($event)"
+          #password="ngModel"
+          />
+          <span class="toggle-btn" (click)="togglePassword()">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </span>
+        </div>
+
+        <!-- Error -->
+        <div class="text-danger" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Button -->
+        <button type="submit" class="login-btn" [disabled]="loginForm.invalid">
+          Login
+        </button>
+
+        <p class="register-text">
+          Don’t have an account?
+          <a routerLink="/register">Register</a>
+        </p>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- //Working -->
+
+
+
+<!-- <div class="login-wrapper">
+  <div class="login-card"> -->
 
     <!-- Welcome Section -->
-    <div class="welcome-section text-center">
-      <h2>Welcome Back, Buddy</h2>
+    <!-- <div class="welcome-section text-center">
+      <h2>Welcome Back, Buddy 🚀</h2>
       <p>Login to continue learning</p>
     </div>
 
-    <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+    <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)" novalidate> -->
 
       <!-- Email -->
-      <div class="mb-3">
+      <!-- <div class="mb-3">
         <label>Email</label>
         <input
           type="email"
@@ -18,65 +196,61 @@
           name="Email"
           [(ngModel)]="loginData.Email"
           required
-          email
-          #email="ngModel"
         />
-        <small class="text-danger" *ngIf="email.invalid && email.touched">
-          Please enter a valid email
-        </small>
-      </div>
+      </div> -->
 
- 
-
-
-      <div class="mb-4">
+      <!-- Password -->
+       <!-- <div class="mb-4">
         <label>Password</label>
-      
+
         <div class="password-wrapper">
-          <input
-            [type]="showPassword ? 'text' : 'password'"
-            class="form-control custom-input"
-            name="Password"
-            [(ngModel)]="loginData.Password"
-            required
-            minlength="6"
-            #password="ngModel"
-          />
-      
-          <!-- Button INSIDE the input (right side) -->
-          <span class="toggle-btn" (click)="togglePassword()">
+        
+<input
+[type]="showPassword ? 'text' : 'password'"
+class="form-control custom-input"
+name="Password"
+[(ngModel)]="loginData.Password"
+required
+minlength="6"
+(copy)="preventCopyPaste($event)"
+(cut)="preventCopyPaste($event)"
+(paste)="preventCopyPaste($event)"
+(contextmenu)="preventContextMenu($event)"
+autocomplete="off"
+(drop)="preventDrop($event)"
+#password="ngModel"
+/> -->
+
+
+          <!-- <span class="toggle-btn" (click)="togglePassword()">
             {{ showPassword ? 'Hide' : 'Show' }}
           </span>
         </div>
-      
-        <small class="text-danger" *ngIf="password.invalid && password.touched">
-          Password must be at least 6 characters
-        </small>
-      </div>
+      </div>  -->
 
-      <!-- Error -->
-      <div class="text-danger text-center mb-3">
+      <!-- ✅ Error (ONLY one message) -->
+      <!-- <div class="text-danger text-center mb-3" *ngIf="errorMessage">
         {{ errorMessage }}
       </div>
 
       <!-- Login Button -->
-      <button
+      <!-- <button
         type="submit"
         class="btn login-btn w-100"
         [disabled]="loginForm.invalid"
       >
         Login
-      </button>
+      </button> --> -->
 
       <!-- Register -->
-      <p class="text-center mt-3">
+      <!-- <p class="text-center mt-3">
         Don’t have an account?
         <a routerLink="/register" class="register-link">Register here</a>
       </p>
 
     </form>
   </div>
-</div>
+</div> -->
 
 
 
@@ -101,76 +275,3 @@
 
 
 
-<!-- Navbar
-<nav class="navbar navbar-dark bg-primary px-4">
-    <span class="navbar-brand">EDU-HUB</span>
-  </nav>
-  
-  <div class="container d-flex justify-content-center align-items-center vh-100">
-    <div class="card shadow p-4 login-card">
-  
-      <h4 class="text-center mb-4">Login</h4>
-  
-      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
-  
-        Email
-        <div class="mb-3">
-          <label>Email *</label>
-          <input
-            type="email"
-            class="form-control"
-            name="Email"
-            [(ngModel)]="loginData.Email"
-            required
-            email
-            #email="ngModel"
-          />
-  
-          <small class="text-danger" *ngIf="email.invalid && email.touched">
-            Valid email is required
-          </small>
-        </div>
-  
-        <!-- Password -->
-        <!-- <div class="mb-3">
-          <label>Password *</label>
-          <input
-            type="password"
-            class="form-control"
-            name="Password"
-            [(ngModel)]="loginData.Password"
-            required
-            minlength="6"
-            #password="ngModel"
-          /> -->
-  
-          <!-- <small class="text-danger" *ngIf="password.invalid && password.touched">
-            Password must be at least 6 characters
-          </small>
-        </div> -->
-  
-        <!-- Error -->
-        <!-- <div class="text-danger text-center mb-2">
-          {{ errorMessage }}
-        </div> -->
-  
-        <!-- Button -->
-        <!-- <button
-          type="submit"
-          class="btn btn-success w-100"
-          [disabled]="loginForm.invalid"
-        >
-          Login
-        </button> -->
-  
-        <!-- Register -->
-        <!-- <p class="text-center mt-3">
-          Don’t have an account?
-          <a routerLink="/register">Register here</a>
-        </p>
-  
-      </form>
-  
-    </div>
-  </div> -->
-   -->

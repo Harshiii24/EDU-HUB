@@ -1,8 +1,396 @@
+  <div class="registration-wrapper">
+    <div class="registration-container">
 
-<div class="registration-wrapper">
+    
+
+      <form #regForm="ngForm" (ngSubmit)="register(regForm)" novalidate>
+        <h2>Registration</h2>
+
+        <!-- Username -->
+        <label>Username</label>
+        <input
+        type="text"
+        name="username"
+        placeholder="Full Name (e.g., John Doe)"
+        [(ngModel)]="user.Username"
+        required
+        minlength="3"
+        maxlength="40"
+        (input)="validateUsername()"
+        (blur)="validateUsername()"
+      />
+      <div class="error" *ngIf="errors.username">{{ errors.username }}</div>
+
+
+    <!-- ///@nd working     -->
+  <!-- <input
+  type="text"
+  name="username"
+  placeholder="Full Name (e.g., Renuka Vipat)"
+  [(ngModel)]="user.Username"
+  required
+  minlength="3"
+  maxlength="40"
+  (input)="validateUsername()"
+  (blur)="validateUsername()"
+  />
+  <div class="error" *ngIf="errors.username">{{ errors.username }}</div> -->
+
+        <!-- <input
+          type="text"
+          name="username"
+          placeholder="Full Name (e.g., Renuka Vipat)"
+          [(ngModel)]="user.Username"
+          required`
+          minlength="3"
+          maxlength="40"
+        />
+        <div class="error" *ngIf="errors.username">{{ errors.username }}</div> -->
+
+        <!-- Email -->
+        <label>Email</label>
+        <input
+    type="email"
+    name="email"
+    placeholder="Email (renuka@gmail.com)"
+    [(ngModel)]="user.Email"
+    required
+    email
+    maxlength="100"
+    (input)="validateEmail()"
+    (blur)="validateEmail()"
+  />
+  <div class="error" *ngIf="errors.email">{{ errors.email }}</div>
+        
+        <!-- <input
+          type="email"
+          name="email"
+          placeholder="Email (renuka@gmail.com)"
+          [(ngModel)]="user.Email"
+          required
+          email
+          maxlength="100"
+        />
+        <div class="error" *ngIf="errors.email">{{ errors.email }}</div> -->
+  <!-- //=============================================================================== -->
+        <!-- Password  -->
+        <label>Password</label>
+        <div class="password-wrapper">
+
+        <input
+    [type]="showPassword ? 'text' : 'password'"
+    name="password"
+    placeholder="Password"
+    [(ngModel)]="user.Password"
+    required
+    minlength="8"
+    maxlength="100"
+    (copy)="preventCopyPaste($event)"
+    (paste)="preventCopyPaste($event)"
+    (cut)="preventCopyPaste($event)"
+    (input)="validatePassword()"
+    (blur)="validatePassword()"
+  />
+  <!-- <div class="error" *ngIf="errors.password" style="white-space: pre-line;">
+    {{ errors.password }}
+  </div> -->
+          <!-- <span class="toggle-btn" (click)="togglePassword()">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </span> -->
+
+          <span class="toggle-btn" (click)="togglePassword()">
+            <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </span>
+        </div>
+
+        <!--  Password format message ONLY here -->
+        <div class="error" *ngIf="errors.password" style="white-space: pre-line;">
+          {{ errors.password }}
+        </div>
+
+        <!-- ================================================================ -->
+
+        <!-- Confirm Password  -->
+        <label>Confirm Password</label>
+        <div class="password-wrapper">
+          <!-- <input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            [(ngModel)]="confirmPassword"
+            required
+            (copy)="preventCopyPaste($event)"
+            (paste)="preventCopyPaste($event)"
+          /> -->
+
+          <input
+    [type]="showConfirmPassword ? 'text' : 'password'"
+    name="confirmPassword"
+    placeholder="Confirm Password"
+    [(ngModel)]="confirmPassword"
+    required
+    (copy)="preventCopyPaste($event)"
+    (paste)="preventCopyPaste($event)"
+    (cut)="preventCopyPaste($event)"
+    (input)="validateConfirmPassword()"
+    (blur)="validateConfirmPassword()"
+  />
+  <!-- <div class="error" *ngIf="errors.confirmPassword">{{ errors.confirmPassword }}</div> -->
+          <!-- <span class="toggle-btn" (click)="toggleConfirmPassword()">
+            {{ showConfirmPassword ? 'Hide' : 'Show' }}
+          </span> -->
+
+          <span class="toggle-btn" (click)="toggleConfirmPassword()">
+            <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </span>
+        </div>
+        <!--  Only mismatch/required here -->
+        <div class="error" *ngIf="errors.confirmPassword">{{ errors.confirmPassword }}</div> 
+  <!-- ========================================================================== -->
+
+
+
+        <!-- Mobile -->
+      <label>Mobile Number</label>
+      <input
+    type="text"
+    name="mobile"
+    placeholder="10-digit Mobile Number"
+    [(ngModel)]="user.MobileNumber"
+    required
+    maxlength="10"
+    inputmode="numeric"
+    (keypress)="allowOnlyNumbers($event)"
+    (input)="onMobileInput($event.target.value)"
+    (blur)="validateMobile()"
+  />
+  <div class="error" *ngIf="errors.mobile">{{ errors.mobile }}</div>
+        <!-- <input
+          type="text"
+          name="mobile"
+          placeholder="10-digit Mobile Number"
+          [(ngModel)]="user.MobileNumber"
+          required
+          maxlength="10"
+          inputmode="numeric"
+          (keypress)="allowOnlyNumbers($event)"
+          (input)="onMobileInput($event.target.value)"
+        />
+        <div class="error" *ngIf="errors.mobile">{{ errors.mobile }}</div> -->
+
+
+
+        <!-- ==================================================== -->
+
+        <!-- Role  -->
+        <label>Role</label>
+
+        <select
+    name="role"
+    [(ngModel)]="user.UserRole"
+    [ngClass]="{ 'selected': user.UserRole }"
+    required
+    (change)="validateRole()"
+    (blur)="validateRole()"
+  >
+    <option value="">Select Role</option>
+    <option value="Student">Student</option>
+    <option value="Educator">Educator</option>
+  </select>
+
+  <div class="error" *ngIf="errors.role">{{ errors.role }}</div>
+        <!-- <select name="role" [(ngModel)]="user.UserRole" required>
+          <option value="">Select Role</option>
+          <option value="Student">Student</option>
+          <option value="Educator">Educator</option>
+        </select>
+        <div class="error" *ngIf="errors.role">{{ errors.role }}</div> -->
+       
+
+        <button type="submit">
+          Register
+        </button>
+
+      </form>
+
+      <div class="animation-side">
+        <lottie-player
+        src="https://assets2.lottiefiles.com/packages/lf20_jcikwtux.json"
+          background="transparent"
+          speed="1"
+          style="width: 100%; height: 100%;"
+          loop
+          autoplay>
+        </lottie-player>
+        </div>
+    </div>
+  </div> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <div class="registration-wrapper">
+  <div class="registration-container">
+
+    <h2>Registration</h2>
+
+    <form #regForm="ngForm" (ngSubmit)="register(regForm)" novalidate>
+
+      <!-- Username -->
+      <!-- <label>Username</label>
+      <input
+        type="text"
+        name="username"
+        placeholder="Full Name (e.g., Renuka Vipat)"
+        [(ngModel)]="user.Username"
+        required
+        minlength="3"
+        maxlength="40"
+        #username="ngModel"
+      />
+      <div class="error" *ngIf="errors.username">{{ errors.username }}</div> -->
+
+      <!-- Email -->
+      <!-- <label>Email</label>
+      <input
+        type="email"
+        name="email"
+        placeholder="Email (renuka@gmail.com)"
+        [(ngModel)]="user.Email"
+        required
+        email
+        maxlength="100"
+        #email="ngModel"
+      />
+      <div class="error" *ngIf="errors.email">{{ errors.email }}</div> -->
+
+      <!-- Password -->
+      <!-- <label>Password</label> -->
+      <!-- <div class="password-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          name="password"
+          placeholder="Password"
+          [(ngModel)]="user.Password"
+          required
+          minlength="8"
+          maxlength="100"
+          (copy)="preventCopyPaste($event)"
+          (paste)="preventCopyPaste($event)"
+          #password="ngModel"
+        />
+        <span class="toggle-btn" (click)="togglePassword()">
+          {{ showPassword ? 'Hide' : 'Show' }}
+        </span>
+      </div>
+      <div class="error" *ngIf="errors.password">{{ errors.password }}</div> -->
+
+      <!-- Confirm Password -->
+      <!-- <label>Confirm Password</label>
+      <div class="password-wrapper">
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          name="confirmPassword"
+          placeholder="Confirm Password"
+          [(ngModel)]="confirmPassword"
+          required
+          (copy)="preventCopyPaste($event)"
+          (paste)="preventCopyPaste($event)"
+          #confirmPwd="ngModel"
+        />
+        <span class="toggle-btn" (click)="toggleConfirmPassword()">
+          {{ showConfirmPassword ? 'Hide' : 'Show' }}
+        </span>
+      </div> -->
+      <!-- <div class="error" *ngIf="errors.confirmPassword">{{ errors.confirmPassword }}</div> -->
+
+      <!-- Mobile -->
+      <!-- <label>Mobile Number</label>
+      <input
+        type="text"
+        name="mobile"
+        placeholder="10-digit Mobile Number"
+        [(ngModel)]="user.MobileNumber"
+        required
+        maxlength="10"
+        inputmode="numeric"
+        (keypress)="allowOnlyNumbers($event)"
+        (input)="onMobileInput($event.target.value)"
+        #mobile="ngModel"
+      />
+      <div class="error" *ngIf="errors.mobile">{{ errors.mobile }}</div> -->
+
+      <!-- Role -->
+      <!-- <label>Role</label>
+      <select
+        name="role"
+        [(ngModel)]="user.UserRole"
+        required
+        #role="ngModel"
+      >
+        <option value="">Select Role</option>
+        <option value="Student">Student</option>
+        <option value="Educator">Educator</option>
+      </select>
+      <div class="error" *ngIf="errors.role">{{ errors.role }}</div>
+
+      <button type="submit" [disabled]="regForm.invalid">
+        Register
+      </button>
+
+    </form>
+  </div>
+</div> --> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+<div class="registration-wrapper"> -->
  
     <!-- YOUR EXISTING REGISTRATION FORM -->
-    <div class="registration-container">
+    <!-- <div class="registration-container">
 
       <h2>Registration</h2>
     
@@ -10,7 +398,7 @@
     
         Username
       
-        <!-- <input
+        <input
           type="text"
           name="username"
           placeholder="Username"
@@ -20,9 +408,9 @@
         />
         <div class="error" *ngIf="username.invalid && username.touched">
           * Username is required
-        </div> -->
-        <!-- Username -->
-<input
+        </div>
+        Username --> -->
+<!-- <input
 type="text"
 name="username"
 placeholder="Username"
@@ -33,12 +421,12 @@ pattern="^[A-Za-z][A-Za-z0-9_]*$"
 />
 
 <!-- Required error -->
-<div class="error" *ngIf="username.errors?.['required'] && username.touched">
+<!-- <!-- <div class="error" *ngIf="username.errors?.['required'] && username.touched">
 * Username is required
-</div>
+</div> -->
 
 <!-- Pattern error -->
-<div class="error" *ngIf="username.errors?.['pattern'] && username.touched">
+<!-- <div class="error" *ngIf="username.errors?.['pattern'] && username.touched">
 * Username must start with a letter and cannot begin with special characters.
 <br />
 <small>Example: John123, Rahul_Doe</small>
@@ -89,11 +477,11 @@ pattern="^[A-Za-z][A-Za-z0-9_]*$"
       name="confirmPassword"
       placeholder="Confirm Password"
       [(ngModel)]="confirmPassword"
-      required
-      #confirmPwd="ngModel"
-    />
+      required -->
+       <!-- #confirmPwd="ngModel"
+    /> --> -->
   
-    <span class="toggle-btn" (click)="toggleConfirmPassword()">
+    <!-- <span class="toggle-btn" (click)="toggleConfirmPassword()">
       {{ showConfirmPassword ? 'Hide' : 'Show' }}
     </span>
   </div>
@@ -128,19 +516,19 @@ pattern="^[A-Za-z][A-Za-z0-9_]*$"
         </select>
         <div class="error" *ngIf="role.invalid && role.touched">
           * Role is required
-        </div>
+        </div> -->
     
         <!-- Submit -->
-        <button type="submit" [disabled]="regForm.invalid">
+        <!-- <button type="submit" [disabled]="regForm.invalid">
           Register
         </button>
     
       </form>
     
     </div>
-  </div>
+  </div> -->
 
 
 
 
-
+   -->
