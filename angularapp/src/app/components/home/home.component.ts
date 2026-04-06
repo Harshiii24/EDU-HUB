@@ -11,8 +11,16 @@ export class HomeComponent implements OnInit {
   role: string | null = '';
 
   ngOnInit(): void {
+    // const token = localStorage.getItem('authToken');
+    // this.isLoggedIn = !!token;
+    // this.role = localStorage.getItem('role');
+
+
     const token = localStorage.getItem('authToken');
-    this.isLoggedIn = !!token;
-    this.role = localStorage.getItem('role');
+    const role = localStorage.getItem('role');
+  
+    //  Both must exist together, otherwise treat as logged out
+    this.isLoggedIn = !!token && !!role;
+    this.role = role;
   }
 }

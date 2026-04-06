@@ -9,8 +9,8 @@ import { Enrollment } from '../models/enrollment.model';
 export class EnrollmentService {
 
   
-  public apiUrl = 'https://8080-efdbdbdfffaeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
-
+  
+  public apiUrl = 'https://8080-dbdedceababaebceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
   constructor(private http: HttpClient) {}
 
   private getAuthHeaders(): HttpHeaders {

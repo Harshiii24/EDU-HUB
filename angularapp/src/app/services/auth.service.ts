@@ -12,7 +12,7 @@ import { jwtDecode } from 'jwt-decode';
 export class AuthService {
 
   
-  public apiUrl = 'https://8080-efdbdbdfffaeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  public apiUrl = 'https://8080-dbdedceababaebceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
 
   userRole$ = new BehaviorSubject<string>('');
   userId$ = new BehaviorSubject<number>(0);

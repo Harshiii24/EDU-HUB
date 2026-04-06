@@ -22,6 +22,9 @@ import { UserviewfeedbackComponent } from './components/userviewfeedback/uservie
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { EducatoreditcourseComponent } from './components/educatoreditcourse/educatoreditcourse.component';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { AboutComponent } from './components/about/about.component';
+import { ContactComponent } from './components/contact/contact.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +45,9 @@ import { EducatoreditcourseComponent } from './components/educatoreditcourse/edu
     UseraddfeedbackComponent,
     UsernavComponent,
     UserviewfeedbackComponent,
-    EducatoreditcourseComponent
+    EducatoreditcourseComponent,
+    AboutComponent,
+    ContactComponent
   ],
   imports: [
     BrowserModule,
@@ -51,6 +56,7 @@ import { EducatoreditcourseComponent } from './components/educatoreditcourse/edu
     FormsModule
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]  
 })
 export class AppModule { }

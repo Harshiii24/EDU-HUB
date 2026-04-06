@@ -35,11 +35,32 @@ export class NavbarComponent implements OnInit {
     this.isRegisterPage = url === '/register';
   }
 
-  logout(): void {
-    localStorage.clear();
-    this.router.navigate(['/login']);
-  }
+  // logout(): void {
+  //   localStorage.clear();
+  //   this.router.navigate(['/login']);
+  // }
+
+// Add this property
+showLogoutModal: boolean = false;
+
+// Replace your logout() with this
+logout(): void {
+  this.showLogoutModal = true;
 }
+
+confirmLogout(): void {
+  this.showLogoutModal = false;
+  localStorage.clear();
+  this.isLoggedIn = false;
+  this.role = null;
+  this.router.navigate(['/login']);
+}
+
+cancelLogout(): void {
+  this.showLogoutModal = false;
+}
+  }
+
 
 
 // import { Component, OnInit } from '@angular/core';

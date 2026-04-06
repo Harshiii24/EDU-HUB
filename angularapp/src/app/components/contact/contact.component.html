@@ -1,0 +1,117 @@
+<div class="contact-wrapper">
+
+    <!-- HERO -->
+    <div class="contact-hero">
+      <h1>Contact <span>Us</span></h1>
+      <p>We'd love to hear from you. Reach out anytime!</p>
+    </div>
+  
+    <!-- MAIN CONTENT -->
+    <div class="contact-main">
+  
+      <!-- INFO CARDS -->
+      <div class="contact-info">
+  
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📧</div>
+          <h4>Email Us</h4>
+          <p>support@eduhub.com</p>
+          <p>info@eduhub.com</p>
+        </div>
+  
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📞</div>
+          <h4>Call Us</h4>
+          <p>+91 98765 43210</p>
+          <p>Mon – Sat, 9am – 6pm</p>
+        </div>
+  
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📍</div>
+          <h4>Visit Us</h4>
+          <p>EDU-HUB Headquarters</p>
+          <p>Mumbai, Maharashtra, India</p>
+        </div>
+  
+        <div class="contact-info-card">
+          <div class="contact-info-icon">💬</div>
+          <h4>Live Chat</h4>
+          <p>Available on platform</p>
+          <p>24/7 Support</p>
+        </div>
+  
+      </div>
+  
+      <!-- CONTACT FORM -->
+      <div class="contact-form-card">
+        <h2>Send Us a Message</h2>
+        <p class="contact-form-subtitle">Fill in the form and we'll get back to you within 24 hours.</p>
+  
+        <div class="contact-field">
+          <label>Full Name</label>
+          <input
+            type="text"
+            class="contact-input"
+            placeholder="Your full name"
+            [(ngModel)]="contactData.name"
+            name="name"
+          />
+        </div>
+  
+        <div class="contact-field">
+          <label>Email Address</label>
+          <input
+            type="email"
+            class="contact-input"
+            placeholder="your@email.com"
+            [(ngModel)]="contactData.email"
+            name="email"
+          />
+        </div>
+  
+        <div class="contact-field">
+          <label>Subject</label>
+          <input
+            type="text"
+            class="contact-input"
+            placeholder="How can we help?"
+            [(ngModel)]="contactData.subject"
+            name="subject"
+          />
+        </div>
+  
+        <div class="contact-field">
+          <label>Message</label>
+          <textarea
+            class="contact-input contact-textarea"
+            placeholder="Write your message here..."
+            [(ngModel)]="contactData.message"
+            name="message"
+            rows="5"
+          ></textarea>
+        </div>
+  
+        <button class="contact-btn" (click)="sendMessage()">
+          Send Message 🚀
+        </button>
+  
+        <div class="contact-success" *ngIf="messageSent">
+          ✅ Your message has been sent! We'll get back to you soon.
+        </div>
+  
+      </div>
+  
+    </div>
+  
+    <!-- SOCIAL SECTION -->
+    <div class="contact-social">
+      <h3>Follow Us</h3>
+      <div class="social-links">
+        <a href="#" class="social-btn">🐦 Twitter</a>
+        <a href="#" class="social-btn">💼 LinkedIn</a>
+        <a href="#" class="social-btn">📘 Facebook</a>
+        <a href="#" class="social-btn">📸 Instagram</a>
+      </div>
+    </div>
+  
+  </div>

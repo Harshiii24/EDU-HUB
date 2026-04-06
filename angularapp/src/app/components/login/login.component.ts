@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { NgForm } from '@angular/forms';
 import { Login } from 'src/app/models/login.model';
 import { AuthService } from 'src/app/services/auth.service';
 
@@ -11,7 +12,7 @@ import { AuthService } from 'src/app/services/auth.service';
 export class LoginComponent {
 
   loginData: Login = new Login();
-  errorMessage = '';
+  errorMessage: string = '';
   showPassword: boolean = false;
 
   constructor(
@@ -20,48 +21,54 @@ export class LoginComponent {
   ) {}
 
   
-togglePassword(): void {
-  this.showPassword = !this.showPassword;
+  preventCopyPaste(event: ClipboardEvent): void {
+    event.preventDefault();
+  }
+
+  preventContextMenu(event: MouseEvent): void {
+    event.preventDefault();
+  }
+
+  
+preventDrop(event: DragEvent): void {
+  event.preventDefault();
 }
 
 
-  onLogin(form: any): void {
 
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
+  onLogin(form: NgForm): void {
+
+    // Clear any previous error on every submit
+    this.errorMessage = '';
+
+    // If invalid just stop (but no field messages)
     if (form.invalid) {
       return;
     }
-  
 
     this.authService.login(this.loginData).subscribe({
       next: () => {
-
-        //  Get role stored by AuthService
         const role = localStorage.getItem('role');
 
-        //  Redirect based on role
+        //  Keep your role routing (you can customize later)
         if (role === 'Student') {
           this.router.navigate(['/home']);
-        } 
-        else if (role === 'Educator') {
+        } else if (role === 'Educator') {
           this.router.navigate(['/home']);
-        } 
-        else {
-          // fallback
+        } else {
           this.router.navigate(['/home']);
         }
       },
-      error: (err) => {
-        this.errorMessage = err.error?.message || 'Invalid credentials';
+      error: () => {
+        this.errorMessage = 'Invalid email or password';
       }
     });
   }
 }
-
-
-
-
-
-
 
 
 
@@ -83,28 +90,59 @@ togglePassword(): void {
 
 //   loginData: Login = new Login();
 //   errorMessage = '';
+//   showPassword: boolean = false;
 
 //   constructor(
 //     private authService: AuthService,
 //     private router: Router
 //   ) {}
 
-//   onLogin(form: any) {
+  
+// togglePassword(): void {
+//   this.showPassword = !this.showPassword;
+// }
+
+
+//   onLogin(form: any): void {
 
 //     if (form.invalid) {
 //       return;
 //     }
+  
 
-//     // FRONTEND → BACKEND CALL
 //     this.authService.login(this.loginData).subscribe({
-//       next: (res) => {
-//         // Login successful
-//         this.router.navigate(['/']);
+//       next: () => {
+
+//         //  Get role stored by AuthService
+//         const role = localStorage.getItem('role');
+
+//         //  Redirect based on role
+//         if (role === 'Student') {
+//           this.router.navigate(['/home']);
+//         } 
+//         else if (role === 'Educator') {
+//           this.router.navigate(['/home']);
+//         } 
+//         else {
+//           // fallback
+//           this.router.navigate(['/home']);
+//         }
 //       },
 //       error: (err) => {
-//         //  Login failed
 //         this.errorMessage = err.error?.message || 'Invalid credentials';
 //       }
 //     });
 //   }
 // }
+
+
+
+
+
+
+
+
+
+
+
+
