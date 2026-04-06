@@ -109,8 +109,7 @@ export class EnrollmentlistComponent implements OnInit {
     // Admin => show all
     if (this.role === 'admin') return list as Enrollment[];
 
-    // Educator filter cannot work (because enrollment response doesn't include course educatorId)
-    // So we return all for now.
+    
     return list as Enrollment[];
   }
 

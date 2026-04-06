@@ -10,7 +10,7 @@ export class EnrollmentService {
 
   
   
-  public apiUrl = 'https://8080-dbdedceababaebceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  public apiUrl = 'https://8080-baacdafcbceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
   constructor(private http: HttpClient) {}
 
   private getAuthHeaders(): HttpHeaders {

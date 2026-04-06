@@ -93,7 +93,7 @@ namespace dotnetapp.Services
                 new Claim(ClaimTypes.Email, user.Email),
                 new Claim("role", users.UserRole),
                 new Claim("userId",users.UserId.ToString())
-                // new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                
             };
 
             foreach (var role in roles)

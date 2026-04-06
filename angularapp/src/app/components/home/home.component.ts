@@ -1,5 +1,3 @@
-
- 
 import { Component, OnInit } from '@angular/core';
 import { User } from 'src/app/models/user.model';
 import { FeedbackService } from 'src/app/services/feedback.service';
@@ -17,29 +15,31 @@ export class HomeComponent implements OnInit {
     MobileNumber: '',
     UserRole: ''
   }
-  /**
-   *
-   */
-  constructor(private feedbackService:FeedbackService) {
-
-  }
+  
+  //  constructor(private feedbackService:FeedbackService) {
+ 
+  // }
  
   isLoggedIn = false;
   role: string | null = '';
   ngOnInit(): void {
-    // const token = localStorage.getItem('authToken');
-    // this.isLoggedIn = !!token;
-    // this.role = localStorage.getItem('role');
-
-
     const token = localStorage.getItem('authToken');
-    const role = localStorage.getItem('role');
-  
-    //  Both must exist together, otherwise treat as logged out
-    this.isLoggedIn = !!token && !!role;
-    this.role = role;
+    this.isLoggedIn = !!token;
+    this.role = localStorage.getItem('role');
+    if(this.role!== null)
+    {
+      console.log(localStorage.getItem("userId"));
+     const userid=Number(localStorage.getItem('userId'));
+     console.log("after storing",userid);
+    // this.feedbackService.getUserById(userid).subscribe(data=>{
+    //   this.user=data;
+    //   console.log(this.user);
+ 
+    //});
+    }
   }
-
+ 
  
 }
+ 
  

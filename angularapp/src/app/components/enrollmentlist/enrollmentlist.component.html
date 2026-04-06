@@ -3,7 +3,6 @@
   <hr />
 
   <div class="top-row">
-    <!-- Search -->
     <input
       type="text"
       class="search-box"
@@ -11,7 +10,6 @@
       [(ngModel)]="searchText"
     />
 
-    <!-- Filter -->
     <div class="filter">
       <label>Filter by Status:</label>
       <select [(ngModel)]="selectedStatus" class="status-select">
@@ -23,14 +21,12 @@
     </div>
   </div>
 
-  <!-- Messages -->
   <div *ngIf="successMessage" class="success-msg">{{ successMessage }}</div>
   <div *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</div>
 
-  <!-- Loading -->
+  
   <div *ngIf="loading" class="loading">Loading...</div>
 
-  <!-- Table -->
   <table class="course-table" *ngIf="!loading">
     <thead>
       <tr>
