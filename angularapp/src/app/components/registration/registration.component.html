@@ -109,13 +109,14 @@
     </div>
   </div>
 </div> -->
+
+
 <div class="registration-wrapper">
   <div class="registration-container">
 
     <form #regForm="ngForm" (ngSubmit)="register(regForm)" novalidate>
       <h2>Registration</h2>
-
-      <!-- Username -->
+      
       <label>Username</label>
       <input
         type="text"
@@ -148,7 +149,7 @@
         {{ errors.email }}
       </div>
 
-      <!-- Primary Value (was Password) -->
+    
       <label>Password</label>
       <div class="password-wrapper">
         <input
@@ -194,7 +195,6 @@
         {{ errors.secret }}
       </div>
 
-      <!-- Confirm Value (was Confirm Password) -->
       <label>Confirm Password</label>
       <div class="password-wrapper">
         <input
@@ -237,8 +237,7 @@
       <div class="error" *ngIf="errors.confirmValue">
         {{ errors.confirmValue }}
       </div>
-
-      <!-- Mobile -->
+      
       <label>Mobile Number</label>
       <input
         type="text"
@@ -256,7 +255,7 @@
         {{ errors.mobile }}
       </div>
 
-      <!-- Role -->
+
       <label>Role</label>
       <select
         name="role"
