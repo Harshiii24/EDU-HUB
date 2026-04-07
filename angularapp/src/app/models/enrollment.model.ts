@@ -3,11 +3,10 @@ import { User } from "./user.model";
 
 export interface Enrollment {
   EnrollmentId?: number;
-
   UserId: number;
   User?: User;        
   CourseId: number;
-  Course?: Course;   
+  Course?: Course;    
   EnrollmentDate: string;
   Status: string;
   Username?: string;

@@ -10,8 +10,8 @@ export class EnrollmentService {
 
   
   
-  public apiUrl = 'https://8080-dedacfebbeeafbfabbfffdeacfefabfc.premiumproject.examly.io';
-  constructor(private http: HttpClient) {}
+  public apiUrl = 'https://8080-dbdedceababaebceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+    constructor(private http: HttpClient) {}
 
   private getAuthHeaders(): HttpHeaders {
     const token = localStorage.getItem('authToken');

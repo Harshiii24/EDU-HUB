@@ -1,3 +1,4 @@
+<div class="card-wrap">
 <div class="container">
   <h2 class="title">Enrollments</h2>
   <hr />
@@ -51,24 +52,41 @@
         <td>
           <span [class]="getStatusClass(getStatus(e))">{{ getStatus(e) }}</span>
         </td>
-        <td class="action-col">
        
-          <button
-            class="btn approve"
-            *ngIf="e.Status !== 'Approved'"
-            (click)="approve(e)"
-          >
-            Approve
-          </button>
-    
-          <button
-            class="btn reject"
-            *ngIf="e.Status !== 'Rejected'"
-            (click)="reject(e)"
-          >
-            Reject
-          </button>
+        <td class="action-col">
+
+        
+          <ng-container *ngIf="getStatus(e).toLowerCase() === 'pending'">
+        
+            <button class="btn approve" (click)="approve(e)">
+        
+              Approve
+        
+            </button>
+        
+        
+            <button class="btn reject" (click)="reject(e)">
+        
+              Reject
+        
+            </button>
+        
+          </ng-container>
+        
+        
+          <ng-container *ngIf="getStatus(e).toLowerCase() !== 'pending'">
+        
+            <span class="status-text">
+        
+              {{ getStatus(e) }}
+        
+            </span>
+        
+          </ng-container>
+        
+        
         </td>
+        
       </tr>
     
       <tr *ngIf="filteredEnrollments().length === 0">
@@ -76,4 +94,5 @@
       </tr>
     </tbody>
   </table>
+</div>
 </div>

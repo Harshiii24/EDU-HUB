@@ -66,7 +66,7 @@
   font-size: 0.85rem;
 }
 
-/* Select dropdown */
+
 .registration-container select {
   appearance: none;
   -webkit-appearance: none;
@@ -80,6 +80,7 @@
 .registration-container select.selected {
   color: #1a1a2e;
 }
+
 
 .registration-container button[type='submit'] {
   background: linear-gradient(135deg, #0000ff, #3333cc);
@@ -109,6 +110,7 @@
   transform: translateY(0);
 }
 
+
 .error {
   color: #cc0033;
   font-size: 0.76rem;
@@ -119,6 +121,7 @@
   min-height: 1rem;
   animation: fadeInUp 0.2s ease both;
 }
+
 
 .animation-side {
   flex: 0 0 260px;
@@ -246,7 +249,7 @@
 
 .toggle-btn:hover {
   color: #3333cc;
-  /* transform: scale(1.15); */
+ 
 }
 
 .toggle-btn svg {

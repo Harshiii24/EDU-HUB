@@ -29,19 +29,27 @@ const routes: Routes = [
   { path: 'about', component: AboutComponent },
 { path: 'contact', component: ContactComponent },
   { path: 'home', component: HomeComponent },
+
+  //  STUDENT ROUTES
   { path: 'student/courses', component: StudentviewcourseComponent , canActivate: [authguardGuard], data: { roles: ['Student'] } },
   { path: 'student/mycourses', component: MycourseComponent, canActivate: [authguardGuard], data: { roles: ['Student'] } },
   { path: 'student/addfeedback', component: UseraddfeedbackComponent,canActivate: [authguardGuard], data: { roles: ['Student'] } },
   { path: 'student/viewfeedback', component: UserviewfeedbackComponent,canActivate: [authguardGuard], data: { roles: ['Student'] } },
+ 
+  //  EDUCATOR ROUTES 
   {path: 'educator/editcourse/:id', component:EducatoreditcourseComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
   { path: 'educator/addcourses', component: EducatoraddcourseComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
   { path: 'educator/addmaterial', component: EducatoraddmaterialComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
   { path: 'educator/viewcourses', component: EducatorviewcourseComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
   { path: 'educator/enrollments', component: EnrollmentlistComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
   { path: 'educator/feedbacks', component: AdminviewfeedbackComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
+
+  // Navigation Components 
   { path: 'navbar', component: NavbarComponent },
   { path: 'usernav', component: UsernavComponent },
   { path: 'adminnav', component: AdminnavComponent },
+
+
   { path: 'error', component: ErrorComponent },
   { path: '**', component: ErrorComponent }
 ];

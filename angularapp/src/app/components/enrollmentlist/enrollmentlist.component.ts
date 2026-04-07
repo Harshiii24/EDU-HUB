@@ -30,7 +30,8 @@ export class EnrollmentlistComponent implements OnInit {
   private courseTitleMap = new Map<number, string>();
   private usernameMap = new Map<number, string>();
 
-  private apiUrl = 'https://8080-baacdafcbceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  private apiUrl = 'https://8080-dbdedceababaebceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  
 
   constructor(
     private enrollmentService: EnrollmentService,
@@ -81,7 +82,7 @@ export class EnrollmentlistComponent implements OnInit {
         });
       },
       error: () => {
-       
+     
         this.usernameMap.clear();
       }
     });
@@ -106,7 +107,7 @@ export class EnrollmentlistComponent implements OnInit {
   }
 
   private filterForEducator(list: any[]): Enrollment[] {
-    // Admin => show all
+ 
     if (this.role === 'admin') return list as Enrollment[];
 
     
