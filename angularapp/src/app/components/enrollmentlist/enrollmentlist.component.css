@@ -1,24 +1,46 @@
 * {
   font-family: "Segoe UI", Tahoma, sans-serif;
+  box-sizing: border-box;
 }
-
 
 .container {
   width: 92%;
   margin: 28px auto;
 }
 
-.title {
-  text-align: center;
-  margin-bottom: 10px;
-  font-weight: 600;
+
+.card-wrap {
+  background: radial-gradient(ellipse at 60% 40%, #dce8ff 0%, #f4f6fb 60%, #eaf0ff 100%);
+  border-radius: 18px;
+  box-shadow:
+    0 4px 12px rgba(43,123,187,.10),
+    0 16px 40px rgba(43,123,187,.13);
+  padding: 22px 22px 18px;
+  transition: box-shadow .25s, transform .25s;
 }
 
-hr {
-  height: 2px;
-  border: none;
-  background: #2b7bbb;
-  margin: 10px 0 18px 0;
+.card-wrap:hover {
+  box-shadow:
+    0 8px 24px rgba(43,123,187,.16),
+    0 28px 56px rgba(43,123,187,.15);
+  transform: translateY(-2px);
+}
+
+
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.title h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1e1e2e;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .top-row {
@@ -26,20 +48,31 @@ hr {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
+
 
 .search-box {
   width: 280px;
-  padding: 7px 10px;
-  border: 1px solid #cfcfcf;
-  border-radius: 4px;
+  padding: 8px 16px;
+  border: 1.5px solid #d0daea;
+  border-radius: 50px;
   outline: none;
+  font-size: 13px;
+  background: #f4f8ff;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.search-box:hover {
+  border-color: #7aaaee;
+  background: #fff;
 }
 
 .search-box:focus {
   border-color: #2b7bbb;
-  box-shadow: 0 0 0 2px rgba(43, 123, 187, 0.15);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(43,123,187,.13);
 }
 
 .filter {
@@ -47,118 +80,167 @@ hr {
   align-items: center;
   gap: 8px;
   font-size: 13px;
+  color: #555;
 }
+
 
 .status-select {
-  padding: 6px 10px;
-  border: 1px solid #cfcfcf;
-  border-radius: 4px;
+  padding: 7px 16px;
+  border: 1.5px solid #d0daea;
+  border-radius: 50px;
   outline: none;
+  font-size: 13px;
+  background: #f4f8ff;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, background .2s;
 }
 
+.status-select:hover {
+  border-color: #7aaaee;
+  background: #fff;
+}
+
+.status-select:focus {
+  border-color: #2b7bbb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(43,123,187,.13);
+}
+
+
 .success-msg {
-  background: #e8f5e9;
-  color: #2e7d32;
-  padding: 6px 12px;
-  width: fit-content;
-  border-radius: 4px;
-  margin-bottom: 10px;
+  background: #ecfdf5;
+  color: #166534;
+  padding: 7px 16px;
+  border-radius: 50px;
+  border: 1px solid #a7f3d0;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 12px;
 }
 
 .error-msg {
-  background: #ffebee;
-  color: #c62828;
-  padding: 6px 12px;
-  width: fit-content;
-  border-radius: 4px;
-  margin-bottom: 10px;
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 7px 16px;
+  border-radius: 50px;
+  border: 1px solid #fecaca;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 12px;
 }
 
-.loading {
-  padding: 10px;
-  color: #444;
+
+.table-wrap {
+  border-radius: 18px;
+  overflow: hidden; 
+  box-shadow: 0 2px 12px rgba(43,123,187,.10);
+  background: #fff; 
 }
 
 .course-table {
   width: 100%;
-  border-collapse: collapse;
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
-.course-table th {
-  background: #2b7bbb;
-  color: white;
-  padding: 9px;
-  font-size: 13px;
+
+.course-table thead th {
+  background: #4f46e5;
+  padding: 14px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  text-align: left;
+  white-space: nowrap;
 }
 
-.course-table td {
-  border: 1px solid #e5e5e5;
-  padding: 9px;
-  text-align: center;
-  font-size: 13px;
-  background: #fff;
+
+.course-table thead th:first-child {
+  border-top-left-radius: 18px;
+}
+.course-table thead th:last-child {
+  border-top-right-radius: 18px;
 }
 
-.course-table tr:hover td {
-  background: #f7fbff;
+
+.course-table tbody tr {
+  border-bottom: 1px solid #f0f0f7;
+  transition: background 0.15s ease;
 }
 
-.empty {
-  padding: 14px;
-  color: #666;
+.course-table tbody tr:last-child { border-bottom: none; }
+.course-table tbody tr:hover { background: #f7f7ff; }
+
+.course-table tbody td {
+  padding: 14px 18px;
+  font-size: 13.5px;
+  color: #3a3a5c;
+  vertical-align: middle;
 }
+
+.course-table tbody td:first-child {
+  font-weight: 600;
+  color: #b0b0c0;
+  font-size: 13.5px;
+}
+
 
 .status {
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 11.5px;
+  font-weight: 600;
   display: inline-block;
   min-width: 80px;
 }
 
-.status.pending {
-  background: #fff8e1;
-  color: #ef6c00;
-  border: 1px solid #ffe0b2;
-}
+.status.pending  { background: #fff8e1; color: #b45309; border: 1px solid #fde68a }
+.status.approved { background: #ecfdf5; color: #166534; border: 1px solid #a7f3d0 }
+.status.rejected { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca }
 
-.status.approved {
-  background: #e8f5e9;
-  color: #2e7d32;
-  border: 1px solid #c8e6c9;
-}
+.action-col { white-space: nowrap }
 
-.status.rejected {
-  background: #ffebee;
-  color: #c62828;
-  border: 1px solid #ffcdd2;
-}
-
-.action-col {
-  white-space: nowrap;
-}
 
 .btn {
   border: none;
-  padding: 6px 12px;
+  padding: 6px 14px;
   font-size: 12px;
-  border-radius: 4px;
+  border-radius: 50px;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
+  transition: transform .15s, box-shadow .2s, background .2s;
 }
 
 .approve {
-  background: #43a047;
-  color: white;
+  background: #dcfce7;
+  color: #166534;
+  border: 1.5px solid #86efac;
+}
+
+.approve:hover {
+  background: #bbf7d0;
+  box-shadow: 0 3px 10px rgba(34,197,94,.25);
+  transform: translateY(-1px);
 }
 
 .reject {
-  background: #e53935;
-  color: white;
-  margin-left: 8px;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1.5px solid #fca5a5;
+  margin-left: 6px;
 }
 
-.btn:active {
-  transform: scale(0.98);
+.reject:hover {
+  background: #fecaca;
+  box-shadow: 0 3px 10px rgba(239,68,68,.25);
+  transform: translateY(-1px);
 }
+
+.btn:active { transform: scale(0.97) }
+
+
+

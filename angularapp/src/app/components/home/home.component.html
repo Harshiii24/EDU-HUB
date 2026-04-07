@@ -1,14 +1,11 @@
-
 <div *ngIf="!isLoggedIn" class="home-hero">
-
-
   <div class="home-card">
     <div class="home-brand">
       <h2>
       Edu-HUB</h2>
-    </div> 
+    </div>
     <div class="hero-left">
-
+ 
       <div class="home-brand">
         <h2 class="hero-title">
           <span class="title-line">Learn.</span>
@@ -27,7 +24,7 @@
         interface and role‑based dashboards, EDU‑HUB ensures a smooth and organized
         learning experience, promoting collaboration, accessibility, and continuous growth.
       </p>
-
+ 
       <div class="hero-pills">
         <span class="pill"> 50+ Courses</span>
         <span class="pill"> Self-Paced</span>
@@ -42,13 +39,13 @@
           Login →
         </a>
       </div>
-
+ 
     </div>
     <div class="hero-right">
       <div class="hero-image-wrapper">
         <div class="hero-image-glow"></div>
         <img src="assets/home.png" alt="EDU-HUB Illustration" class="hero-illustration" />
-  
+ 
         <div class="float-card float-card-1">
           <span>🎓</span> 200+ Students
         </div>
@@ -60,9 +57,9 @@
         </div>
       </div>
     </div>
-
+ 
   </div>
-
+ 
   <div class="home-stats">
     <div class="stat-box">
       <h3>50+</h3>
@@ -117,7 +114,7 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="home-section home-section-blue">
     <h2 class="section-title white">How It Works</h2>
     <p class="section-subtitle white">Get started in just 3 simple steps</p>
@@ -141,7 +138,7 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="home-section">
     <h2 class="section-title">Built For Everyone</h2>
     <p class="section-subtitle">Whether you are here to learn or to teach — EDU-HUB has you covered</p>
@@ -172,7 +169,7 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="home-section home-section-light">
     <h2 class="section-title">What Our Users Say</h2>
     <p class="section-subtitle">Trusted by thousands of students and educators</p>
@@ -212,7 +209,7 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="home-cta-banner">
     <h2>Ready to Start Your Learning Journey?</h2>
     <p>Join thousands of students and educators on EDU-HUB today — it's completely free!</p>
@@ -221,110 +218,120 @@
       <a routerLink="/login" class="cta-btn cta-white">Already have an account? Login</a>
     </div>
   </div>
-
+ 
 </div>
-
-
-<div *ngIf="isLoggedIn && role === 'Student'">
  
-  <h3 class="welcome-title">Welcome, {{ user.username }} 👋</h3>
-   
-  <p class="welcome-subtitle">
-    Your learning journey starts here. Explore, enroll, and grow every day!
-  </p>
  
-  <div class="quote-box">
-  <p>
-      “Education is the most powerful weapon which you can use to change the world.”
-  </p>
-  <span>– Nelson Mandela</span>
-  </div>
 
-  <div class="card-grid">
-   
-    <div class="feature-card">
-  <h3>📚 Explore Courses</h3>
-  <p>Discover new subjects and unlock your potential.</p>
-  <a routerLink="/student/courses">View Courses</a>
-  </div>
-   
-    <div class="feature-card">
-  <h3>✅ My Enrollments</h3>
-  <p>Track your enrolled courses and learning progress.</p>
-  <a routerLink="/student/mycourses">My Courses</a>
-  </div>
-   
-    <div class="feature-card">
-  <h3>📝 Share Feedback</h3>
-  <p>Your voice matters. Help us improve learning experiences.</p>
-  <a routerLink="/student/addfeedback">Give Feedback</a>
-  </div>
-   
-  </div>
-   
-  <div class="growth-message">
-    🌱 Keep learning consistently. Even small steps lead to big achievements.
-  </div>
-   
-   
-   
+ 
+  <div *ngIf="isLoggedIn && role === 'Student'">
+ 
+    <h3 class="welcome-title">Welcome, {{ user.username }} 👋</h3>
+ 
+    <p class="welcome-subtitle">
+      Your learning journey starts here. Explore, enroll, and grow every day!
+    </p>
+ 
+  
+    <div class="quote-box quote-slider" [attr.data-k]="quoteAnimKey">
+      <p>“{{ activeQuote.text }}”</p>
+      <span>– {{ activeQuote.author }}</span>
+ 
+      <div class="quote-dots">
+        <span
+          *ngFor="let q of activeQuotes; let i = index"
+          class="dot"
+          [class.active]="i === activeQuoteIndex"
+        ></span>
+      </div>
+    </div>
+ 
+    <div class="card-grid">
+      <div class="feature-card">
+        <h3>📚 Explore Courses</h3>
+        <p>Discover new subjects and unlock your potential.</p>
+        <a routerLink="/student/courses">View Courses</a>
+      </div>
+ 
+      <div class="feature-card">
+        <h3>✅ My Enrollments</h3>
+        <p>Track your enrolled courses and learning progress.</p>
+        <a routerLink="/student/mycourses">My Courses</a>
+      </div>
+ 
+      <div class="feature-card">
+        <h3>📝 Share Feedback</h3>
+        <p>Your voice matters. Help us improve learning experiences.</p>
+        <a routerLink="/student/addfeedback">Give Feedback</a>
+      </div>
+    </div>
+ 
+    <div class="growth-message">
+      🌱 Keep learning consistently. Even small steps lead to big achievements.
+    </div>
+ 
     <app-studentnav></app-studentnav>
   </div>
-  
-<div *ngIf="isLoggedIn && role === 'Educator'">
-<!-- <h3>Welcome Admin to EDU‑HUB</h3> -->
-<!-- <h3>Welcome {{user.Username}} </h3> -->
-<h3 class="welcome-title">Welcome, {{ user.username }} 👩‍🏫</h3>
-<p class="welcome-subtitle">
-  You’re shaping futures today. Create meaningful courses and guide learners to success.
-</p>
  
-<div class="quote-box educator-quote">
-<p>
-    “A good teacher can inspire hope, ignite the imagination, and instill a love of learning.”
-</p>
-<span>– Brad Henry</span>
-</div>
+ 
+ 
+  <div *ngIf="isLoggedIn && role === 'Educator'">
+ 
+    <h3 class="welcome-title">Welcome, {{ user.username }} 👩‍🏫</h3>
+ 
+    <p class="welcome-subtitle">
+      You’re shaping futures today. Create meaningful courses and guide learners to success.
+    </p>
+ 
+    <div class="quote-box educator-quote quote-slider" [attr.data-k]="quoteAnimKey">
+      <p>“{{ activeQuote.text }}”</p>
+      <span>– {{ activeQuote.author }}</span>
+ 
+      <div class="quote-dots">
+        <span
+          *ngFor="let q of activeQuotes; let i = index"
+          class="dot"
+          [class.active]="i === activeQuoteIndex"
+        ></span>
+      </div>
+    </div>
+ 
+    <div class="card-grid">
+      <div class="feature-card educator-card">
+        <h3>➕ Create New Course</h3>
+        <p>Design a course with title, description and dates.</p>
+        <a routerLink="/educator/addcourses">Create Course</a>
+      </div>
+ 
+      <div class="feature-card educator-card">
+        <h3>📘 View Courses</h3>
+        <p>Manage courses and keep them updated.</p>
+        <a routerLink="/educator/viewcourses">View Courses</a>
+      </div>
+ 
+      <div class="feature-card educator-card">
+        <h3>📩 Enrollment Requests</h3>
+        <p>Approve or reject student enrollments.</p>
+        <a routerLink="/educator/enrollments">View Enrollments</a>
+      </div>
+ 
+      <div class="feature-card educator-card">
+        <h3>📎 Add Material</h3>
+        <p>Upload learning resources (URL-based material).</p>
+        <a routerLink="/educator/addmaterial">Add Material</a>
+      </div>
+ 
+      <div class="feature-card educator-card">
+        <h3>💬 View Feedback</h3>
+        <p>See student feedback to improve your teaching.</p>
+        <a routerLink="/educator/feedbacks">Feedback</a>
+      </div>
+    </div>
+ 
+    <div class="growth-message educator-tip">
+      ✨ Tip: Add short materials regularly — students stay engaged when learning is consistent.
+    </div>
+ 
+    <app-educatornav></app-educatornav>
+  </div>
 
-<div class="card-grid">
- 
-  <div class="feature-card educator-card">
-<h3>➕ Create New Course</h3>
-<p>Design a course with title, description and dates.</p>
-<a routerLink="/educator/addcourses">Create Course</a>
-</div>
- 
-  <div class="feature-card educator-card">
-<h3>📘 View Courses</h3>
-<p>Manage courses and keep them updated.</p>
-<a routerLink="/educator/viewcourses">View Courses</a>
-</div>
- 
-  <div class="feature-card educator-card">
-<h3>📩 Enrollment Requests</h3>
-<p>Approve or reject student enrollments.</p>
-<a routerLink="/educator/enrollments">View Enrollments</a>
-</div>
- 
-  <div class="feature-card educator-card">
-<h3>📎 Add Material</h3>
-<p>Upload learning resources (URL-based material).</p>
-<a routerLink="/educator/addmaterial">Add Material</a>
-</div>
- 
-  <div class="feature-card educator-card">
-<h3>💬 View Feedback</h3>
-<p>See student feedback to improve your teaching.</p>
-<a routerLink="/educator/feedbacks">Feedback</a>
-</div>
- 
-</div>
-
-<div class="growth-message educator-tip">
-  ✨ Tip: Add short materials regularly — students stay engaged when learning is consistent.
-</div>
- 
- 
-  <app-educatornav></app-educatornav>
-</div>
- 

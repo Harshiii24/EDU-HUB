@@ -10,8 +10,8 @@ export class EnrollmentService {
 
   
   
-  public apiUrl = 'https://8080-baacdafcbceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
-  constructor(private http: HttpClient) {}
+  public apiUrl = 'https://8080-dbdedceababaebceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+    constructor(private http: HttpClient) {}
 
   private getAuthHeaders(): HttpHeaders {
     const token = localStorage.getItem('authToken');
@@ -51,7 +51,7 @@ export class EnrollmentService {
 unenrollCourse(enrollmentId: string): Observable<string> {
   return this.http.delete(`${this.apiUrl}/api/Enrollment/${enrollmentId}`, {
     headers: this.getAuthHeaders(),
-    responseType: 'text'   // ✅ IMPORTANT: backend returns text, not JSON
+    responseType: 'text'   
   });
 }
 

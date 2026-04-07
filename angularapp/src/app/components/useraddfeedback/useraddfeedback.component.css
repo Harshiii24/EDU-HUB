@@ -1,15 +1,13 @@
-/* Page Layout */
 .page-center {
   min-height: calc(100vh - 70px);
   display: flex;
   align-items: center;
   justify-content: center;
-  /* background: linear-gradient(135deg, #0f0c29, #302b63, #2c2c54); */
   background: linear-gradient(135deg, #e8eeff 0%, #f5f7ff 50%, #eef0ff 100%);
   padding: 40px 20px;
 }
 
-/* Feedback Box */
+
 .feedback-box {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(199, 125, 255, 0.2);
@@ -33,7 +31,7 @@
   color: #c77dff;
 }
 
-/* Textarea */
+
 .feedback-box textarea {
   width: 100%;
   background: rgba(255, 255, 255, 0.07);
@@ -57,7 +55,7 @@
   box-shadow: 0 0 8px rgba(199, 125, 255, 0.3);
 }
 
-/* Error */
+
 .error-message {
   color: #ff6b6b;
   font-size: 13px;
@@ -65,14 +63,12 @@
   margin-bottom: 0;
 }
 
-/* Submit Button */
+
 .feedback-box button {
   margin-top: 20px;
   width: 100%;
   padding: 12px;
   background: linear-gradient(135deg, #5a54ff, #6c63ff);
-
-  /* background: linear-gradient(135deg, #7209b7, #560bad); */
   border: none;
   border-radius: 20px;
   color: #ffffff;
@@ -88,7 +84,7 @@
   box-shadow: 0 6px 18px rgba(114, 9, 183, 0.6);
 }
 
-/* Popup */
+
 .popup-overlay {
   position: fixed;
   inset: 0;
@@ -126,6 +122,135 @@
   transition: all 0.3s ease;
 }
 
+.popup-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(114, 9, 183, 0.6);
+}
+
+.page-center {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* background: linear-gradient(135deg, #0f0c29, #302b63, #2c2c54); */
+  background: linear-gradient(135deg, #e8eeff 0%, #f5f7ff 50%, #eef0ff 100%);
+  padding: 40px 20px;
+}
+ 
+.feedback-box {
+  background: #ffffff;
+  border: 1px solid rgba(199, 125, 255, 0.2);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+}
+ 
+.feedback-box h2 {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+ 
+.feedback-box h2 span {
+  color: #c77dff;
+}
+ 
+.feedback-box textarea {
+  width: 100%;
+  background: #f9fbff;                
+  border: 1.5px solid #c7d2fe;        
+  border-radius: 12px;
+  color: #111827;                    
+  font-size: 15px;
+  font-weight: 500;
+  padding: 14px;
+  resize: vertical;
+  outline: none;
+  transition: border 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+}
+ 
+.feedback-box textarea::placeholder {
+  color: #9ca3af;  
+  opacity: 1;      
+}
+ 
+.feedback-box textarea:focus {
+  border-color: #6c63ff;                  
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.18);
+}
+ 
+ 
+.error-message {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+ 
+.feedback-box button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #5a54ff, #6c63ff);
+ 
+  border: none;
+  border-radius: 20px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+ 
+.feedback-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(114, 9, 183, 0.6);
+}
+ 
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+ 
+.popup-box {
+  background: linear-gradient(135deg, #1a1a3e, #2c2c54);
+  border: 1px solid rgba(199, 125, 255, 0.3);
+  border-radius: 16px;
+  padding: 32px 40px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  min-width: 280px;
+}
+ 
+.popup-box p {
+  color: #e0e0e0;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+ 
+.popup-box button {
+  padding: 8px 28px;
+  background: linear-gradient(135deg, #7209b7, #560bad);
+  border: none;
+  border-radius: 20px;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+ 
 .popup-box button:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 14px rgba(114, 9, 183, 0.6);

@@ -46,13 +46,13 @@ const routes: Routes = [
   // Dashboard
   { path: 'home', component: HomeComponent },
 
-  // ---------- STUDENT ROUTES ----------
+  //  STUDENT ROUTES
   { path: 'student/courses', component: StudentviewcourseComponent , canActivate: [authguardGuard], data: { roles: ['Student'] } },
   { path: 'student/mycourses', component: MycourseComponent, canActivate: [authguardGuard], data: { roles: ['Student'] } },
   { path: 'student/addfeedback', component: UseraddfeedbackComponent,canActivate: [authguardGuard], data: { roles: ['Student'] } },
   { path: 'student/viewfeedback', component: UserviewfeedbackComponent,canActivate: [authguardGuard], data: { roles: ['Student'] } },
  
-  // ---------- EDUCATOR ROUTES ----------
+  //  EDUCATOR ROUTES 
   {path: 'educator/editcourse/:id', component:EducatoreditcourseComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
   { path: 'educator/addcourses', component: EducatoraddcourseComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
   { path: 'educator/addmaterial', component: EducatoraddmaterialComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
@@ -60,12 +60,12 @@ const routes: Routes = [
   { path: 'educator/enrollments', component: EnrollmentlistComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
   { path: 'educator/feedbacks', component: AdminviewfeedbackComponent,canActivate: [authguardGuard],data: { roles: ['Educator'] } },
 
-  // Navigation Components (optional routes)
+  // Navigation Components 
   { path: 'navbar', component: NavbarComponent },
   { path: 'usernav', component: UsernavComponent },
   { path: 'adminnav', component: AdminnavComponent },
 
-  // Error Page
+
   { path: 'error', component: ErrorComponent },
 
   // Wildcard (404 fallback)

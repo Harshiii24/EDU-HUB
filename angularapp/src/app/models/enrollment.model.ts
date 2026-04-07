@@ -3,17 +3,12 @@ import { User } from "./user.model";
 
 export interface Enrollment {
   EnrollmentId?: number;
-
   UserId: number;
-  User?: User;        // ✅ optional
-
+  User?: User;        
   CourseId: number;
-  Course?: Course;    // ✅ optional
-
+  Course?: Course;    
   EnrollmentDate: string;
   Status: string;
-
-  // ✅ optional display fields (frontend mapping)
   Username?: string;
   CourseTitle?: string;
 }

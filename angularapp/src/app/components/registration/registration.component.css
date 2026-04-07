@@ -66,7 +66,7 @@
   font-size: 0.85rem;
 }
 
-/* Select dropdown */
+
 .registration-container select {
   appearance: none;
   -webkit-appearance: none;
@@ -81,7 +81,7 @@
   color: #1a1a2e;
 }
 
-/* Register button */
+
 .registration-container button[type='submit'] {
   background: linear-gradient(135deg, #0000ff, #3333cc);
   background: #5a54ff;
@@ -110,7 +110,7 @@
   transform: translateY(0);
 }
 
-/* Error messages */
+
 .error {
   color: #cc0033;
   font-size: 0.76rem;
@@ -122,7 +122,7 @@
   animation: fadeInUp 0.2s ease both;
 }
 
-/* Lottie animation side panel */
+
 .animation-side {
   flex: 0 0 260px;
   width: 260px;
@@ -249,7 +249,7 @@
 
 .toggle-btn:hover {
   color: #3333cc;
-  transform: scale(1.15);
+ 
 }
 
 .toggle-btn svg {

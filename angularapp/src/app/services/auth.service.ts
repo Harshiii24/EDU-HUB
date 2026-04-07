@@ -12,7 +12,7 @@ import { jwtDecode } from 'jwt-decode';
 export class AuthService {
 
 
-  public apiUrl = 'https://8080-baacdafcbceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  public apiUrl = 'https://8080-dbdedceababaebceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
 
   userRole$ = new BehaviorSubject<string>('');
   userId$ = new BehaviorSubject<number>(0);
@@ -23,6 +23,18 @@ export class AuthService {
     console.log(user.UserRole);
     return this.http.post(`${this.apiUrl}/api/register`, user);
   }
+
+  
+resendOtp(payload: { email: string }) {
+  return this.http.post(`${this.apiUrl}/resend-otp`, payload);
+}
+
+
+  
+ verifyOtp(payload: { email: string; otp: string }) {
+  return this.http.post(`${this.apiUrl}/verify-otp`, payload);
+}
+
 
 
   login(loginObj: Login): Observable<any> {

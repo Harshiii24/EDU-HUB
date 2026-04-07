@@ -64,6 +64,9 @@ namespace dotnetapp.Services
             await _userManager.AddToRoleAsync(applicationUser, role);
 
             model.UserRole = role;
+
+             model.Password = BCrypt.Net.BCrypt.HashPassword(model. Password);
+ 
             _context.Users.Add(model);
             await _context.SaveChangesAsync();
 
