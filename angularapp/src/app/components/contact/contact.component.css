@@ -181,7 +181,7 @@
   
   
   .contact-social {
-    background: #0000ff;
+    background: linear-gradient(135deg, #5a54ff, #6c63ff);
     padding: 3rem 2rem;
     text-align: center;
   }

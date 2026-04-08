@@ -6,8 +6,7 @@
   
   
   .about-hero {
-    /* background: linear-gradient(135deg, #0000ff 0%, #3333cc 100%); */
-    background: #5a54ff;
+    background: linear-gradient(135deg, #5a54ff, #6c63ff);
     padding: 5rem 2rem;
     text-align: center;
     animation: fadeInUp 0.7s ease both;
@@ -84,7 +83,7 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 0;
-    background: #0000ff;
+    background: linear-gradient(135deg, #5a54ff, #6c63ff);
     padding: 3rem 2rem;
   }
   

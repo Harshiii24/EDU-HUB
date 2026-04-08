@@ -24,19 +24,6 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/api/register`, user);
   }
 
-  
-resendOtp(payload: { email: string }) {
-  return this.http.post(`${this.apiUrl}/resend-otp`, payload);
-}
-
-
-  
- verifyOtp(payload: { email: string; otp: string }) {
-  return this.http.post(`${this.apiUrl}/verify-otp`, payload);
-}
-
-
-
   login(loginObj: Login): Observable<any> {
     return this.http.post(`${this.apiUrl}/api/login`, loginObj)
       .pipe(
