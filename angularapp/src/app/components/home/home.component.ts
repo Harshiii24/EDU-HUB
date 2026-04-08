@@ -92,7 +92,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.quoteTimer = setInterval(() => {
       this.activeQuoteIndex = (this.activeQuoteIndex + 1) % this.activeQuotes.length;
       this.activeQuote = this.activeQuotes[this.activeQuoteIndex];
-      this.quoteAnimKey++; // restart animation
+      this.quoteAnimKey++; 
     }, ms);
   }
  
