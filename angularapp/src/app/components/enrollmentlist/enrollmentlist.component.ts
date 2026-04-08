@@ -34,7 +34,7 @@ export class EnrollmentlistComponent implements OnInit {
   private courseTitleMap = new Map<number, string>();
   private usernameMap = new Map<number, string>();
  
-  private apiUrl = 'https://8080-baacdafcbceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
+  private apiUrl = 'https://8080-dbdedceababaebceeafbfabbfffdeacfefabfc.premiumproject.examly.io';
  
  
   constructor(
