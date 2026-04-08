@@ -30,7 +30,7 @@
 
   width: 92%;
 
-  margin: 3rem auto 2rem;
+  margin: 1rem auto 2rem;
 
   padding: 3.5rem 3rem;
 
@@ -102,7 +102,7 @@
 
   border: 1px solid rgba(0, 0, 255, 0.18);
 
-  color: #0000ff;
+  background: linear-gradient(135deg, #5a54ff, #6c63ff);
 
   font-size: 0.82rem;
 
@@ -510,7 +510,7 @@
 
   justify-content: center;
 
-  background: #0000ff;
+  background: linear-gradient(135deg, #5a54ff, #6c63ff);
 
   width: 100%;
 
@@ -575,7 +575,7 @@
 
 .home-section-blue {
 
-  background: linear-gradient(135deg, #0000ff, #3333cc);
+  background: linear-gradient(135deg, #5a54ff, #6c63ff);
 
 }
 
@@ -1048,7 +1048,7 @@
 
   width: 100%;
 
-  background: linear-gradient(135deg, #0000ff, #3333cc);
+  background: linear-gradient(135deg, #5a54ff, #6c63ff);
 
   padding: 5rem 2rem;
 
@@ -1251,6 +1251,7 @@ text-align: center;
 .welcome-title {
 
 font-size: 32px;
+margin-top: 8px;
 
 color: #1f3c88;
 
@@ -1313,7 +1314,7 @@ color: #1f3c88;
 
 display: grid;
 
-grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 
 gap: 20px;
 
@@ -1537,7 +1538,7 @@ font-size: 18px;
 
 font-weight: 700;
 
-color: #6d28d9;
+color: linear-gradient(135deg, #5a54ff, #6c63ff);
 
 margin-bottom: 10px;
 
@@ -1567,8 +1568,7 @@ font-size: 13px;
 font-weight: 700;
 
 color: #ffffff;
-
-background: linear-gradient(90deg, #7c3aed, #4f46e5);
+background: linear-gradient(135deg, #5a54ff, #6c63ff);
 
 padding: 8px 18px;
 
