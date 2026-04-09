@@ -1,0 +1,337 @@
+<div *ngIf="!isLoggedIn" class="home-hero">
+  <div class="home-card">
+    <div class="home-brand">
+      <h2>
+      Edu-HUB</h2>
+    </div>
+    <div class="hero-left">
+ 
+      <div class="home-brand">
+        <h2 class="hero-title">
+          <span class="title-line">Learn.</span>
+          <span class="title-line highlight">Grow.</span>
+          <span class="title-line">Succeed.</span>
+        </h2>
+        <h3 class="hero-sub">with <span class="brand-name">EDU-HUB</span></h3>
+      </div>
+      <p class="home-text animate-text">
+        EDU‑HUB is a comprehensive educational platform designed to seamlessly connect
+        <strong>students</strong> and <strong>educators</strong> in one unified digital space. It empowers students to
+        explore a wide range of courses, enroll in subjects of interest, track their
+        learning progress, and provide feedback on their educational journey.
+        Educators can create and manage courses, upload study materials, monitor
+        enrollments, and engage with students effectively. With a user‑friendly
+        interface and role‑based dashboards, EDU‑HUB ensures a smooth and organized
+        learning experience, promoting collaboration, accessibility, and continuous growth.
+      </p>
+ 
+      <div class="hero-pills">
+        <span class="pill"> 50+ Courses</span>
+        <span class="pill"> Self-Paced</span>
+        <span class="pill"> Expert Educators</span>
+        <span class="pill"> Secure</span>
+      </div>
+      <div class="home-cta">
+        <a routerLink="/register" class="cta-btn cta-primary">
+          🚀 Get Started Free
+        </a>
+        <a routerLink="/login" class="cta-btn cta-secondary">
+          Login →
+        </a>
+      </div>
+ 
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-wrapper">
+        <div class="hero-image-glow"></div>
+        <img src="assets/home.png" alt="EDU-HUB Illustration" class="hero-illustration" />
+ 
+        <div class="float-card float-card-1">
+          <span>🎓</span> 200+ Students
+        </div>
+        <div class="float-card float-card-2">
+          <span>⭐</span> 98% Satisfaction
+        </div>
+        <div class="float-card float-card-3">
+          <span>📈</span> 20+ Educators
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <div class="home-stats">
+    <div class="stat-box">
+      <h3>50+</h3>
+      <p>Courses Available</p>
+    </div>
+    <div class="stat-box">
+      <h3>200+</h3>
+      <p>Students Enrolled</p>
+    </div>
+    <div class="stat-box">
+      <h3>20+</h3>
+      <p>Expert Educators</p>
+    </div>
+    <div class="stat-box">
+      <h3>98%</h3>
+      <p>Satisfaction Rate</p>
+    </div>
+  </div>
+  <div class="home-section">
+    <h2 class="section-title">Why Choose EDU-HUB?</h2>
+    <p class="section-subtitle">Everything you need to learn and grow in one place</p>
+    <div class="home-features">
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h4>50+ Courses</h4>
+        <p>Browse a wide range of courses across multiple subjects and disciplines curated by experts.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h4>Learn at Your Pace</h4>
+        <p>Enroll anytime, access materials 24/7 and track your progress at your own comfortable speed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👨‍🏫</div>
+        <h4>Expert Educators</h4>
+        <p>Learn from qualified and passionate educators who create structured and engaging content.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📜</div>
+        <h4>Role Based Access</h4>
+        <p>Separate dashboards for Students and Educators ensuring a smooth tailored experience.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h4>Feedback System</h4>
+        <p>Students can rate and review courses helping educators improve and maintain quality.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h4>Secure Platform</h4>
+        <p>Your data and learning journey are safe with our secure authentication and privacy controls.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="home-section home-section-blue">
+    <h2 class="section-title white">How It Works</h2>
+    <p class="section-subtitle white">Get started in just 3 simple steps</p>
+    <div class="steps-container">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h4>Create Account</h4>
+        <p>Register as a Student or Educator in just a few seconds for free.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h4>Explore Courses</h4>
+        <p>Browse hundreds of courses and enroll in ones that match your goals.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h4>Start Learning</h4>
+        <p>Access study materials, track your progress and share your feedback.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="home-section">
+    <h2 class="section-title">Built For Everyone</h2>
+    <p class="section-subtitle">Whether you are here to learn or to teach — EDU-HUB has you covered</p>
+    <div class="audience-container">
+      <div class="audience-card student-card">
+        <div class="audience-icon">🎓</div>
+        <h3>For Students</h3>
+        <ul class="audience-list">
+          <li>✅ Browse and enroll in courses</li>
+          <li>✅ Access study materials anytime</li>
+          <li>✅ Track your enrolled courses</li>
+          <li>✅ Submit feedback and ratings</li>
+          <li>✅ Personal learning dashboard</li>
+        </ul>
+        <a routerLink="/register" class="audience-btn">Join as Student</a>
+      </div>
+      <div class="audience-card educator-card">
+        <div class="audience-icon">👨‍🏫</div>
+        <h3>For Educators</h3>
+        <ul class="audience-list">
+          <li>✅ Create and manage courses</li>
+          <li>✅ Upload study materials</li>
+          <li>✅ Manage enrollment requests</li>
+          <li>✅ View student feedback</li>
+          <li>✅ Dedicated educator dashboard</li>
+        </ul>
+        <a routerLink="/register" class="audience-btn">Join as Educator</a>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="home-section home-section-light">
+    <h2 class="section-title">What Our Users Say</h2>
+    <p class="section-subtitle">Trusted by thousands of students and educators</p>
+    <div class="testimonials-container">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p>"EDU-HUB completely changed the way I learn. The courses are well structured and the platform is so easy to use!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <h5>Riya Sharma</h5>
+            <span>Student</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p>"As an educator, managing my courses and tracking enrollments has never been easier. Highly recommend EDU-HUB!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <h5>Amit Verma</h5>
+            <span>Educator</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p>"The feedback system is amazing. I can see exactly what students think and improve my courses accordingly."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <h5>Priya Patel</h5>
+            <span>Educator</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="home-cta-banner">
+    <h2>Ready to Start Your Learning Journey?</h2>
+    <p>Join thousands of students and educators on EDU-HUB today — it's completely free!</p>
+    <div class="home-cta">
+      <a routerLink="/register" class="cta-btn cta-primary">🚀 Get Started Free</a>
+      <a routerLink="/login" class="cta-btn cta-white">Already have an account? Login</a>
+    </div>
+  </div>
+ 
+</div>
+ 
+ 
+
+ 
+  <div *ngIf="isLoggedIn && role === 'Student'">
+ 
+    <h3 class="welcome-title">Welcome, {{ user.username }} 👋</h3>
+ 
+    <p class="welcome-subtitle">
+      Your learning journey starts here. Explore, enroll, and grow every day!
+    </p>
+ 
+  
+    <div class="quote-box quote-slider" [attr.data-k]="quoteAnimKey">
+      <p>“{{ activeQuote.text }}”</p>
+      <span>– {{ activeQuote.author }}</span>
+ 
+      <div class="quote-dots">
+        <span
+          *ngFor="let q of activeQuotes; let i = index"
+          class="dot"
+          [class.active]="i === activeQuoteIndex"
+        ></span>
+      </div>
+    </div>
+ 
+    <div class="card-grid">
+      <div class="feature-card">
+        <h3>📚 Explore Courses</h3>
+        <p>Discover new subjects and unlock your potential.</p>
+        <a routerLink="/student/courses">View Courses</a>
+      </div>
+ 
+      <div class="feature-card">
+        <h3>✅ My Enrollments</h3>
+        <p>Track your enrolled courses and learning progress.</p>
+        <a routerLink="/student/mycourses">My Courses</a>
+      </div>
+ 
+      <div class="feature-card">
+        <h3>📝 Share Feedback</h3>
+        <p>Your voice matters. Help us improve learning experiences.</p>
+        <a routerLink="/student/addfeedback">Give Feedback</a>
+      </div>
+    </div>
+ 
+    <div class="growth-message">
+      🌱 Keep learning consistently. Even small steps lead to big achievements.
+    </div>
+ 
+    <app-studentnav></app-studentnav>
+  </div>
+ 
+ 
+ 
+  <div *ngIf="isLoggedIn && role === 'Educator'">
+ 
+    <h3 class="welcome-title">Welcome, {{ user.username }} 👩‍🏫</h3>
+ 
+    <p class="welcome-subtitle">
+      You’re shaping futures today. Create meaningful courses and guide learners to success.
+    </p>
+ 
+    <div class="quote-box educator-quote quote-slider" [attr.data-k]="quoteAnimKey">
+      <p>“{{ activeQuote.text }}”</p>
+      <span>– {{ activeQuote.author }}</span>
+ 
+      <div class="quote-dots">
+        <span
+          *ngFor="let q of activeQuotes; let i = index"
+          class="dot"
+          [class.active]="i === activeQuoteIndex"
+        ></span>
+      </div>
+    </div>
+ 
+    <div class="card-grid">
+      <div class="feature-card educator-card">
+        <h3>➕ Create New Course</h3>
+        <p>Design a course with title, description and dates.</p>
+        <a routerLink="/educator/addcourses">Create Course</a>
+      </div>
+ 
+      <div class="feature-card educator-card">
+        <h3>📘 View Courses</h3>
+        <p>Manage courses and keep them updated.</p>
+        <a routerLink="/educator/viewcourses">View Courses</a>
+      </div>
+ 
+      <div class="feature-card educator-card">
+        <h3>📩 Enrollment Requests</h3>
+        <p>Approve or reject student enrollments.</p>
+        <a routerLink="/educator/enrollments">View Enrollments</a>
+      </div>
+ 
+      <div class="feature-card educator-card">
+        <h3>📎 Add Material</h3>
+        <p>Upload learning resources (URL-based material).</p>
+        <a routerLink="/educator/addmaterial">Add Material</a>
+      </div>
+ 
+      <div class="feature-card educator-card">
+        <h3>💬 View Feedback</h3>
+        <p>See student feedback to improve your teaching.</p>
+        <a routerLink="/educator/feedbacks">Feedback</a>
+      </div>
+    </div>
+ 
+    <div class="growth-message educator-tip">
+      ✨ Tip: Add short materials regularly — students stay engaged when learning is consistent.
+    </div>
+ 
+    <app-educatornav></app-educatornav>
+  </div>
+

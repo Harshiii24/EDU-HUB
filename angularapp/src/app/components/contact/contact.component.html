@@ -1,0 +1,92 @@
+<div class="contact-wrapper">
+    <div class="contact-hero">
+      <h1>Contact <span>Us</span></h1>
+      <p>We'd love to hear from you. Reach out anytime!</p>
+    </div>
+  
+    <div class="contact-main">
+  
+     
+      <div class="contact-info">
+  
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <img src="assets/Group 257.png" alt="Email" style="width:40px; height:40px;" />
+          </div>
+          <h4>Email Us</h4>
+          <p>support@eduhub.com</p>
+          <p>info@eduhub.com</p>
+        </div>
+  
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <img src="assets/Group 244.png" alt="Email" style="width:40px; height:40px;" />
+          </div>
+          <h4>Call Us</h4>
+          <p>+91 98765 43210</p>
+          <p>Mon – Sat, 9am – 6pm</p>
+        </div>
+  
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <img src="assets/Group 246.png" alt="Email" style="width:40px; height:40px;" />
+          </div>
+          <h4>Visit Us</h4>
+          <p>EDU-HUB Headquarters</p>
+          <p>Mumbai, Maharashtra, India</p>
+        </div>
+  
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <img src="assets/bubble-chat.png" alt="Email" style="width:40px; height:40px;" />
+          </div>
+          <h4>Live Chat</h4>
+          <p>Available on platform</p>
+          <p>24/7 Support</p>
+        </div>
+  
+      </div>
+
+      <div class="faq-section">
+        <h2>Frequently Asked <span>Questions</span></h2>
+        <p class="faq-subtitle">Find answers to the most common questions below.</p>
+    
+        <div class="faq-list">
+          <div
+            class="faq-item"
+            *ngFor="let faq of faqs"
+            (click)="toggleFaq(faq)"
+          >
+            <div class="faq-question">
+              {{ faq.question }}
+              <span class="faq-icon">{{ faq.open ? '▲' : '▼' }}</span>
+            </div>
+            <div class="faq-answer" *ngIf="faq.open">
+              {{ faq.answer }}
+            </div>
+          </div>
+        </div>
+  
+    </div>
+  </div>
+  
+   
+    <div class="contact-social">
+      <h3>Follow Us</h3>
+      <div class="social-links">
+        <a href="#" class="social-btn">
+          <img src="assets/Group 257.png" alt="Email" style="width:40px; height:40px;" /> 
+          Twitter</a>
+        <a href="#" class="social-btn">
+          <img src="assets/Vector (2).png" alt="Email" style="width:40px; height:40px;" /> 
+         LinkedIn</a>
+        <a href="#" class="social-btn">
+          <img src="assets/Group.png" alt="Email" style="width:40px; height:40px;" /> 
+           Facebook</a>
+        <a href="#" class="social-btn">
+          <img src="assets/Group 2.png" alt="Email" style="width:40px; height:40px;" /> 
+           Instagram</a>
+      </div>
+    </div>
+  
+  </div>

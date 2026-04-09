@@ -1,0 +1,131 @@
+<nav class="navbar custom-navbar px-4">
+
+ 
+  <div class="navbar-brand">
+    <img src="assets/Vector.png" alt="EDU-HUB Logo" class="navbar-logo" />
+    <h1>EDU-HUB</h1>
+  </div>
+
+
+
+
+  <div class="nav-actions" *ngIf="!isLoggedIn">
+
+    <a routerLink="/home" class="nav-link-custom" routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+
+    <a routerLink="/about" class="nav-link-custom" routerLinkActive="active-link">
+      About Us
+    </a>
+
+    <a routerLink="/contact" class="nav-link-custom" routerLinkActive="active-link">
+      Contact Us
+    </a>
+
+    <a *ngIf="!isLoginPage" routerLink="/login" class="nav-link-custom">
+      Login
+    </a>
+
+    <a *ngIf="!isRegisterPage" routerLink="/register" class="nav-link-custom">
+      Register
+    </a>
+
+  </div>
+
+
+  <div class="nav-actions" *ngIf="isLoggedIn">
+
+   
+    <span class="role-badge">{{ role }}</span>
+
+  
+
+    <a routerLink="/home" class="nav-link-custom" routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+
+
+    
+    <ng-container *ngIf="role === 'Student'">
+
+      <a routerLink="/student/courses" class="nav-link-custom" routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Courses
+      </a>
+
+      <a routerLink="/student/mycourses" class="nav-link-custom" routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Enrolled Courses
+      </a>
+
+     
+      <li class="nav-item dropdown-hover">
+        <a class="nav-link-custom">
+           Feedback <span class="arrow">▾</span>
+        </a>
+        <ul class="dropdown-menu-hover" style="padding-left:0; list-style:none;">
+        <li>
+        <a class="dropdown-item"
+                routerLink="/student/addfeedback"
+                routerLinkActive="active-link"
+                [routerLinkActiveOptions]="{ exact: true }">
+               ➕ Add Feedback
+        </a>
+        </li>
+        <li>
+        <a class="dropdown-item"
+                routerLink="/student/viewfeedback"
+                routerLinkActive="active-link"
+                [routerLinkActiveOptions]="{ exact: true }">
+               👁️ View Feedbacks
+        </a>
+        </li>
+        </ul>
+        </li>
+    </ng-container>
+
+  
+    <ng-container *ngIf="role === 'Educator'">
+      <a routerLink="/educator/addcourses" class="nav-link-custom" routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Add Courses
+      </a>
+      <a routerLink="/educator/viewcourses" class="nav-link-custom" routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }">
+        View Courses
+      </a>
+
+      <a routerLink="/educator/enrollments" class="nav-link-custom" routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Enrollment Requests
+      </a>
+      <a routerLink="/educator/feedbacks" class="nav-link-custom" routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Feedbacks</a>
+    </ng-container>
+
+    <button class="btn logout-btn" (click)="logout()">Logout</button>
+
+  </div>
+
+  
+  <div class="logout-overlay" *ngIf="showLogoutModal" (click)="cancelLogout()">
+    <div class="logout-modal" (click)="$event.stopPropagation()">
+      <div class="logout-modal-icon">👋</div>
+      <h3>Leaving so soon?</h3>
+      <p>Are you sure you want to logout from EDU-HUB?</p>
+      <div class="logout-modal-actions">
+        <button class="modal-btn modal-cancel" (click)="cancelLogout()">
+          Stay
+        </button>
+        <button class="modal-btn modal-confirm" (click)="confirmLogout()">
+          Yes, Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
+</nav>

@@ -1,0 +1,42 @@
+<div class="feedback-view-container">
+
+  <h2>My Feedback</h2>
+
+  <table class="feedback-table" *ngIf="feedbackList.length > 0">
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Feedback</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fb of feedbackList; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ fb.feedbackText }}</td>
+        <td>
+          <button class="delete-btn" (click)="confirmDelete(fb.feedbackId!)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="feedbackList.length === 0" class="no-data">
+    No feedback available.
+  </p>
+
+</div>
+
+
+<div class="popup-overlay" *ngIf="showDeletePopup">
+  <div class="popup-box">
+    <p>Are you sure you want to delete this feedback?</p>
+    <div class="popup-actions">
+      <button class="ok-btn" (click)="deleteFeedback()">OK</button>
+      <button class="cancel-btn" (click)="cancelDelete()">Cancel</button>
+    </div>
+  </div>
+</div>
+

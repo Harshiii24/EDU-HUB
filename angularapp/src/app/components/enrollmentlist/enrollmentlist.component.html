@@ -1,0 +1,98 @@
+<div class="card-wrap">
+<div class="container">
+  <h2 class="title">Enrollments</h2>
+  <hr />
+
+  <div class="top-row">
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Search..."
+      [(ngModel)]="searchText"
+    />
+
+    <div class="filter">
+      <label>Filter by Status:</label>
+      <select [(ngModel)]="selectedStatus" class="status-select">
+        <option value="All">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="successMessage" class="success-msg">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</div>
+
+  
+  <div *ngIf="loading" class="loading">Loading...</div>
+
+  <table class="course-table" *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>S.no</th>
+        <th>Username</th>
+        <th>Course Title</th>
+        <th>Enrollment Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let e of filteredEnrollments(); index as i">
+        <td>{{ i + 1 }}</td>
+    
+        
+        <td>{{ getUsername(e) }}</td>
+        <td>{{ getCourseTitle(e) }}</td>
+        <td>{{ getEnrollmentDate(e) | date:'yyyy-MM-dd' }}</td>
+
+        <td>
+          <span [class]="getStatusClass(getStatus(e))">{{ getStatus(e) }}</span>
+        </td>
+       
+        <td class="action-col">
+
+        
+          <ng-container *ngIf="getStatus(e).toLowerCase() === 'pending'">
+        
+            <button class="btn approve" (click)="approve(e)">
+        
+              Approve
+        
+            </button>
+        
+        
+            <button class="btn reject" (click)="reject(e)">
+        
+              Reject
+        
+            </button>
+        
+          </ng-container>
+        
+        
+          <ng-container *ngIf="getStatus(e).toLowerCase() !== 'pending'">
+        
+            <span class="status-text">
+        
+              {{ getStatus(e) }}
+        
+            </span>
+        
+          </ng-container>
+        
+        
+        </td>
+        
+      </tr>
+    
+      <tr *ngIf="filteredEnrollments().length === 0">
+        <td colspan="6" class="empty">No enrollments found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>

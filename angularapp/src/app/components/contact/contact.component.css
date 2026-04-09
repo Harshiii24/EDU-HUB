@@ -1,0 +1,236 @@
+.contact-wrapper {
+    padding-top: 64px;
+    background: #ffffff;
+    font-family: 'Inter', sans-serif;
+  }
+  
+
+  .contact-hero {
+   
+    background: #5a54ff;
+    padding: 5rem 2rem;
+    text-align: center;
+    animation: fadeInUp 0.7s ease both;
+  }
+  
+  .contact-hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+  }
+  
+  .contact-hero h1 span {
+    color: #aabbff;
+  }
+  
+  .contact-hero p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  
+  .contact-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #f0f4ff, #f5f7ff);
+  }
+  
+ 
+  .contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+  
+  .contact-info-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem 1.75rem;
+    text-align: center;
+    min-width: 180px;
+    max-width: 210px;
+    box-shadow: 0 4px 20px rgba(0, 0, 255, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.7s ease both;
+  }
+  
+  .contact-info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 255, 0.13);
+  }
+  
+  .contact-info-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .contact-info-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0000ff;
+    margin-bottom: 0.5rem;
+  }
+  
+  .contact-info-card p {
+    font-size: 0.85rem;
+    color: #555577;
+    line-height: 1.6;
+    margin: 0;
+  }
+  
+  
+  .contact-form-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 255, 0.12);
+    border-radius: 20px;
+    padding: 2.5rem 2.25rem;
+    width: 100%;
+    max-width: 580px;
+    box-shadow: 0 12px 40px rgba(0, 0, 255, 0.09);
+    animation: slideUp 0.6s ease both;
+  }
+  
+  .contact-form-card h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0000ff;
+    margin-bottom: 0.4rem;
+  }
+  
+  .contact-form-subtitle {
+    font-size: 0.88rem;
+    color: #6677aa;
+    margin-bottom: 1.75rem;
+  }
+ 
+  
+
+.faq-section {
+  padding: 48px 24px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.faq-section h2 {
+  font-size: 28px;
+  font-weight: 500;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.faq-section h2 span {
+  color: #534AB7;
+}
+
+.faq-subtitle {
+  text-align: center;
+  color: #888;
+  font-size: 15px;
+  margin: 0 0 36px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  background: #fff;
+  border: 1px solid #e8e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+.faq-item:hover {
+  border-color: #534AB7;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.faq-icon {
+  font-size: 13px;
+  color: #534AB7;
+  transition: transform 0.25s;
+}
+
+.faq-answer {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.7;
+  border-top: 1px solid #eee;
+  margin: 0 20px 18px;
+  padding: 14px 0 0 14px;
+  border-left: 2.5px solid #7F77DD;
+}
+  
+  
+  .contact-social {
+    background: linear-gradient(135deg, #5a54ff, #6c63ff);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  
+  .contact-social h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+  }
+  
+  .social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .social-btn {
+    /* background: rgba(255, 255, 255, 0.15); */
+    background: black;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background 0.25s ease, transform 0.2s ease;
+  }
+  
+  .social-btn:hover {
+    /* background: rgba(255, 255, 255, 0.28); */
+    transform: translateY(-2px);
+  }
+  
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  @media (max-width: 768px) {
+    .contact-hero h1 { font-size: 2rem; }
+    .contact-form-card { padding: 2rem 1.5rem; }
+    .contact-main { padding: 3rem 1rem; }
+  }

@@ -1,0 +1,21 @@
+angularapp/tsconfig.spec.json
+angularapp/tsconfig.json
+angularapp/tsconfig.app.json
+angularapp/package-lock.json
+angularapp/karma.conf.js
+angularapp/angular.json
+angularapp/.editorconfig
+angularapp/node_modules
+
+#backend
+dotnetapp/.env
+dotnetapp/Migrations
+<<<<<<<<< Temporary merge branch 1
+=========
+
+
+
+
+>>>>>>>>> Temporary merge branch 2
+
+
